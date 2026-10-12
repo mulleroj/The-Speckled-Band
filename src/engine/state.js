@@ -10,8 +10,40 @@ const interviewIds = ['family', 'sister', 'whistle'];
 const unique = values => [...new Set(values)];
 const sceneIdsByChapter = { ch01: chapterOne.sceneIds, ch02: chapterTwo.sceneIds };
 const legacyScene = caseManifest.chapters[0].sceneIds;
-const snapshot = state => ({ sceneId:state.sceneId, approach:state.approach, clues:[...state.clues], interviews:[...state.interviews], answer:state.answer, feedback:state.feedback, choices:{...state.choices}, completed:state.completed === true });
-export const freshState = () => ({ chapterId:'ch01', sceneId:'ch01.entry', teacher:false, approach:'', clues:[], facts:[], interviews:[], answer:null, feedback:'', choices:{}, completed:false, chapters:{} });
+export const EVIDENCE_CONNECTION_ACTIVITY_ID = 'ch01.activity.connect-evidence';
+export const EVIDENCE_CONNECTION_ID = 'ch01.connection.ticket-mud';
+const connectionRelationships = new Set(['supports', 'raises-question', 'does-not-prove']);
+const connectionClassifications = new Set(['working-hypothesis', 'question-to-verify']);
+const connectionEvidenceIds = ['ticket', 'mud'];
+const chapterOneSceneIds = caseManifest.chapters.find(chapter => chapter.id === 'ch01').sceneIds;
+
+function normalizeActivityState(activityState, chapterId, sceneId, clues) {
+  if (chapterId !== 'ch01' || !activityState || typeof activityState !== 'object' || Array.isArray(activityState)) return undefined;
+  const activity = activityState[EVIDENCE_CONNECTION_ACTIVITY_ID];
+  if (!activity || typeof activity !== 'object' || Array.isArray(activity) || !Array.isArray(activity.links)) return undefined;
+  const matchingLinks = activity.links.filter(link => link?.id === EVIDENCE_CONNECTION_ID);
+  if (matchingLinks.length !== 1) return undefined;
+  const [link] = matchingLinks;
+  const reached = chapterOneSceneIds.indexOf(sceneId);
+  if (reached < chapterOneSceneIds.indexOf('ch01.deduction') || !Array.isArray(clues)
+    || !connectionEvidenceIds.every(id => clues.includes(id))
+    || !Array.isArray(link.evidenceIds) || link.evidenceIds.length !== 2
+    || !connectionEvidenceIds.every((id, index) => link.evidenceIds[index] === id)
+    || !(link.status === 'question-to-verify' || (connectionRelationships.has(link.relationship) && connectionClassifications.has(link.classification)))) return undefined;
+  return {
+    [EVIDENCE_CONNECTION_ACTIVITY_ID]: {
+      links: [{ id:EVIDENCE_CONNECTION_ID, evidenceIds:[...connectionEvidenceIds], status:'question-to-verify' }]
+    }
+  };
+}
+
+const snapshot = state => ({
+  sceneId:state.sceneId, approach:state.approach, clues:[...state.clues], interviews:[...state.interviews],
+  answer:state.answer, feedback:state.feedback, choices:{...state.choices}, completed:state.completed === true,
+  ...(normalizeActivityState(state.activityState, state.chapterId, state.sceneId, state.clues)
+    ? { activityState:normalizeActivityState(state.activityState, state.chapterId, state.sceneId, state.clues) } : {})
+});
+export const freshState = () => ({ chapterId:'ch01', sceneId:'ch01.entry', teacher:false, approach:'', clues:[], facts:[], interviews:[], answer:null, feedback:'', choices:{}, activityState:{}, completed:false, chapters:{} });
 const chapterFor = id => caseManifest.chapters.find(item => item.id === id);
 const seedsAreSafe = chapter => chapter.seedEvidenceIds.every(id => evidenceRegistry[id] && chapterFor(evidenceRegistry[id].chapterId)?.order < chapter.order);
 
@@ -30,6 +62,20 @@ export function canAcquireEvidence(state, clueId, revealTrigger) {
 export function acquireEvidence(state, clueId, revealTrigger) {
   if (!canAcquireEvidence(state, clueId, revealTrigger)) return state;
   return state.clues.includes(clueId) ? state : { ...state, clues:[...state.clues, clueId] };
+}
+
+export function setEvidenceConnection(state) {
+  const activityState = normalizeActivityState({
+    [EVIDENCE_CONNECTION_ACTIVITY_ID]: { links:[{ id:EVIDENCE_CONNECTION_ID, evidenceIds:connectionEvidenceIds, status:'question-to-verify' }] }
+  }, state.chapterId, state.sceneId, state.clues);
+  return activityState ? { ...state, activityState } : state;
+}
+
+export function removeEvidenceConnection(state) {
+  if (!state.activityState?.[EVIDENCE_CONNECTION_ACTIVITY_ID]) return state;
+  const activityState = { ...state.activityState };
+  delete activityState[EVIDENCE_CONNECTION_ACTIVITY_ID];
+  return { ...state, activityState };
 }
 
 export function canEnterScene(state, sceneId) {
@@ -76,6 +122,7 @@ function validateChapterTwo(state, chapter, input) {
   state.answer = safeSelected ? (safeSelected === correctByScene[safeReached] ? 'correct' : 'incorrect-0') : null;
   state.completed = state.sceneId === 'ch02.s06.journey-begins' && input.completed === true && Boolean(state.choices['ch02.s06.next-question']);
   state.feedback = typeof input.feedback === 'string' ? input.feedback : '';
+  state.activityState = {};
   return state;
 }
 
@@ -108,6 +155,7 @@ export function validateState(input) {
   state.answer = safeReached >= 3 && input.answer === 'correct' ? 'correct' : (safeReached >= 3 && typeof input.answer === 'string' && input.answer.startsWith('incorrect-') ? input.answer : null);
   state.feedback = typeof input.feedback === 'string' ? input.feedback : '';
   state.choices = {};
+  state.activityState = normalizeActivityState(input.activityState, chapter.id, state.sceneId, state.clues) || {};
   state.completed = state.sceneId === 'ch01.closing';
   return state;
 }

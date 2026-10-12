@@ -131,7 +131,8 @@ test('all six Chapter I scene illustrations map to their runtime IDs and load ov
       await page.getByRole('button',{name:'Open the book'}).click(); await inspect(...sceneAssets[1]);
       await page.getByRole('button',{name:/Who is she, Holmes/}).click(); await inspect(...sceneAssets[2]);
       await page.getByRole('button',{name:'Look at the glove'}).click(); await page.getByRole('button',{name:'Examine the left sleeve'}).click();
-      await page.getByRole('button',{name:'Make a deduction'}).click(); await inspect(...sceneAssets[3]);
+      await page.getByRole('button',{name:'Make a deduction'}).click();
+      await page.getByRole('button',{name:'Continue to Holmes’s question'}).click(); await inspect(...sceneAssets[3]);
       await page.getByRole('button',{name:'She came by train and travelled along a muddy road.'}).click();
       await page.getByRole('button',{name:/Hear the visitor’s story/}).click(); await inspect(...sceneAssets[4]);
       await page.getByRole('button',{name:/Did Julia notice anything unusual/}).click(); await page.getByRole('button',{name:/Tell us about Stoke Moran/}).click();
@@ -167,6 +168,7 @@ test('desktop sticky stage keeps its place beside long reading panels without ch
           await page.getByRole('button',{name:'Look at the glove'}).click();
           await page.getByRole('button',{name:'Examine the left sleeve'}).click();
           await page.getByRole('button',{name:'Make a deduction'}).click();
+          await page.getByRole('button',{name:'Continue to Holmes’s question'}).click();
           await page.getByRole('button',{name:'She came by train and travelled along a muddy road.'}).click();
           await page.getByRole('button',{name:/Hear the visitor’s story/}).click();
         }
@@ -220,6 +222,7 @@ async function solveDeduction(page) {
   await page.getByRole('button', { name: 'Examine the left sleeve' }).click();
   assert.equal(await page.getByRole('button', { name: 'Make a deduction' }).isDisabled(), false);
   await page.getByRole('button', { name: 'Make a deduction' }).click();
+  await page.getByRole('button', { name:'Continue to Holmes’s question' }).click();
 }
 
 async function interviewAndClose(page) {
@@ -254,6 +257,7 @@ test('full chapter path supports retry, three questions in any order, seven uniq
     await page.getByRole('button', { name: 'Look at the glove' }).click();
     assert.equal(await page.locator('#badge').textContent(), '3');
     await page.getByRole('button', { name: 'Make a deduction' }).click();
+    await page.getByRole('button', { name:'Continue to Holmes’s question' }).click();
     await page.getByRole('button', { name: 'She must be hiding a crime.' }).click();
     assert.match(await page.locator('#feedback').textContent(), /Try again/);
     await page.getByRole('button', { name: 'She came by train and travelled along a muddy road.' }).click();
@@ -270,6 +274,95 @@ test('full chapter path supports retry, three questions in any order, seven uniq
   } finally { await context.close(); }
 });
 
+test('direct evidence connection is keyboard operable, provisional, skippable, and saved separately on the Evidence Board', async () => {
+  const { context, page } = await openFresh({ viewport:{width:1440,height:1000} });
+  try {
+    await reachObservations(page,/Give me a moment/);
+    await page.getByRole('button',{name:'Look at the glove'}).click();
+    await page.getByRole('button',{name:'Examine the left sleeve'}).click();
+    await page.getByRole('button',{name:'Make a deduction'}).click();
+    await page.getByRole('button',{name:/Teacher Mode: OFF/}).click();
+    assert.equal(await page.locator('#teacherNote').isVisible(),false,'Teacher Mode does not expose the original deduction hint before the optional activity is passed or skipped');
+    assert.equal(await page.getByRole('button',{name:'She came by train and travelled along a muddy road.'}).count(),0,'Holmes’s answer choices are held until the optional link activity is passed or skipped');
+    assert.doesNotMatch(await page.locator('#storyCopy').innerText(),/Well, Watson\?|What do the ticket and the mud tell you/);
+    const ticketButton=page.getByRole('button',{name:'A return train ticket'});
+    const mudButton=page.getByRole('button',{name:'Fresh mud on a sleeve'});
+    assert.equal(await ticketButton.locator('.connection-card-description').innerText(),"A small ticket is partly visible in Helen's glove.");
+    assert.equal(await mudButton.locator('.connection-card-description').innerText(),"Fresh mud marks are visible on Helen's left sleeve.");
+    assert.doesNotMatch(await page.locator('.connection-scene').innerText(),/supports travel by train|may have travelled along a muddy road/i,'the activity cards expose observations only before Holmes’s question');
+    await ticketButton.focus();await page.keyboard.press('Enter');
+    assert.equal(await ticketButton.getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('.connection-cards.has-link').count(),0,'one selected card does not create a link');
+    assert.equal(await page.locator('.connection-fields,.connection-select').count(),0,'no relationship or classification form is shown');
+    assert.equal(await page.getByRole('button',{name:'She came by train and travelled along a muddy road.'}).count(),0);
+    await mudButton.focus();await page.keyboard.press('Enter');
+    assert.equal(await page.locator('.connection-cards.has-link').count(),1,'the card pair is visibly connected');
+    assert.match(await page.locator('.connection-scene').innerText(),/question to verify/i);
+    let envelope=await page.evaluate(()=>JSON.parse(localStorage.getItem('baker-street-save:v2:case.speckled-band')));
+    assert.equal(envelope.version,3);
+    assert.equal(envelope.chapters.ch01.activityState['ch01.activity.connect-evidence'].links.length,1);
+    assert.deepEqual(envelope.chapters.ch01.clues,['ticket','mud']);
+    assert.equal(envelope.chapters.ch01.answer,null);
+    assert.equal(envelope.chapters.ch01.activityState['ch01.activity.connect-evidence'].links[0].status,'question-to-verify');
+    assert.equal(await page.locator('.connection-fields,.connection-select').count(),0);
+    assert.match(await page.locator('#storyCopy').innerText(),/What do the ticket and the mud tell you/);
+    assert.equal(await page.locator('#teacherNote').isVisible(),true,'the existing Teacher Mode note appears with Holmes’s original question');
+    assert.equal(await page.getByRole('button',{name:'She came by train and travelled along a muddy road.'}).count(),1);
+    assert.equal(await page.locator('#feedback').isVisible(),false,'the link receives no correctness feedback');
+    await page.reload();
+    assert.equal(await page.locator('.connection-scene [data-linked-evidence-id="ticket"]').count(),1);
+    assert.equal(await page.locator('.connection-scene [data-linked-evidence-id="mud"]').count(),1);
+    await page.locator('#caseBtn').click();
+    await page.getByRole('tab',{name:'Evidence Board'}).click();
+    const boardConnection=page.locator('.connection-board');
+    assert.match(await boardConnection.innerText(),/A return train ticket[\s\S]*Fresh mud on a sleeve/);
+    assert.match(await boardConnection.innerText(),/question to verify/i);
+    assert.match(await boardConnection.innerText(),/separate from the evidence/i);
+    await boardConnection.getByRole('button',{name:'Remove working link'}).click();
+    assert.equal(await page.locator('.connection-board').getByText('No working links have been saved.').count(),1);
+    assert.equal(await page.locator('#evidenceBoard .board-evidence[data-evidence-id="ticket"]').count(),1);
+    assert.equal(await page.locator('#evidenceBoard .board-evidence[data-evidence-id="mud"]').count(),1);
+    envelope=await page.evaluate(()=>JSON.parse(localStorage.getItem('baker-street-save:v2:case.speckled-band')));
+    assert.equal(envelope.chapters.ch01.activityState?.['ch01.activity.connect-evidence'],undefined);
+    assert.deepEqual(envelope.chapters.ch01.clues,['ticket','mud'],'removing a link does not remove the evidence');
+  } finally { await context.close(); }
+});
+
+test('evidence connection step can be skipped before Holmes’s unchanged question', async () => {
+  const { context, page } = await openFresh({ viewport:{width:390,height:844} });
+  try {
+    await reachObservations(page,/Give me a moment/);
+    await page.getByRole('button',{name:'Look at the glove'}).click();
+    await page.getByRole('button',{name:'Examine the left sleeve'}).click();
+    await page.getByRole('button',{name:'Make a deduction'}).click();
+    assert.equal(await page.getByRole('button',{name:'She came by train and travelled along a muddy road.'}).count(),0);
+    await page.getByRole('button',{name:/Skip this step/}).click();
+    assert.equal(await page.getByRole('button',{name:'She came by train and travelled along a muddy road.'}).count(),1);
+    const overflow=await page.evaluate(()=>({width:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+    assert.ok(overflow.width<=overflow.client,`mobile page overflows horizontally: ${JSON.stringify(overflow)}`);
+  } finally { await context.close(); }
+});
+
+test('mobile touch can make a direct evidence link with generous card targets and no overflow', async () => {
+  const { context, page } = await openFresh({ viewport:{width:390,height:844}, hasTouch:true });
+  try {
+    await reachObservations(page,/Give me a moment/);
+    await page.getByRole('button',{name:'Look at the glove'}).click();
+    await page.getByRole('button',{name:'Examine the left sleeve'}).click();
+    await page.getByRole('button',{name:'Make a deduction'}).click();
+    const ticket=page.getByRole('button',{name:'A return train ticket'});
+    const mud=page.getByRole('button',{name:'Fresh mud on a sleeve'});
+    assert.ok((await ticket.boundingBox()).height>=48);
+    assert.ok((await mud.boundingBox()).height>=48);
+    await ticket.tap();await mud.tap();
+    assert.equal(await page.locator('.connection-cards.has-link').count(),1);
+    assert.match(await page.locator('.connection-scene').innerText(),/question to verify/i);
+    assert.equal(await page.getByRole('button',{name:'She came by train and travelled along a muddy road.'}).count(),1);
+    const overflow=await page.evaluate(()=>({width:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+    assert.ok(overflow.width<=overflow.client,`mobile page overflows horizontally: ${JSON.stringify(overflow)}`);
+  } finally { await context.close(); }
+});
+
 test('progress and Teacher Mode restore after reload; toggling does not change clues', async () => {
   const { context, page } = await openFresh();
   try {
@@ -277,6 +370,7 @@ test('progress and Teacher Mode restore after reload; toggling does not change c
     await page.getByRole('button', { name: 'Look at the glove' }).click();
     await page.getByRole('button', { name: 'Examine the left sleeve' }).click();
     await page.getByRole('button', { name: 'Make a deduction' }).click();
+    await page.getByRole('button', { name:'Continue to Holmes’s question' }).click();
     await page.getByRole('button', { name: 'She came by train and travelled along a muddy road.' }).click();
     await page.getByRole('button', { name: /Hear the visitor’s story/ }).click();
     await page.getByRole('button', { name: /Teacher Mode: OFF/ }).click();
@@ -458,6 +552,7 @@ test('keyboard navigation, case dialog Escape, small mobile layout, and reduced 
     await noOverflow();
     await tabUntil(/Make a deduction/i); await enter();
     assert.match(await page.locator('#panelTitle').textContent(), /What Can You Conclude/);
+    await tabUntil(/CONTINUE TO HOLMES’S QUESTION/i); await enter();
     await tabUntil(/She came by train and travelled along a muddy road/); await enter();
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains('action')), true);
     await noOverflow();

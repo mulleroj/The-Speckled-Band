@@ -169,3 +169,60 @@ test('evidence is available only at its declared source scene and acquisition is
   state = acquireEvidence(state, 'mud','inspect-mud');
   assert.equal(canEnterScene(state, 'ch01.deduction'), true);
 });
+
+test('Chapter I evidence connection is optional validated activity state and never evidence or a scene gate', async () => {
+  const { startChapter, validateState, setEvidenceConnection, removeEvidenceConnection, canEnterScene, EVIDENCE_CONNECTION_ACTIVITY_ID, EVIDENCE_CONNECTION_ID } = await modules();
+  let state = validateState({ ...startChapter('ch01'), sceneId:'ch01.deduction', clues:['ticket','mud'] });
+  assert.equal(state.sceneId,'ch01.deduction');
+  assert.equal(canEnterScene(state,'ch01.testimony'),false);
+  const linked = setEvidenceConnection(state);
+  assert.deepEqual(linked.clues,['ticket','mud']);
+  assert.equal(linked.answer,null);
+  assert.equal(canEnterScene(linked,'ch01.testimony'),false);
+  assert.deepEqual(linked.activityState[EVIDENCE_CONNECTION_ACTIVITY_ID].links,[{id:EVIDENCE_CONNECTION_ID,evidenceIds:['ticket','mud'],status:'question-to-verify'}]);
+  assert.deepEqual(validateState(linked).activityState,linked.activityState);
+  assert.deepEqual(validateState({...linked,activityState:{unknown:{links:[{id:'unknown'}]}}}).activityState,{});
+  assert.deepEqual(validateState({...linked,activityState:{[EVIDENCE_CONNECTION_ACTIVITY_ID]:{links:[{id:EVIDENCE_CONNECTION_ID,evidenceIds:['ticket','mud'],relationship:'proves',classification:'confirmed'}]}}}).activityState,{});
+  assert.deepEqual(validateState({...linked,activityState:{[EVIDENCE_CONNECTION_ACTIVITY_ID]:{links:[
+    {id:EVIDENCE_CONNECTION_ID,evidenceIds:['ticket','mud'],relationship:'supports',classification:'working-hypothesis'},
+    {id:EVIDENCE_CONNECTION_ID,evidenceIds:['ticket','mud'],relationship:'supports',classification:'working-hypothesis'}
+  ]}}}).activityState,{});
+  assert.deepEqual(validateState({...linked,sceneId:'ch01.observations'}).activityState,{});
+  const withoutMud=validateState({...linked,sceneId:'ch01.deduction',clues:['ticket']});
+  assert.equal(withoutMud.sceneId,'ch01.observations');
+  assert.deepEqual(withoutMud.activityState,{});
+  const removed=removeEvidenceConnection(linked);
+  assert.deepEqual(removed.clues,['ticket','mud']);
+  assert.deepEqual(removed.activityState,{});
+});
+
+test('save v3 round-trips working links through active and inactive chapter histories and accepts older saves', async () => {
+  const { startChapter, validateState, setEvidenceConnection, saveEnvelope, persistGame, loadGame, migrateSave, EVIDENCE_CONNECTION_ACTIVITY_ID } = await modules();
+  let chapterOne=validateState({...startChapter('ch01'),sceneId:'ch01.deduction',clues:['ticket','mud'],teacher:true});
+  chapterOne=setEvidenceConnection(chapterOne);
+  const storageData=new Map();const storage={getItem:key=>storageData.get(key)||null,setItem:(key,value)=>storageData.set(key,value)};
+  assert.equal(persistGame(storage,chapterOne),true);
+  let restored=loadGame(storage);
+  assert.equal(restored.teacher,true);
+  assert.deepEqual(restored.activityState,chapterOne.activityState);
+  assert.deepEqual(restored.clues,['ticket','mud']);
+  assert.equal(persistGame(storage,restored),true);
+  restored=loadGame(storage);
+  assert.deepEqual(restored.activityState,chapterOne.activityState,'a second round trip is stable');
+  const ch02=startChapter('ch02',saveEnvelope(restored).chapters);
+  persistGame(storage,ch02);
+  const chapterTwoRestore=loadGame(storage);
+  assert.equal(chapterTwoRestore.chapterId,'ch02');
+  assert.deepEqual(chapterTwoRestore.chapters.ch01.activityState,chapterOne.activityState);
+  const switchedBack=startChapter('ch01',chapterTwoRestore.chapters);
+  assert.deepEqual(switchedBack.activityState,chapterOne.activityState);
+  const old=migrateSave({format:'baker-street-save',version:3,caseId:'case.speckled-band',activeChapterId:'ch01',teacherMode:false,chapters:{ch01:{sceneId:'ch01.deduction',clues:['ticket','mud'],answer:null}}});
+  assert.deepEqual(old.activityState,{});
+  assert.equal(saveEnvelope(old).version,3);
+  const earlierLink=migrateSave({format:'baker-street-save',version:3,caseId:'case.speckled-band',activeChapterId:'ch01',teacherMode:false,chapters:{ch01:{sceneId:'ch01.deduction',clues:['ticket','mud'],activityState:{[EVIDENCE_CONNECTION_ACTIVITY_ID]:{links:[{id:'ch01.connection.ticket-mud',evidenceIds:['ticket','mud'],relationship:'supports',classification:'working-hypothesis'}]}}}}});
+  assert.deepEqual(earlierLink.activityState[EVIDENCE_CONNECTION_ACTIVITY_ID].links,[{id:'ch01.connection.ticket-mud',evidenceIds:['ticket','mud'],status:'question-to-verify'}]);
+  assert.equal(saveEnvelope(earlierLink).version,3);
+  const corrupt=migrateSave({format:'baker-street-save',version:3,caseId:'case.speckled-band',activeChapterId:'ch01',teacherMode:false,chapters:{ch01:{sceneId:'ch01.deduction',clues:['ticket','mud'],activityState:{[EVIDENCE_CONNECTION_ACTIVITY_ID]:{links:[{id:'unrecognized',evidenceIds:['ticket','mud'],relationship:'supports',classification:'working-hypothesis'}]}}}}});
+  assert.deepEqual(corrupt.activityState,{});
+  assert.deepEqual(corrupt.clues,['ticket','mud']);
+});

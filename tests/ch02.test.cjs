@@ -236,6 +236,7 @@ test('Chapter I to Chapter II preserves history and completes the full second ch
     await page.getByRole('button',{name:'Look at the glove'}).click();
     await page.getByRole('button',{name:'Examine the left sleeve'}).click();
     await page.getByRole('button',{name:'Make a deduction'}).click();
+    await page.getByRole('button',{name:'Continue to Holmes’s question'}).click();
     await page.getByRole('button',{name:/She came by train and travelled along a muddy road/}).click();
     await page.getByRole('button',{name:/Hear the visitor’s story/}).click();
     await page.getByRole('button',{name:/Did Julia notice anything unusual/}).click();

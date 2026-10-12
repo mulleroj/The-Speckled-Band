@@ -1,6 +1,7 @@
 import { caseManifest } from '../content/case.js';
 import { evidenceRegistry, deduction } from '../content/evidence.js';
 import { chapterTwoChallenges } from '../content/ch02.js';
+import { renderEvidenceConnections } from './evidence-connections.js';
 
 const sourceTitles = {
   'ch01.observations': 'Chapter I · First impressions',
@@ -107,7 +108,7 @@ function appendHypothesis(parent, titleText, statement, sourceText, evidenceIds 
   parent.append(article);
 }
 
-export function renderEvidenceBoard(container, state) {
+export function renderEvidenceBoard(container, state, connectionActions = {}) {
   container.replaceChildren();
   const activeChapter = state.chapterId;
   const records = [
@@ -168,4 +169,9 @@ export function renderEvidenceBoard(container, state) {
     hypotheses.append(empty);
   }
   container.append(hypotheses);
+  renderEvidenceConnections(container, state, {
+    surface:'board',
+    onSave:connectionActions.onSave,
+    onRemove:connectionActions.onRemove
+  });
 }

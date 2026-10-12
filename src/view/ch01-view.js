@@ -1,9 +1,10 @@
 import { caseManifest } from '../content/case.js';
 import { evidenceRegistry, deduction } from '../content/evidence.js';
 import { chapterOne } from '../content/ch01.js';
-import { freshState, loadGame, persistGame, saveEnvelope, acquireEvidence, validateState, startChapter, transitionToScene, canEnterScene } from '../engine/state.js';
+import { freshState, loadGame, persistGame, saveEnvelope, acquireEvidence, validateState, startChapter, transitionToScene, canEnterScene, setEvidenceConnection, removeEvidenceConnection, EVIDENCE_CONNECTION_ACTIVITY_ID, EVIDENCE_CONNECTION_ID } from '../engine/state.js';
 import { renderTeacherNote } from '../teacher/teacher-mode.js';
 import { renderEvidenceBoard, setupCaseFileTabs } from './evidence-board.js';
+import { renderEvidenceConnections } from './evidence-connections.js';
 
 export function mountChapterOne() {
 const sceneIds = caseManifest.sceneIds;
@@ -11,6 +12,7 @@ const evidenceCatalog = Object.fromEntries(Object.entries(evidenceRegistry).map(
 const toEngine = state => validateState({ ...state, chapterId: 'ch01', sceneId: sceneIds[state.scene] });
 const fromEngine = saved => ({ ...saved, scene: Math.max(0, sceneIds.indexOf(saved.sceneId)) });
 let state;
+let deductionPromptOpen = false;
 try { state = fromEngine(loadGame(window.localStorage)); } catch { state = { scene: 0, ...freshState() }; }
   const el = id => document.getElementById(id);
 const sceneArt = Object.values(caseManifest.media).filter(item => item.type === 'illustration' && item.sceneId && item.source && !item.source.startsWith('inline:'));
@@ -76,11 +78,24 @@ const wideCompositionScenes = new Set(['ch01.observations', 'ch01.testimony', 'c
       if(state.feedback)feedback(state.feedback,true);
       action('Make a deduction →',()=>jump(3),!canEnterScene(toEngine(state),'ch01.deduction'));
     }else if(state.scene===3){
+      if(state.answer) deductionPromptOpen = true;
+      const savedLink = state.activityState?.[EVIDENCE_CONNECTION_ACTIVITY_ID]?.links?.some(link => link.id === EVIDENCE_CONNECTION_ID);
+      if (savedLink) deductionPromptOpen = true;
       setHeader('221B Baker Street','The First Deduction','Do not guess. Follow the evidence.','Scene 03 · Deduction challenge','What Can You Conclude?','The investigation begins');
       renderBlocks('deduction');
-      teacher(chapterOne.teacherNotes.deduction);
-      instruction('Select the best evidence-based deduction.');
+      const connection = renderEvidenceConnections(el('storyCopy'), toEngine(state), {
+        surface:'scene',
+        onSave:()=>{state=fromEngine(setEvidenceConnection(toEngine(state)));deductionPromptOpen=true;save();render();el('choices').querySelector('button')?.focus();},
+        onRemove:()=>{state=fromEngine(removeEvidenceConnection(toEngine(state)));save();render();document.querySelector('.connection-scene .connection-title')?.focus();},
+        onContinue:()=>{deductionPromptOpen=true;render();el('choices').querySelector('button')?.focus();}
+      });
+      el('storyCopy').prepend(connection);
+      el('storyCopy').querySelectorAll(':scope > :not(.connection-section)').forEach(node=>{node.hidden=!deductionPromptOpen;node.classList.add('deduction-original');});
+      teacher(deductionPromptOpen ? chapterOne.teacherNotes.deduction : '');
+      instruction(deductionPromptOpen ? 'Select the best evidence-based deduction.' : 'Connect both observations or skip to Holmes’s question.');
+      el('choices').hidden=!deductionPromptOpen;
       choices(...deduction.responses.map((response,i)=>button(response.text,()=>{state.answer=response.correct?'correct':`incorrect-${i}`;save();render();(response.correct?el('primaryAction').querySelector('button'):el('choices').children[i])?.focus();},{number:String.fromCharCode(65+i)})));
+      el('choices').hidden=!deductionPromptOpen;
       if(state.answer==='correct'){feedback('Exactly. The ticket and the mud are observations. The route she took is a reasonable inference — not a certainty about her entire story.',true);action('Hear the visitor’s story →',()=>jump(4),!canEnterScene(toEngine(state),'ch01.testimony'));}
       else if(state.answer){feedback('That conclusion goes beyond the evidence. The ticket and mud tell you something about her journey. Try again.');}
     }else if(state.scene===4){
@@ -103,15 +118,21 @@ const wideCompositionScenes = new Set(['ch01.observations', 'ch01.testimony', 'c
       if(caseManifest.chapters.find(chapter=>chapter.id==='ch02')?.status==='ready')el('primaryAction').append(button('Continue to Chapter II →',()=>{window.location.search='chapter=ch02';},{className:'action ghost'}));
       el('primaryAction').append(button('Play Chapter I again',restartChapter,{className:'action ghost'}));
     }
-    el('teacherNote').hidden=!state.teacher;
   }
   function openCase(){
+    renderCaseFile();
+    el('caseDialog').showModal();
+  }
+  function renderCaseFile(activeTab = 0){
     const list=el('evidenceList');list.replaceChildren();
     if(state.clues.length===0){const n=document.createElement('p');n.className='empty';n.textContent='No observations yet. Start the case and look carefully.';list.append(n);}
     else {state.clues.forEach(k=>{if(!evidenceRegistry[k])return;const d=document.createElement('div');d.className='evidence-item';const h=document.createElement('b');h.textContent=evidenceRegistry[k].title;d.append(h,p(evidenceRegistry[k].description));list.append(d);});}
-    renderEvidenceBoard(el('evidenceBoard'),toEngine(state));caseTabs.activate(0);el('caseDialog').showModal();
+    renderEvidenceBoard(el('evidenceBoard'),toEngine(state),{
+      onSave:()=>{state=fromEngine(setEvidenceConnection(toEngine(state)));save();renderCaseFile(1);document.querySelector('.connection-board .connection-title')?.focus();},
+      onRemove:()=>{state=fromEngine(removeEvidenceConnection(toEngine(state)));save();render();renderCaseFile(1);document.querySelector('.connection-board .connection-title')?.focus();}
+    });caseTabs.activate(activeTab);
   }
-  function restartChapter(){if(window.confirm('Restart Chapter I? Your collected observations will be cleared.')){const previousTeacher=state.teacher;const histories=saveEnvelope(toEngine(state)).chapters;delete histories.ch01;state=fromEngine(startChapter('ch01',histories));state.teacher=previousTeacher;save();render();el('panelTitle').focus();}}
+  function restartChapter(){if(window.confirm('Restart Chapter I? Your collected observations will be cleared.')){const previousTeacher=state.teacher;const histories=saveEnvelope(toEngine(state)).chapters;delete histories.ch01;deductionPromptOpen=false;state=fromEngine(startChapter('ch01',histories));state.teacher=previousTeacher;save();render();el('panelTitle').focus();}}
   el('teacherToggle').addEventListener('click',()=>{state.teacher=!state.teacher;save();render();});
   el('chapterBtn').addEventListener('click',()=>{
     const list=el('chapterList');list.replaceChildren();
