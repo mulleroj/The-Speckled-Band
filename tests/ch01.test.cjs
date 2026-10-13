@@ -52,6 +52,20 @@ async function serveLocalApp(context) {
   });
 }
 
+test('Chapter I Evidence Board hides unacquired ticket and mud text before observations', async () => {
+  const { context, page } = await openFresh({ viewport: { width: 390, height: 844 } });
+  try {
+    await page.locator('#caseBtn').click();
+    await page.getByRole('tab', { name: 'Evidence Board' }).click();
+    const board = page.locator('#evidenceBoard .connection-board');
+    assert.equal(await board.locator('.connection-card').count(), 0);
+    assert.doesNotMatch(await board.innerText(), /A return train ticket|Fresh mud on a sleeve|small ticket is partly visible|Fresh mud marks are visible/i);
+    assert.match(await board.innerText(), /No evidence connections are available yet/);
+    const overflow = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+    assert.ok(overflow.width <= overflow.client, `mobile board overflows horizontally: ${JSON.stringify(overflow)}`);
+  } finally { await context.close(); }
+});
+
 test('approved awakening artwork loads within the shared stage on desktop and mobile', async () => {
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     const { context, page } = await openFresh({ viewport });

@@ -63,6 +63,10 @@ test('complete Chapter II browser path: six scenes, retries, four clues, Case Fi
     assert.equal(await page.getByRole('tab',{name:'Evidence Board'}).getAttribute('aria-selected'),'true');
     assert.deepEqual(await page.locator('#evidenceBoard [data-evidence-id]').evaluateAll(nodes=>nodes.map(node=>node.dataset.evidenceId)),['helen-wrist-marks']);
     assert.match(await page.locator('#evidenceBoard [data-evidence-id="helen-wrist-marks"]').innerText(),/Observation.*Origin: Chapter II · The Hidden Bruises/s);
+    const workingLinks=page.locator('#evidenceBoard .connection-board');
+    assert.equal(await workingLinks.locator('.connection-card').count(),0,'unacquired Chapter I evidence is not offered as a working-link card');
+    assert.doesNotMatch(await workingLinks.innerText(),/A return train ticket|Fresh mud on a sleeve|small ticket is partly visible|Fresh mud marks are visible/i,'the visible Evidence Board copy must not reveal unacquired ticket or mud evidence');
+    assert.match(await workingLinks.innerText(),/No evidence connections are available yet/);
     assert.doesNotMatch(await page.locator('#evidenceBoard').innerText(),/Roylott’s warning|bent poker|report about the will|Watson’s working hypothesis/);
     assert.equal(await page.evaluate(()=>localStorage.getItem('baker-street-save:v2:case.speckled-band')),initialSave,'switching board tabs must not mutate saved progress');
     await page.getByRole('button',{name:'Close ×'}).click();

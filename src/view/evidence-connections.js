@@ -13,6 +13,10 @@ function createWorkingLink(state) {
 
 export function renderEvidenceConnections(container, state, { surface = 'scene', onSave = () => {}, onRemove = () => {}, onContinue = () => {} } = {}) {
   const existing = createWorkingLink(state);
+  const acquiredIds = surface === 'board'
+    ? new Set(state.chapterId === 'ch02' ? state.chapters?.ch01?.clues || [] : state.clues || [])
+    : new Set(evidenceIds);
+  const visibleEvidenceIds = evidenceIds.filter(id => acquiredIds.has(id));
   const section = document.createElement('section');
   section.className = `connection-section connection-${surface}`;
   section.dataset.surface = surface;
@@ -35,9 +39,9 @@ export function renderEvidenceConnections(container, state, { surface = 'scene',
 
   const cardGroup = document.createElement('div');
   cardGroup.className = 'connection-cards';
-  const selectedIds = new Set(existing ? evidenceIds : []);
+  const selectedIds = new Set(existing ? visibleEvidenceIds : []);
   const cards = new Map();
-  for (const [index, id] of evidenceIds.entries()) {
+  for (const [index, id] of visibleEvidenceIds.entries()) {
     const item = evidenceRegistry[id];
     const card = document.createElement(surface === 'scene' ? 'button' : 'article');
     if (surface === 'scene') card.type = 'button';
@@ -80,8 +84,8 @@ export function renderEvidenceConnections(container, state, { surface = 'scene',
       cardGroup.append(connector);
     }
   }
-  cardGroup.classList.toggle('has-link', selectedIds.size === evidenceIds.length);
-  section.append(cardGroup);
+  cardGroup.classList.toggle('has-link', visibleEvidenceIds.length === evidenceIds.length && selectedIds.size === evidenceIds.length);
+  if (visibleEvidenceIds.length) section.append(cardGroup);
 
   if (surface === 'scene' && selectedIds.size !== evidenceIds.length) {
     const actions = document.createElement('div');
@@ -93,13 +97,18 @@ export function renderEvidenceConnections(container, state, { surface = 'scene',
     continueButton.addEventListener('click', onContinue);
     actions.append(continueButton);
     section.append(actions);
-  } else if (existing) {
+  } else if (existing && visibleEvidenceIds.length === evidenceIds.length) {
     const removeButton = document.createElement('button');
     removeButton.type = 'button';
     removeButton.className = 'mini-btn connection-remove';
     removeButton.textContent = 'Remove working link';
     removeButton.addEventListener('click', onRemove);
     section.append(removeButton);
+  } else if (surface === 'board' && visibleEvidenceIds.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'board-empty';
+    empty.textContent = 'No evidence connections are available yet.';
+    section.append(empty);
   } else {
     const empty = document.createElement('p');
     empty.className = 'board-empty';
