@@ -17,9 +17,26 @@ try { state = fromEngine(loadGame(window.localStorage)); } catch { state = { sce
   const el = id => document.getElementById(id);
 const sceneArt = Object.values(caseManifest.media).filter(item => item.type === 'illustration' && item.sceneId && item.source && !item.source.startsWith('inline:'));
 const wideCompositionScenes = new Set(['ch01.observations', 'ch01.testimony', 'ch01.closing']);
+const helenAnswers = Object.freeze({
+  family: {
+    audio: '/assets/audio/case01/ch01/testimony/ch01.testimony.helen.answer-01.v01.mp3',
+    transcript: 'I live at Stoke Moran, in an old country house. Julia and I lived there with our stepfather, Dr Grimesby Roylott. He often gets angry. I am afraid of him.'
+  },
+  sister: {
+    audio: '/assets/audio/case01/ch01/testimony/ch01.testimony.helen.answer-02.v01.mp3',
+    transcript: 'Julia was going to get married. But she died suddenly, just before the wedding. We still do not know why.'
+  },
+  whistle: {
+    audio: '/assets/audio/case01/ch01/testimony/ch01.testimony.helen.answer-03.v01.mp3',
+    transcript: 'Julia told me that she had heard a low whistle on several nights. She did not know where it came from.'
+  }
+});
   const caseTabs = setupCaseFileTabs();
   function save(){try{persistGame(window.localStorage,toEngine(state));}catch{}}
   function addEvidence(key,revealTrigger){state=fromEngine(acquireEvidence(toEngine(state),key,revealTrigger));}
+  let selectedHelenAnswer = state.interviews.at(-1) || null;
+  let helenAudio = null;
+  function stopHelenAudio(){if(helenAudio){helenAudio.pause();helenAudio.removeAttribute('src');helenAudio.load();helenAudio=null;}}
   function changeScene(next){const moved=transitionToScene(toEngine(state),sceneIds[next]);if(moved.sceneId===state.sceneId)return;state=fromEngine(moved);save();render();window.scrollTo({top:0,behavior:'instant'});el('panelTitle').focus();}
   function setHeader(eyebrow,title,subtitle,overline,panelTitle,clock='London · Early April'){
     el('stageEyebrow').textContent=eyebrow;el('stageTitle').textContent=title;el('stageSubtitle').textContent=subtitle;
@@ -43,6 +60,7 @@ const wideCompositionScenes = new Set(['ch01.observations', 'ch01.testimony', 'c
   function feedback(text,good=false){const node=el('feedback');node.hidden=!text;node.className=good?'feedback good':'feedback';node.textContent=text||'';}
   const jump=next=>changeScene(next);
   function render(){
+    stopHelenAudio();
     el('teacherToggle').setAttribute('aria-pressed',String(state.teacher));el('teacherToggle').textContent=`Teacher Mode: ${state.teacher?'ON':'OFF'}`;
     el('badge').textContent=String(state.clues.length);el('progress').style.width=`${Math.round((state.scene/5)*100)}%`;
     const sceneId=sceneIds[state.scene];
@@ -103,8 +121,27 @@ const wideCompositionScenes = new Set(['ch01.observations', 'ch01.testimony', 'c
       renderBlocks('testimony');
       teacher(chapterOne.teacherNotes.testimony);
       instruction('Ask all three questions to build the first case file.');
-      choices(...chapterOne.interviewChoices.map((item,i)=>button(item.label,()=>{addEvidence(item.id,item.revealWhen);if(!state.interviews.includes(item.id))state.interviews.push(item.id);state.feedback=item.response;save();render();el('choices').children[i]?.focus();},{number:i+1,done:state.interviews.includes(item.id)})));
-      if(state.feedback)feedback(state.feedback,true);
+      choices(...chapterOne.interviewChoices.map((item,i)=>{
+        const answerId=`helen-answer-${item.id}`;
+        const questionId=`helen-question-${item.id}`;
+        const expanded=selectedHelenAnswer===item.id && state.interviews.includes(item.id);
+        const row=document.createElement('div');row.className='helen-question-item';
+        const question=button(item.label,()=>{
+          selectedHelenAnswer=item.id;
+          addEvidence(item.id,item.revealWhen);
+          if(!state.interviews.includes(item.id))state.interviews.push(item.id);
+          save();render();
+          el(questionId)?.focus({preventScroll:true});
+          window.requestAnimationFrame(()=>el(answerId)?.scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+        },{number:i+1,done:state.interviews.includes(item.id),className:`choice helen-question${expanded?' is-expanded':''}`});
+        question.id=questionId;
+        question.setAttribute('aria-expanded',String(expanded));
+        question.setAttribute('aria-controls',answerId);
+        const answer=renderHelenAnswer(item.id,answerId);
+        answer.hidden=!expanded;
+        row.append(question,answer);
+        return row;
+      }));
       action('Listen to Julia’s last words →',()=>jump(5),!canEnterScene(toEngine(state),'ch01.closing'));
     }else {
       setHeader('The Investigation Opens','The Speckled Band','The answer is still hidden.','Chapter I · Closing scene','The Words She Cannot Forget','The visitor’s final clue');
@@ -118,6 +155,35 @@ const wideCompositionScenes = new Set(['ch01.observations', 'ch01.testimony', 'c
       if(caseManifest.chapters.find(chapter=>chapter.id==='ch02')?.status==='ready')el('primaryAction').append(button('Continue to Chapter II →',()=>{window.location.search='chapter=ch02';},{className:'action ghost'}));
       el('primaryAction').append(button('Play Chapter I again',restartChapter,{className:'action ghost'}));
     }
+  }
+  function renderHelenAnswer(answerId,panelId){
+    const answer=helenAnswers[answerId];
+    const panel=document.createElement('section');panel.id=panelId;panel.className='helen-answer';panel.setAttribute('role','region');panel.setAttribute('aria-labelledby',`${panelId}-title`);
+    if(!answer)return panel;
+    const heading=document.createElement('h3');heading.id=`${panelId}-title`;heading.textContent='Helen’s answer';
+    const transcript=document.createElement('p');transcript.className='helen-transcript';transcript.textContent=answer.transcript;
+    const controls=document.createElement('div');controls.className='helen-audio-controls';
+    const status=document.createElement('p');status.className='helen-audio-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.textContent='Audio has not been played. You can read Helen’s answer above.';
+    let playButton,pauseButton,replayButton;
+    const setStatus=text=>{status.textContent=text;};
+    const startPlayback=async fromStart=>{
+      if(!helenAudio){
+        helenAudio=new Audio(answer.audio);helenAudio.preload='none';
+        helenAudio.addEventListener('ended',()=>setStatus('Playback finished. You can replay Helen’s answer.'));
+        helenAudio.addEventListener('error',()=>setStatus('Audio is unavailable. You can still read Helen’s answer and continue.'));
+      }
+      const audio=helenAudio;
+      if(fromStart)audio.currentTime=0;
+      try{await audio.play();setStatus('Helen’s answer is playing.');}catch{setStatus('Audio is unavailable. You can still read Helen’s answer and continue.');}
+    };
+    playButton=button('Play answer',()=>startPlayback(false),{className:'mini-btn'});
+    playButton.setAttribute('aria-label','Play Helen’s answer');
+    pauseButton=button('Pause answer',()=>{if(helenAudio){helenAudio.pause();setStatus('Playback paused.');}},{className:'mini-btn'});
+    pauseButton.setAttribute('aria-label','Pause Helen’s answer');
+    replayButton=button('Replay answer',()=>startPlayback(true),{className:'mini-btn'});
+    replayButton.setAttribute('aria-label','Replay Helen’s answer from the beginning');
+    controls.append(playButton,pauseButton,replayButton);
+    panel.append(heading,transcript,controls,status);return panel;
   }
   function openCase(){
     renderCaseFile();

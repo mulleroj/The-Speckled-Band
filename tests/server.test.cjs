@@ -69,6 +69,7 @@ test('request handler serves the entry page and ES modules with correct MIME typ
   }
   const page = await request('/');
   const module = await request('/src/main.js');
+  const audio = await request('/assets/audio/case01/ch01/testimony/ch01.testimony.helen.answer-01.v01.mp3');
   const missing = await request('/not-a-file.js');
   assert.equal(page.status, 200);
   assert.equal(page.headers['content-type'], 'text/html; charset=utf-8');
@@ -76,5 +77,7 @@ test('request handler serves the entry page and ES modules with correct MIME typ
   assert.equal(module.status, 200);
   assert.equal(module.headers['content-type'], 'text/javascript; charset=utf-8');
   assert.match(module.body, /mountChapterTwo/);
+  assert.equal(audio.status, 200);
+  assert.equal(audio.headers['content-type'], 'audio/mpeg');
   assert.equal(missing.status, 404);
 });

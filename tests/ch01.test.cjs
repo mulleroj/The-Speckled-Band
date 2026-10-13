@@ -47,7 +47,7 @@ async function serveLocalApp(context) {
     if (url.pathname === '/' || url.pathname === '/index.html') return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html });
     const file = path.resolve(root, `.${decodeURIComponent(url.pathname)}`);
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) return route.fulfill({ status: 404, body: 'Not found' });
-    const contentType = file.endsWith('.js') ? 'text/javascript; charset=utf-8' : file.endsWith('.png') ? 'image/png' : 'application/octet-stream';
+    const contentType = file.endsWith('.js') ? 'text/javascript; charset=utf-8' : file.endsWith('.png') ? 'image/png' : file.endsWith('.mp3') ? 'audio/mpeg' : 'application/octet-stream';
     return route.fulfill({ status: 200, contentType, body: fs.readFileSync(file) });
   });
 }
@@ -285,6 +285,88 @@ test('full chapter path supports retry, three questions in any order, seven uniq
     assert.equal(await page.locator('#caseJournalPanel .evidence-item').count(), 7);
     assert.doesNotMatch(await page.locator('#storyCopy').innerText(), /the snake|the killer|the solution/i);
     assert.deepEqual(requests.filter(url => !url.startsWith('http://m02.test/')), []);
+  } finally { await context.close(); }
+});
+
+test('Helen testimony presents the approved transcripts and optional mapped audio without duplicating evidence', async () => {
+  const { context, page } = await openFresh({ viewport:{width:390,height:844} });
+  await page.addInitScript(() => {
+    const NativeAudio=window.Audio;
+    window.__helenAudioInstances=[];
+    window.Audio=function(...args){const instance=new NativeAudio(...args);window.__helenAudioInstances.push(instance);return instance;};
+    window.Audio.prototype=NativeAudio.prototype;
+  });
+  await page.reload();
+  const consoleErrors=[];page.on('pageerror',error=>consoleErrors.push(error.message));
+  const answers={
+    family:{question:/Tell us about Stoke Moran/,transcript:'I live at Stoke Moran, in an old country house. Julia and I lived there with our stepfather, Dr Grimesby Roylott. He often gets angry. I am afraid of him.',file:'answer-01.v01.mp3',id:'family'},
+    sister:{question:/What happened to your sister/,transcript:'Julia was going to get married. But she died suddenly, just before the wedding. We still do not know why.',file:'answer-02.v01.mp3',id:'sister'},
+    whistle:{question:/Did Julia notice anything unusual/,transcript:'Julia told me that she had heard a low whistle on several nights. She did not know where it came from.',file:'answer-03.v01.mp3',id:'whistle'}
+  };
+  try {
+    await reachObservations(page,/Give me a moment/);await solveDeduction(page);
+    await page.getByRole('button',{name:'She came by train and travelled along a muddy road.'}).click();
+    await page.getByRole('button',{name:/Hear the visitor’s story/}).click();
+    assert.equal(await page.locator('.helen-answer:not([hidden])').count(),0,'no answer appears before its question is selected');
+    for(const [index,answer] of [answers.family,answers.sister,answers.whistle].entries()){
+      const question=page.getByRole('button',{name:answer.question});
+      await question.click();
+      const row=question.locator('..');
+      const panel=row.locator('.helen-answer');
+      assert.equal(await panel.isVisible(),true);
+      assert.equal(await question.getAttribute('aria-expanded'),'true');
+      assert.equal(await question.getAttribute('aria-controls'),await panel.getAttribute('id'));
+      assert.equal(await question.evaluate(el=>el.nextElementSibling.id),await panel.getAttribute('id'),'answer is directly below its question');
+      assert.equal(await page.locator('.helen-answer:not([hidden])').count(),1,'only one answer is expanded');
+      assert.equal(await panel.locator('.helen-transcript').innerText(),answer.transcript);
+      assert.equal(await panel.locator('.helen-audio-controls button').count(),3);
+      assert.equal(await question.evaluate(el=>document.activeElement===el),true,'opening an answer leaves keyboard focus on its question');
+      assert.equal(await page.locator('#badge').textContent(),String(index+3),'only the selected answer evidence is recorded alongside the two observations');
+      assert.match(await panel.locator('.helen-audio-status').innerText(),/not been played/);
+      const audioResponse=await page.evaluate(async file=>{const response=await fetch(`/assets/audio/case01/ch01/testimony/ch01.testimony.helen.${file}`);return {status:response.status,type:response.headers.get('content-type'),bytes:(await response.arrayBuffer()).byteLength};},answer.file);
+      assert.equal(audioResponse.status,200);assert.match(audioResponse.type,/audio\/mpeg/);assert.ok(audioResponse.bytes>0);
+      assert.equal(await page.getByRole('button',{name:/Listen to Julia’s last words/}).isDisabled(),index<2,'only the existing three question actions gate closing; playback is not required');
+      if(index===0){
+        assert.equal(await page.evaluate(()=>window.__helenAudioInstances.length),0,'audio does not autoplay after question selection');
+        await page.getByRole('button',{name:'Play Helen’s answer',exact:true}).click();
+        await page.waitForFunction(()=>window.__helenAudioInstances.length===1&&(!window.__helenAudioInstances[0].paused||document.querySelector('.helen-audio-status').textContent.includes('unavailable')));
+        const audioState=await page.evaluate(()=>({paused:window.__helenAudioInstances[0].paused,source:window.__helenAudioInstances[0].getAttribute('src')}));
+        assert.equal(audioState.paused,false,'explicit Play starts the selected clip');
+        assert.match(audioState.source,/answer-01\.v01\.mp3$/);
+        await page.getByRole('button',{name:/What happened to your sister/}).click();
+        const stopped=await page.evaluate(()=>({paused:window.__helenAudioInstances[0].paused,source:window.__helenAudioInstances[0].getAttribute('src')}));
+        assert.deepEqual(stopped,{paused:true,source:null},'changing answers stops and releases the prior clip');
+        assert.equal(await page.locator('.helen-answer:not([hidden])').count(),1);
+        assert.equal(await page.getByRole('button',{name:/Tell us about Stoke Moran/}).getAttribute('aria-expanded'),'false');
+        assert.equal(await page.locator('.helen-question-item').nth(0).locator('.helen-answer').isVisible(),false);
+        assert.equal(await page.locator('.helen-question-item').nth(1).locator('.helen-answer').isVisible(),true);
+        assert.match(await page.locator('.helen-question-item').nth(0).locator('.n').innerText(),/✓/,'previous question retains its completion check');
+        assert.equal(await page.getByRole('button',{name:/Tell us about Stoke Moran/}).evaluate(el=>el.classList.contains('is-expanded')),false);
+        assert.equal(await page.getByRole('button',{name:/What happened to your sister/}).evaluate(el=>el.classList.contains('is-expanded')),true,'expanded styling is independent of completion');
+        await page.getByRole('button',{name:/Tell us about Stoke Moran/}).click();
+      }else{
+        await panel.getByRole('button',{name:'Play Helen’s answer',exact:true}).click();
+        await page.waitForFunction(({index})=>window.__helenAudioInstances.length===index+1&&(!window.__helenAudioInstances[index].paused||document.querySelector('.helen-audio-status').textContent.includes('unavailable')),{index},{timeout:5000});
+        assert.match(await page.evaluate(index=>window.__helenAudioInstances[index].getAttribute('src'),index),new RegExp(answer.file.replaceAll('.','\\.')),'Play selects the MP3 mapped to this question');
+        await panel.getByRole('button',{name:'Pause Helen’s answer',exact:true}).click();
+        assert.equal(await page.evaluate(index=>window.__helenAudioInstances[index].paused,index),true,'Pause stops the selected clip');
+        await panel.getByRole('button',{name:/Replay Helen’s answer/}).click();
+        await page.waitForFunction(index=>!window.__helenAudioInstances[index].paused||document.querySelector('.helen-audio-status').textContent.includes('unavailable'),index,{timeout:5000});
+        assert.match(await page.evaluate(index=>window.__helenAudioInstances[index].getAttribute('src'),index),new RegExp(answer.file.replaceAll('.','\\.')),'Replay keeps the same mapped MP3');
+      }
+    }
+    await page.getByRole('button',{name:/Tell us about Stoke Moran/}).click();
+    await page.getByRole('button',{name:/Tell us about Stoke Moran/}).click();
+    assert.equal(await page.locator('#badge').textContent(),'5','reasking a question does not duplicate its evidence');
+    const save=await page.evaluate(()=>JSON.parse(localStorage.getItem('baker-street-save:v2:case.speckled-band')));
+    assert.equal(save.version,3);assert.deepEqual(save.chapters.ch01.interviews,['family','sister','whistle']);
+    await page.reload();
+    assert.equal(await page.locator('.helen-answer:not([hidden]) .helen-transcript').innerText(),answers.whistle.transcript,'reload restores the most recent transcript from existing interview state');
+    const audioButtons=page.locator('.helen-answer:not([hidden]) .helen-audio-controls button');
+    await audioButtons.first().focus();assert.equal(await audioButtons.first().evaluate(el=>document.activeElement===el),true);
+    const layout=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,controls:[...document.querySelectorAll('.helen-answer:not([hidden]) .helen-audio-controls button')].map(b=>b.getBoundingClientRect().height)}));
+    assert.ok(layout.scrollWidth<=layout.clientWidth,'mobile testimony controls do not cause horizontal overflow');assert.ok(layout.controls.every(height=>height>=44),'audio controls meet a 44px touch target');
+    assert.deepEqual(consoleErrors,[]);
   } finally { await context.close(); }
 });
 
