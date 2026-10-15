@@ -1,6 +1,6 @@
 # M05.1 — Location Bible
 
-**Status:** design brief only. Location masters require creator approval.
+**Status:** design brief; the limited Stoke Moran occupied-wing facade architecture master and Julia's and Dr Roylott's bedroom interior masters below are author approved. A complete Stoke Moran location master still requires creator approval.
 **Source rule:** distinguish rooms and journeys explicitly established in the 1892 story from proposed camera views and material treatments. Chapter III onward remains unimplemented; this document must not be treated as a scene script.
 
 ## 221B Baker Street — exterior
@@ -39,6 +39,43 @@
 - **Materials:** old stone and brick, weathered timber, plaster, glass, iron fittings, overgrown but plausible grounds. Avoid generic gothic spikes, impossible scale, and decay inconsistent with occupation.
 - **Perspective:** one exterior master shows central block and inhabited wing clearly enough to support later interior geography. Use restrained distance; do not turn the house into a misleading maze.
 - **Orientation anchors:** central portion, the two curved wings, the ruined wing, the comparatively modern right-hand block, lawn, paths and windows. Lock this three-part facade geometry and the approach route before making interiors. The text establishes these relationships but does not provide measured architectural plans; exact lengths, angles and connection details remain design decisions.
+
+### Approved architecture reference — occupied wing facade (M09.3A)
+
+- **Status:** AUTHOR APPROVED – ARCHITECTURE MASTER, 2026-10-14. This is a limited architectural reference, not approval of a complete Stoke Moran location master or of any scene illustration.
+- **Asset ID:** `loc.case.speckled-band.stoke-moran.occupied-wing-facade.master`; **version:** v01.
+- **Approved file:** `assets/visual/masters/locations/stoke-moran/loc.case.speckled-band.stoke-moran.occupied-wing-facade.master__v01__approved.png`.
+- **Dimensions / SHA-256:** 1536 × 1024 px; `FA51600567CB0424F031773399BD5DC38A6221ED885D4A8EABD3746EB16483F8`.
+- **Binding facade layout from the lawn:** main house connects at the left; exactly three adjacent ground-floor bedroom windows read left-to-right as Roylott (glazed), Julia (closed shutters), Helen's former room (glazed); the scaffolded outer wing end is at the right. All three openings have aligned raised stone sills and stone surrounds. The bedrooms connect to the shared corridor on the opposite side.
+- **Limits:** no characters, doors between these windows, extra window in this three-window row, hidden mechanism, or solution clue is approved by this record. The geometry sketch is a working aid, not a second approved image master. S02 — The Old Manor is separately AUTHOR APPROVED – VISUAL LOCKED under `docs/M09_3B_CH03_S02_OLD_MANOR_VISUAL_LOCK.md`; S03's character scene is separately locked under `docs/M09_3B_CH03_S03_THREE_WINDOWS_VISUAL_LOCK.md`. These scene approvals do not expand or replace the narrow scope of this no-character architecture master.
+- **Individual approval record:** `docs/M09_3A_STOKE_MORAN_OCCUPIED_WING_ARCHITECTURE_MASTER_LOCK.md`.
+
+### Approved lawn story view — Before Nightfall (M09.6)
+
+- **Status:** AUTHOR APPROVED – VISUAL LOCKED, 2026-10-15; scene-specific story illustration, not a new or complete Stoke Moran location master.
+- **Scene ID / file:** `ch03.s06.before-nightfall` — `assets/visual/variants/scenes/stoke-moran/scene.case01.ch03-s06.before-nightfall__v01__approved.png`.
+- **Dimensions / SHA-256:** 1536 × 1024 px; `1EE371560C4F82364017D2ABAD0ACC035F229CF84034E9C8FEB3BB6DAEB0721D`.
+- **Continuity and story boundary:** the image shows Holmes, Watson, and Helen in daytime on the lawn before evening, with the occupied wing as the same-house context. It does not depict the lamp signal, the night watch, Helen's move, a snake, or the solution. The full story-image approval is limited to this scene and recorded in `docs/M09_6_CH03_S06_BEFORE_NIGHTFALL_VISUAL_LOCK.md`; S02/S03 illustrations and the facade master remain separate references.
+
+### Approved interior reference — Julia's former bedroom (M09.4A)
+
+- **Status:** AUTHOR APPROVED – INTERIOR MASTER, 2026-10-14. This is a limited empty-room reference for future spatial continuity and interactive exploration, not approval of the S04 story illustration or the complete Stoke Moran interior.
+- **Scene ID:** `ch03.s04.unusual-details`; **asset ID:** `loc.case.speckled-band.stoke-moran.julias-bedroom-interior.master`; **version:** v01.
+- **Approved file:** `assets/visual/masters/locations/stoke-moran/loc.case.speckled-band.stoke-moran.julias-bedroom-interior.master__v01__approved.png`.
+- **Dimensions / SHA-256:** 1536 × 1024 px; `3C9021FC77A9FE284CEC31CA591C516EB4F24CB7FEDD4D765D2655CF008E6997`.
+- **Binding layout:** Julia's former middle bedroom, now occupied by Helen, has a lawn-facing exterior window and an entrance from the shared corridor on the opposite side of the bedrooms. Preserve the depicted relations among the narrow white bed, pillow, bell rope and tassel, high wall opening, window, and corridor-side entrance. Visible furnishings include the low ceiling, oak panelling, old floorboards, fireplace, chest, dressing table left of the window, two wicker chairs, and a smaller central patterned carpet.
+- **Spoiler boundary:** do not show how the bed is fixed or explain the bell rope or opening's significance; do not connect them as a mechanism or reveal the death's cause or solution. No snake or other solution-bearing detail is approved.
+- **Scope limit:** this empty interior master is separate from the S04 story illustration, now independently AUTHOR APPROVED – VISUAL LOCKED in `docs/M09_4B_CH03_S04_UNUSUAL_DETAILS_VISUAL_LOCK.md`. The master remains the no-character reference for room continuity and future exploration; the story PNG does not replace it. Neither record implies runtime integration or hotspot implementation.
+
+### Approved interior reference — Dr Roylott's bedroom (M09.5A)
+
+- **Status:** AUTHOR APPROVED – INTERIOR MASTER, 2026-10-14. Approval applies only to the empty room image as a spatial reference for future interactive exploration; it is not approval of an S05 story illustration or the complete Stoke Moran interior.
+- **Scene ID:** `ch03.s05.roylott-room`; **asset ID:** `loc.case.speckled-band.stoke-moran.roylotts-bedroom-interior.master`; **version:** v01.
+- **Approved file:** `assets/visual/masters/locations/stoke-moran/loc.case.speckled-band.stoke-moran.roylotts-bedroom-interior.master__v01__approved.png`.
+- **Dimensions / SHA-256:** 1536 × 1024 px; `761F78A60F4E9640E936D3EB104B3B2345FB4638E9344CF040158908CD402910`.
+- **Binding spatial and object contract:** Roylott's larger, plain ground-floor room is nearest the main building and immediately adjacent to Julia's middle room. It has one lawn-facing window and an entrance from the shared corridor on the opposite side; there is no passage between bedrooms. Preserve the master’s camp bed, closed iron safe with one small saucer of milk on top, plain wooden chair, armchair, round table, book shelf, and looped dog-lash at the bed corner.
+- **Interpretation boundary:** treat each object as an ordinary, unexplained room detail. Do not reveal or imply its purpose, open the safe, add an animal, or introduce a mechanism or solution clue.
+- **Scope limit:** the no-character master is a separate location/exploration asset from the character-led S05 story illustration, now independently AUTHOR APPROVED – VISUAL LOCKED in `docs/M09_5B_CH03_S05_ROYLOTT_ROOM_VISUAL_LOCK.md`. The master is not S05 scene-illustration coverage; the approved story PNG does not replace it. See `docs/M09_5A_ROYLOTTS_ROOM_INTERIOR_MASTER_LOCK.md` for this master’s individual approval record. No runtime integration or hotspot implementation is implied.
 
 ## Stoke Moran — interior and investigation corridor
 
