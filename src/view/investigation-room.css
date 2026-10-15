@@ -1,0 +1,275 @@
+.investigation-room {
+  --investigation-ink: #f1ead9;
+  --investigation-muted: #c5c2b2;
+  --investigation-gold: #e1bd7b;
+  color: var(--investigation-ink);
+  font: 1rem/1.55 Georgia, 'Times New Roman', serif;
+}
+
+.investigation-room__title,
+.investigation-room__detail-title {
+  margin: 0 0 .8rem;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 400;
+}
+
+.investigation-room__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #181b18;
+  border: 1px solid #756449;
+}
+
+.investigation-room__discovery {
+  min-height: 44px;
+  margin: 0 0 .65rem;
+  padding: .55rem .8rem;
+  border: 1px solid #786b50;
+  border-radius: 3px;
+  color: var(--investigation-ink);
+  background: #202a25;
+  font: 600 .9rem/1.35 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.investigation-room__discovery:hover,
+.investigation-room__discovery:focus-visible {
+  border-color: var(--investigation-gold);
+  outline: 3px solid var(--investigation-gold);
+  outline-offset: 2px;
+}
+
+.investigation-room__discovery[aria-pressed='true'] {
+  color: #fff3d4;
+  border-color: var(--investigation-gold);
+}
+
+.investigation-room__workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.investigation-room.has-selection .investigation-room__workspace {
+  grid-template-columns: minmax(0, 1.65fr) minmax(17.5rem, 1fr);
+}
+
+.investigation-room__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.investigation-room__hotspots {
+  position: absolute;
+  inset: 0;
+}
+
+.investigation-room__target {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #fff9e9;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.investigation-room__target:hover,
+.investigation-room__target:focus-visible,
+.investigation-room__target.is-explored,
+.investigation-room__target.is-selected {
+  border-color: #f5d89b;
+  background: #15201b22;
+}
+
+.investigation-room__target:focus-visible {
+  outline: 3px solid #fff2ca;
+  outline-offset: 2px;
+}
+
+.investigation-room__marker {
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid #f2d294;
+  border-radius: 50%;
+  background: #15201be8;
+  color: #fff4d9;
+  font: 700 .85rem/1 Arial, sans-serif;
+  box-shadow: 0 1px 5px #000b;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .15s ease;
+}
+
+.investigation-room.has-points-of-interest .investigation-room__marker {
+  opacity: 1;
+  visibility: visible;
+}
+
+.investigation-room__list-title {
+  margin: 1rem 0 .4rem;
+  color: #e8cf9e;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.investigation-room__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.investigation-room__list-button,
+.investigation-room__back,
+.investigation-room__answer {
+  min-height: 48px;
+  border: 1px solid #786b50;
+  border-radius: 3px;
+  padding: .65rem .8rem;
+  color: var(--investigation-ink);
+  background: #202a25;
+  font: 600 .9rem/1.35 Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.investigation-room__list-button {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .25rem;
+}
+
+.investigation-room__list-button[aria-pressed='true'] {
+  border-color: var(--investigation-gold);
+  box-shadow: inset 0 0 0 1px var(--investigation-gold);
+}
+
+.investigation-room__states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .75rem;
+}
+
+.investigation-room__examined,
+.investigation-room__answered {
+  color: var(--investigation-muted);
+  font-size: .76rem;
+  font-weight: 400;
+}
+
+.investigation-room__list-button:hover,
+.investigation-room__list-button:focus-visible,
+.investigation-room__back:hover,
+.investigation-room__back:focus-visible,
+.investigation-room__answer:hover,
+.investigation-room__answer:focus-visible {
+  border-color: var(--investigation-gold);
+  outline: 3px solid var(--investigation-gold);
+  outline-offset: 2px;
+}
+
+.investigation-room__status,
+.investigation-room__detail {
+  margin-top: 1rem;
+  border: 1px solid #88724f;
+  border-left: 3px solid #d2ad70;
+  padding: clamp(.85rem, 2.5vw, 1.25rem);
+  background: #1c2723;
+}
+
+.investigation-room__detail {
+  min-width: 0;
+  margin: 0;
+}
+
+.investigation-room__detail-title:focus {
+  outline: 3px solid var(--investigation-gold);
+  outline-offset: 4px;
+}
+
+.investigation-room__detail[hidden],
+.investigation-room__frame[hidden],
+.investigation-room__list[hidden],
+.investigation-room__list-title[hidden] {
+  display: none;
+}
+
+.investigation-room__back {
+  margin-bottom: .75rem;
+  text-align: center;
+}
+
+.investigation-room__label {
+  margin: .7rem 0 .15rem;
+  color: var(--investigation-gold);
+  font: .76rem/1.3 Arial, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.investigation-room__observation {
+  margin: 0 0 .75rem;
+  font-size: 1.05rem;
+}
+
+.investigation-room__prompt {
+  margin: 0 0 .5rem;
+  color: #e5d9bf;
+}
+
+.investigation-room__answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+}
+
+.investigation-room__answer[aria-pressed='true'] {
+  border-color: var(--investigation-gold);
+  box-shadow: inset 0 0 0 1px var(--investigation-gold);
+}
+
+.investigation-room__feedback {
+  margin: .7rem 0 0;
+  color: #e8cf9e;
+}
+
+@media (max-width: 640px) {
+  .investigation-room.has-selection .investigation-room__workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .investigation-room__list,
+  .investigation-room__answers {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .investigation-room *,
+  .investigation-room *::before,
+  .investigation-room *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

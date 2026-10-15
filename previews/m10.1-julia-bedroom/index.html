@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131a18">
+  <title>M10.1.2 · Julia’s Room Investigation Preview</title>
+  <link rel="stylesheet" href="../../src/view/investigation-room.css">
+  <style>
+    :root { color-scheme: dark; font-family: Georgia, 'Times New Roman', serif; background: #101715; color: #f0ead9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    main { width: min(1180px, 100% - 32px); margin: 0 auto; padding: 1.3rem 0 2.5rem; }
+    .prototype-header { margin: 0 0 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid #514a3b; }
+    .prototype-header p { margin: .35rem 0 0; color: #d1c9b6; }
+    .prototype-kicker { color: #e7c784; font: .76rem/1.4 Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    .prototype-title { margin: .25rem 0; font-size: clamp(1.65rem, 4vw, 2.5rem); font-weight: 400; }
+    .author-status, .development-notes { font: .82rem/1.5 Arial, sans-serif; color: #d1c9b6; }
+    .author-status { display: inline-block; margin-top: .45rem; color: #f0d8a8; }
+    .development-notes { margin-top: 1.5rem; border-top: 1px solid #514a3b; padding-top: .85rem; }
+    .development-notes h2 { margin: 0 0 .4rem; color: #e7c784; font-size: .95rem; font-weight: 600; }
+    .development-notes p { margin: .35rem 0; }
+    button:focus-visible { outline: 3px solid #fff0c5; outline-offset: 3px; }
+    @media (max-width: 520px) { main { width: calc(100% - 24px); padding-top: 1rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="prototype-header">
+      <span class="prototype-kicker">Julia’s Room · Investigation</span>
+      <h1 class="prototype-title">Unusual Details</h1>
+      <p>Look carefully around Julia's room. Examine anything that seems unusual.</p>
+    </header>
+    <div id="investigation-root"></div>
+    <section class="development-notes" aria-labelledby="development-notes-title">
+      <h2 id="development-notes-title">Development notes</h2>
+      <p class="author-status">M10.1.2 – AUTHOR APPROVED – UX PROTOTYPE LOCKED</p>
+      <p>Previous review checkpoint: M10.1.1 – UX REVIEW REQUIRED.</p>
+      <p>Isolated prototype using the approved room master. This preview does not grant evidence or save progress.</p>
+      <p>The two observation sentences reproduce the locked S04 script. Learning questions and feedback are author-approved for this isolated prototype.</p>
+    </section>
+  </main>
+  <script type="module">
+    import { mountInvestigationRoom } from '../../src/view/investigation-room.js';
+
+    const approvedImage = '../../assets/visual/masters/locations/stoke-moran/loc.case.speckled-band.stoke-moran.julias-bedroom-interior.master__v01__approved.png';
+    mountInvestigationRoom(document.querySelector('#investigation-root'), {
+      image: approvedImage,
+      alt: 'An empty bedroom with an exterior window, a narrow bed on the right, a bell rope beside its pillow, and a small opening high on the wall.',
+      hotspots: [
+        {
+          id: 'bell-rope',
+          label: 'Bell rope beside the bed',
+          bounds: [0.875, 0.44, 0.08, 0.22],
+          observation: 'Beside it hung a thick bell rope, its tassel lying on the pillow.',
+          prompt: 'What can Watson record from sight alone?',
+          choices: [
+            { label: 'A thick rope hangs beside the bed.', correct: true },
+            { label: 'Its purpose is known.', correct: false }
+          ],
+          correctFeedback: 'That is an observation Watson can record.',
+          retryFeedback: "We cannot know the rope's purpose from sight alone."
+        },
+        {
+          id: 'small-opening',
+          label: 'Small opening high in the wall',
+          bounds: [0.914, 0.079, 0.071, 0.092],
+          observation: 'A small opening sat high in the wall above the rope.',
+          prompt: 'Which question still needs investigating?',
+          choices: [
+            { label: 'What is the opening used for?', correct: true },
+            { label: 'Where is the opening?', correct: false }
+          ],
+          correctFeedback: 'Its position is visible, but its purpose is still unknown.',
+          retryFeedback: 'Watson can see where the opening is. Its purpose needs further investigation.'
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
