@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131a18">
+  <title>M10.3 · Roylott’s Room Investigation Preview</title>
+  <link rel="stylesheet" href="../../src/view/investigation-room.css">
+  <style>
+    :root { color-scheme: dark; font-family: Georgia, 'Times New Roman', serif; background: #101715; color: #f0ead9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    main { width: min(1180px, 100% - 32px); margin: 0 auto; padding: 1.3rem 0 2.5rem; }
+    .prototype-header { margin: 0 0 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid #514a3b; }
+    .prototype-header p { margin: .35rem 0 0; color: #d1c9b6; }
+    .prototype-kicker { color: #e7c784; font: .76rem/1.4 Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    .prototype-title { margin: .25rem 0; font-size: clamp(1.65rem, 4vw, 2.5rem); font-weight: 400; }
+    .review-label, .development-controls, .development-notes { font: .82rem/1.5 Arial, sans-serif; color: #d1c9b6; }
+    .review-label { display: block; margin-top: .45rem; color: #f0d8a8; }
+    .development-controls { margin: 0 0 1rem; border: 1px dashed #8d7856; padding: .8rem; background: #191f1c; }
+    .development-controls strong { display: block; color: #f0d8a8; }
+    .development-controls p { margin: .25rem 0 .6rem; }
+    .development-controls__buttons { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .development-controls button { min-height: 44px; padding: .45rem .75rem; border: 1px solid #786b50; border-radius: 3px; color: #f1ead9; background: #202a25; font: 600 .85rem/1.3 Arial, sans-serif; cursor: pointer; }
+    .development-controls button[aria-pressed="true"] { border-color: #e1bd7b; box-shadow: inset 0 0 0 1px #e1bd7b; }
+    .development-controls button:hover, .development-controls button:focus-visible { outline: 3px solid #fff0c5; outline-offset: 2px; }
+    .development-notes { margin-top: 1.5rem; border-top: 1px solid #514a3b; padding-top: .85rem; }
+    .development-notes h2 { margin: 0 0 .4rem; color: #e7c784; font-size: .95rem; font-weight: 600; }
+    .development-notes p { margin: .35rem 0; }
+    @media (max-width: 520px) { main { width: calc(100% - 24px); padding-top: 1rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="prototype-header">
+      <span class="prototype-kicker">Chapter III · S05 · Isolated investigation preview</span>
+      <h1 class="prototype-title">Roylott’s Room</h1>
+      <p>Look closely. Choose what Watson can record, and keep facts separate from ideas.</p>
+      <p class="review-label">M10.3.1 – AUTHOR APPROVED – UX PROTOTYPE LOCKED</p>
+      <p class="review-label">AUTHOR APPROVED – PROTOTYPE LEARNING COPY LOCKED</p>
+    </header>
+
+    <section class="development-controls" aria-label="Development preview controls">
+      <strong>Development preview controls</strong>
+      <p>Choose a preview stage. This control is not part of the story and does not change story progress or save data.</p>
+      <div class="development-controls__buttons" role="group" aria-label="Development preview stages">
+        <button type="button" data-stage="0" aria-pressed="true">Set preview stage 1</button>
+        <button type="button" data-stage="1" aria-pressed="false">Set preview stage 2</button>
+        <button type="button" data-stage="2" aria-pressed="false">Set preview stage 3</button>
+        <button type="button" data-stage="3" aria-pressed="false">Set preview stage 4</button>
+      </div>
+      <p id="development-stage-status" aria-live="polite">Preview stage 1 of 4.</p>
+    </section>
+
+    <div id="investigation-root"></div>
+
+    <section class="development-notes" aria-labelledby="development-notes-title">
+      <h2 id="development-notes-title">Development notes</h2>
+      <p>This is an isolated UX preview using the approved room master. Stage controls simulate preview availability only; they do not represent a real story playthrough.</p>
+      <p>Interactions do not grant evidence, change Chapter III progression, or save state. Learning questions and feedback: AUTHOR APPROVED – PROTOTYPE LEARNING COPY LOCKED.</p>
+    </section>
+  </main>
+
+  <script type="module">
+    import { mountInvestigationRoom } from '../../src/view/investigation-room.js';
+
+    const approvedImage = '../../assets/visual/masters/locations/stoke-moran/loc.case.speckled-band.stoke-moran.roylotts-bedroom-interior.master__v01__approved.png';
+    const allHotspots = [
+      {
+        id: 'iron-safe', label: 'Closed iron safe', markerLabel: '•', bounds: [0.526, 0.439, 0.118, 0.218],
+        observation: 'Holmes tapped the large iron safe.',
+        prompt: 'Which note keeps Helen’s memory separate from what Watson sees?',
+        choices: [
+          { label: 'Helen remembers papers inside from years ago.', correct: true },
+          { label: 'Watson sees papers inside the safe now.', correct: false }
+        ],
+        correctFeedback: 'Yes. This is Helen’s memory. The safe stays closed, and Watson does not see inside.',
+        retryFeedback: 'Helen remembers seeing papers years ago. The safe stays closed.',
+        secondaryActivity: {
+          progressId: 'milk-saucer',
+          actionLabel: 'Inspect the saucer on top', closeLabel: 'Hide the saucer detail', title: 'Small saucer of milk',
+          observation: 'A small saucer of milk stands on the iron safe.',
+          prompt: 'Which note keeps sight separate from Helen’s answer?',
+          choices: [
+            { label: 'Watson sees milk; Helen reports the animals.', correct: true },
+            { label: 'Watson sees an animal drink the milk.', correct: false }
+          ],
+          correctFeedback: 'Yes. Watson sees the saucer. Helen reports that Roylott has a cheetah and a baboon.',
+          retryFeedback: 'Helen reports the animals. Watson does not see one drink from the saucer.'
+        }
+      },
+      {
+        id: 'wooden-chair', label: 'Plain wooden chair', markerLabel: '•', bounds: [0.207, 0.518, 0.094, 0.211],
+        observation: 'Holmes crouched before a plain wooden chair and examined its seat with great care. He said the point was settled, but he did not tell Watson what he had found.',
+        prompt: 'What does Watson know about Holmes’s examination?',
+        choices: [
+          { label: 'Holmes examined the seat; Watson does not know the result.', correct: true },
+          { label: 'Holmes told Watson exactly what he found.', correct: false }
+        ],
+        correctFeedback: 'Yes. Watson saw the careful examination, but Holmes kept the result to himself.',
+        retryFeedback: 'Holmes examined the chair, but Watson was not told the result.'
+      },
+      {
+        id: 'looped-lash', label: 'Looped lash by the bed', markerLabel: '•', bounds: [0.612, 0.565, 0.078, 0.274],
+        observation: 'A small dog-lash hung from the corner of the bed. Its end was curled and tied into a loop of whip-cord. Watson did not know why it was tied.',
+        prompt: 'Which note stays with what Watson can see?',
+        choices: [
+          { label: 'A lash has a curled end tied into a loop.', correct: true },
+          { label: 'Watson knows what the loop is for.', correct: false }
+        ],
+        correctFeedback: 'Yes. The loop is visible. Its purpose is still unknown to Watson.',
+        retryFeedback: 'Watson can describe the loop, but he does not know its purpose.'
+      }
+    ];
+
+    const phases = [
+      ['iron-safe'],
+      ['iron-safe'],
+      ['iron-safe', 'wooden-chair'],
+      ['iron-safe', 'wooden-chair', 'looped-lash']
+    ];
+    const root = document.querySelector('#investigation-root');
+    const stageStatus = document.querySelector('#development-stage-status');
+    const stageButtons = [...document.querySelectorAll('[data-stage]')];
+    function showStage(index) {
+      stageButtons.forEach((button, buttonIndex) => button.setAttribute('aria-pressed', String(index === buttonIndex)));
+      stageStatus.textContent = `Preview stage ${index + 1} of ${phases.length}.`;
+      mountInvestigationRoom(root, {
+        image: approvedImage,
+        alt: 'A wide view of a plain, furnished bedroom.',
+        title: 'Roylott’s Room',
+        listTitle: 'Choose an available detail',
+        collectionLabel: 'Available room details to examine',
+        progressLabel: 'details',
+        backLabel: 'Back to the room',
+        observationTiming: 'after-answer',
+        hotspots: allHotspots.filter(hotspot => phases[index].includes(hotspot.id)).map(hotspot => {
+          if (hotspot.id === 'iron-safe' && index === 0) {
+            const { secondaryActivity, ...safeOnly } = hotspot;
+            return safeOnly;
+          }
+          return hotspot;
+        })
+      });
+    }
+    stageButtons.forEach(button => button.addEventListener('click', () => showStage(Number(button.dataset.stage))));
+    showStage(0);
+  </script>
+</body>
+</html>

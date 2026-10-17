@@ -181,8 +181,7 @@ test('M10.2 defers main and shutter observations until an answer, including retr
     await left.click();
     assert.equal(await page.getByRole('button', { name: 'Back to the windows' }).count(), 1);
     assert.equal(await page.locator('.investigation-room__image').isVisible(), true);
-    assert.equal(await page.locator('.investigation-room__question .investigation-room__observation').isVisible(), false);
-    assert.equal(await page.locator('.investigation-room__question .investigation-room__observation').textContent(), '');
+    assert.equal(await page.locator('.investigation-room__question .investigation-room__label, .investigation-room__question .investigation-room__observation').count(), 0);
     assert.equal(await page.locator('.investigation-room__detail').innerText().then(text => text.includes('Glass panes sit inside a stone frame.')), false);
     assert.doesNotMatch(await page.locator('.investigation-room__image').getAttribute('alt'), /glass panes|shutters/i);
     assert.deepEqual(leftHitBounds.widthStyle, '9.64%');
@@ -206,8 +205,7 @@ test('M10.2 defers main and shutter observations until an answer, including retr
     await page.getByRole('button', { name: 'Closed wooden shutters cover the opening.' }).click();
     assert.equal(await page.locator('.investigation-room__feedback').first().innerText(), 'Yes. The closed shutters are visible. Their operation has not been tested here.');
     await page.getByRole('button', { name: 'Look more closely at the shutters' }).click();
-    assert.equal(await page.locator('.investigation-room__secondary .investigation-room__observation').isVisible(), false);
-    assert.equal(await page.locator('.investigation-room__secondary .investigation-room__observation').textContent(), '');
+    assert.equal(await page.locator('.investigation-room__secondary .investigation-room__label, .investigation-room__secondary .investigation-room__observation').count(), 0);
     await page.getByRole('button', { name: 'Clear glass fills the panels.' }).click();
     assert.equal(await page.locator('.investigation-room__secondary .investigation-room__feedback').innerText(), 'Look at the panels again. They are made of horizontal wooden slats.');
     assert.equal(await page.locator('.investigation-room__secondary .investigation-room__observation').isVisible(), true);

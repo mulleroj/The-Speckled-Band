@@ -35,7 +35,8 @@ export function mountInvestigationRoom(root, {
       || !hotspot.prompt || !Array.isArray(hotspot.choices) || hotspot.choices.length < 2
       || (hotspot.secondaryActivity && (!hotspot.secondaryActivity.actionLabel || !hotspot.secondaryActivity.prompt
         || !hotspot.secondaryActivity.observation || !Array.isArray(hotspot.secondaryActivity.choices)
-        || hotspot.secondaryActivity.choices.length < 2))) {
+        || hotspot.secondaryActivity.choices.length < 2
+        || (hotspot.secondaryActivity.progressId !== undefined && !hotspot.secondaryActivity.progressId)))) {
       throw new TypeError(`Invalid normalized hotspot: ${hotspot.id || 'unknown'}`);
     }
   }
@@ -43,6 +44,7 @@ export function mountInvestigationRoom(root, {
   const explored = new Set();
   const answeredQuestions = new Set();
   const answeredHotspots = new Set();
+  const answeredProgressItems = new Set();
   const responses = new Map();
   let returnFocus = null;
   let selectedId = null;
@@ -85,16 +87,21 @@ export function mountInvestigationRoom(root, {
   const observationLabel = make('p', 'investigation-room__label', 'Observation');
   const observation = make('p', 'investigation-room__observation');
   const exercise = make('div', 'investigation-room__exercise');
-  detail.append(close, objectTitle, observationLabel, observation, exercise);
+  detail.append(close, objectTitle, exercise);
+  if (observationTiming === 'on-open') {
+    detail.insertBefore(observationLabel, exercise);
+    detail.insertBefore(observation, exercise);
+  }
   workspace.append(frame, detail);
 
   const status = make('p', 'investigation-room__status');
   status.setAttribute('aria-live', 'polite');
   const buttons = new Map();
+  const progressItemCount = hotspots.length + hotspots.filter(hotspot => hotspot.secondaryActivity?.progressId).length;
   function updateExplored() {
     const count = explored.size;
     const answeredCount = answeredQuestions.size;
-    const exploredMessage = count === 0 ? `No ${progressLabel} examined yet.` : `${count} of ${hotspots.length} ${progressLabel} examined.`;
+    const exploredMessage = count === 0 ? `No ${progressLabel} examined yet.` : `${count} of ${progressItemCount} ${progressLabel} examined.`;
     status.textContent = `${exploredMessage} ${answeredCount} ${answeredCount === 1 ? 'question' : 'questions'} answered.`;
     for (const hotspot of hotspots) {
       const examined = explored.has(hotspot.id);
@@ -112,9 +119,24 @@ export function mountInvestigationRoom(root, {
       target.setAttribute('aria-label', `Examine ${hotspot.label}, ${states.join(', ')}`);
       target.querySelector('.investigation-room__marker').textContent = examined ? '✓' : (hotspot.markerLabel ?? String(hotspots.indexOf(hotspot) + 1));
     }
+    for (const hotspot of hotspots) {
+      const secondary = hotspot.secondaryActivity;
+      if (!secondary?.progressId) continue;
+      const action = shell.querySelector(`[data-progress-action="${CSS.escape(secondary.progressId)}"]`);
+      if (!action) continue;
+      const secondaryExamined = explored.has(secondary.progressId);
+      const secondaryAnswered = answeredProgressItems.has(secondary.progressId);
+      const actionLabel = action.getAttribute('aria-expanded') === 'true' ? (secondary.closeLabel || 'Hide this detail') : secondary.actionLabel;
+      action.setAttribute('aria-label', `${actionLabel}, ${secondaryExamined ? 'examined' : 'not examined'}, ${secondaryAnswered ? 'question answered' : 'question not answered'}`);
+      const states = shell.querySelector(`[data-progress-state="${CSS.escape(secondary.progressId)}"]`);
+      if (states) {
+        states.querySelector('.investigation-room__examined').textContent = secondaryExamined ? 'Examined' : 'Not examined';
+        states.querySelector('.investigation-room__answered').textContent = secondaryAnswered ? 'Question answered' : 'Question not answered';
+      }
+    }
   }
 
-  function createQuestion(hotspot, activity, activityKey, className) {
+  function createQuestion(hotspot, activity, activityKey, className, progressId = hotspot.id) {
     const panel = make('div', className);
     const prompt = make('p', 'investigation-room__prompt', activity.prompt);
     const answers = make('div', 'investigation-room__answers');
@@ -128,7 +150,8 @@ export function mountInvestigationRoom(root, {
       if (responses.get(responseKey) === index) answer.setAttribute('aria-pressed', 'true');
       answer.addEventListener('click', () => {
         answeredQuestions.add(responseKey);
-        answeredHotspots.add(hotspot.id);
+        if (progressId === hotspot.id) answeredHotspots.add(hotspot.id);
+        answeredProgressItems.add(progressId);
         responses.set(responseKey, index);
         feedback.hidden = false;
         feedback.textContent = choice.correct ? activity.correctFeedback : activity.retryFeedback;
@@ -145,17 +168,20 @@ export function mountInvestigationRoom(root, {
     }
     panel.append(prompt, answers, feedback);
     if (observationTiming === 'after-answer') {
-      const deferredObservationLabel = make('p', 'investigation-room__label', 'Observation');
       const hasPreviousResponse = previousResponse !== undefined;
-      const deferredObservation = make('p', 'investigation-room__observation', hasPreviousResponse ? activity.observation : '');
-      deferredObservation.hidden = !hasPreviousResponse;
-      deferredObservation.setAttribute('role', 'status');
-      panel.append(deferredObservationLabel, deferredObservation);
+      let deferredObservationLabel = null;
+      let deferredObservation = null;
+      const showObservation = () => {
+        if (deferredObservationLabel) return;
+        deferredObservationLabel = make('p', 'investigation-room__label', 'Observation');
+        deferredObservation = make('p', 'investigation-room__observation', activity.observation);
+        deferredObservation.setAttribute('role', 'status');
+        panel.insertBefore(deferredObservationLabel, feedback);
+        panel.insertBefore(deferredObservation, feedback);
+      };
+      if (hasPreviousResponse) showObservation();
       answers.addEventListener('click', event => {
-        if (event.target.closest('button')) {
-          deferredObservation.hidden = false;
-          deferredObservation.textContent = activity.observation;
-        }
+        if (event.target.closest('button')) showObservation();
       });
     }
     return panel;
@@ -166,15 +192,24 @@ export function mountInvestigationRoom(root, {
     returnFocus = trigger;
     selectedId = hotspot.id;
     objectTitle.textContent = hotspot.label;
-    observation.textContent = observationTiming === 'after-answer' ? '' : hotspot.observation;
-    observationLabel.hidden = observationTiming === 'after-answer';
-    observation.hidden = observationTiming === 'after-answer';
+    if (observationTiming === 'on-open') {
+      observation.textContent = hotspot.observation;
+      observationLabel.hidden = false;
+      observation.hidden = false;
+    }
     exercise.replaceChildren();
     exercise.append(createQuestion(hotspot, hotspot, 'main', 'investigation-room__question'));
     if (hotspot.secondaryActivity) {
       const secondary = hotspot.secondaryActivity;
       const action = make('button', 'investigation-room__secondary-action', secondary.actionLabel);
       action.type = 'button';
+      if (secondary.progressId) action.dataset.progressAction = secondary.progressId;
+      const secondaryStates = secondary.progressId ? make('span', 'investigation-room__states') : null;
+      if (secondaryStates) {
+        secondaryStates.dataset.progressState = secondary.progressId;
+        secondaryStates.append(make('span', 'investigation-room__examined', 'Not examined'));
+        secondaryStates.append(make('span', 'investigation-room__answered', 'Question not answered'));
+      }
       action.setAttribute('aria-controls', 'investigation-secondary-detail');
       action.setAttribute('aria-expanded', 'false');
       const panel = make('section', 'investigation-room__secondary');
@@ -189,15 +224,19 @@ export function mountInvestigationRoom(root, {
         : null;
       panel.append(secondaryTitle);
       if (secondaryObservation) panel.append(secondaryObservation);
-      panel.append(createQuestion(hotspot, secondary, 'secondary', 'investigation-room__question'));
+      panel.append(createQuestion(hotspot, secondary, 'secondary', 'investigation-room__question', secondary.progressId || hotspot.id));
       action.addEventListener('click', () => {
         const opening = panel.hidden;
+        if (opening && secondary.progressId) explored.add(secondary.progressId);
         panel.hidden = !opening;
         action.setAttribute('aria-expanded', String(opening));
         action.textContent = opening ? (secondary.closeLabel || 'Hide this detail') : secondary.actionLabel;
+        updateExplored();
         if (opening) secondaryTitle.focus({ preventScroll: true });
       });
-      exercise.append(action, panel);
+      exercise.append(action);
+      if (secondaryStates) exercise.append(secondaryStates);
+      exercise.append(panel);
     }
     detail.hidden = false;
     shell.classList.add('has-selection');
