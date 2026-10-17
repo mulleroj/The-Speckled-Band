@@ -10,26 +10,46 @@ const make = (tag, className, text) => {
  * Coordinates are normalized against the original image dimensions (0–1).
  * This component deliberately has no storage, evidence, or game-state dependencies.
  */
-export function mountInvestigationRoom(root, { image, alt, hotspots }) {
+export function mountInvestigationRoom(root, {
+  image,
+  alt,
+  title = 'Julia’s Room',
+  listTitle = 'Choose an object',
+  collectionLabel = 'Room objects to examine',
+  progressLabel = 'objects',
+  backLabel = 'Back to the room',
+  observationTiming = 'on-open',
+  markerStyle = 'default',
+  hotspots
+}) {
   if (!(root instanceof HTMLElement)) throw new TypeError('A room host element is required.');
+  if (!['on-open', 'after-answer'].includes(observationTiming)) throw new TypeError('Invalid observation timing.');
+  if (!['default', 'compact-top-edge'].includes(markerStyle)) throw new TypeError('Invalid marker style.');
   if (!Array.isArray(hotspots) || hotspots.length === 0) throw new TypeError('At least one hotspot is required.');
   for (const hotspot of hotspots) {
     if (!hotspot.id || !hotspot.label || !hotspot.observation || !Array.isArray(hotspot.bounds)
       || hotspot.bounds.length !== 4 || hotspot.bounds.some(value => !Number.isFinite(value) || value < 0 || value > 1)
+      || hotspot.bounds[2] <= 0 || hotspot.bounds[3] <= 0
       || hotspot.bounds[0] - hotspot.bounds[2] / 2 < 0 || hotspot.bounds[0] + hotspot.bounds[2] / 2 > 1
-      || hotspot.bounds[1] - hotspot.bounds[3] / 2 < 0 || hotspot.bounds[1] + hotspot.bounds[3] / 2 > 1) {
+      || hotspot.bounds[1] - hotspot.bounds[3] / 2 < 0 || hotspot.bounds[1] + hotspot.bounds[3] / 2 > 1
+      || !hotspot.prompt || !Array.isArray(hotspot.choices) || hotspot.choices.length < 2
+      || (hotspot.secondaryActivity && (!hotspot.secondaryActivity.actionLabel || !hotspot.secondaryActivity.prompt
+        || !hotspot.secondaryActivity.observation || !Array.isArray(hotspot.secondaryActivity.choices)
+        || hotspot.secondaryActivity.choices.length < 2))) {
       throw new TypeError(`Invalid normalized hotspot: ${hotspot.id || 'unknown'}`);
     }
   }
 
   const explored = new Set();
-  const answered = new Set();
+  const answeredQuestions = new Set();
+  const answeredHotspots = new Set();
   const responses = new Map();
   let returnFocus = null;
   let selectedId = null;
   const shell = make('section', 'investigation-room');
+  if (markerStyle === 'compact-top-edge') shell.classList.add('marker-style--compact-top-edge');
   shell.setAttribute('aria-labelledby', 'investigation-room-title');
-  const heading = make('h2', 'investigation-room__title', 'Julia’s Room');
+  const heading = make('h2', 'investigation-room__title', title);
   heading.id = 'investigation-room-title';
   const workspace = make('div', 'investigation-room__workspace');
   const frame = make('div', 'investigation-room__frame');
@@ -39,7 +59,7 @@ export function mountInvestigationRoom(root, { image, alt, hotspots }) {
   picture.width = 1536;
   picture.height = 1024;
   const layer = make('div', 'investigation-room__hotspots');
-  layer.setAttribute('aria-label', 'Room objects to examine');
+  layer.setAttribute('aria-label', collectionLabel);
   frame.append(picture, layer);
 
   const discovery = make('button', 'investigation-room__discovery', 'Show points of interest');
@@ -52,7 +72,7 @@ export function mountInvestigationRoom(root, { image, alt, hotspots }) {
     shell.classList.toggle('has-points-of-interest', active);
   });
 
-  const listTitle = make('h3', 'investigation-room__list-title', 'Choose an object');
+  const listHeading = make('h3', 'investigation-room__list-title', listTitle);
   const list = make('ol', 'investigation-room__list');
   const detail = make('section', 'investigation-room__detail');
   detail.hidden = true;
@@ -60,7 +80,7 @@ export function mountInvestigationRoom(root, { image, alt, hotspots }) {
   const objectTitle = make('h3', 'investigation-room__detail-title');
   objectTitle.id = 'investigation-detail-title';
   objectTitle.tabIndex = -1;
-  const close = make('button', 'investigation-room__back', 'Back to the room');
+  const close = make('button', 'investigation-room__back', backLabel);
   close.type = 'button';
   const observationLabel = make('p', 'investigation-room__label', 'Observation');
   const observation = make('p', 'investigation-room__observation');
@@ -73,12 +93,12 @@ export function mountInvestigationRoom(root, { image, alt, hotspots }) {
   const buttons = new Map();
   function updateExplored() {
     const count = explored.size;
-    const answeredCount = answered.size;
-    const exploredMessage = count === 0 ? 'No objects examined yet.' : `${count} of ${hotspots.length} objects examined.`;
+    const answeredCount = answeredQuestions.size;
+    const exploredMessage = count === 0 ? `No ${progressLabel} examined yet.` : `${count} of ${hotspots.length} ${progressLabel} examined.`;
     status.textContent = `${exploredMessage} ${answeredCount} ${answeredCount === 1 ? 'question' : 'questions'} answered.`;
     for (const hotspot of hotspots) {
       const examined = explored.has(hotspot.id);
-      const questionAnswered = answered.has(hotspot.id);
+      const questionAnswered = answeredHotspots.has(hotspot.id);
       const selected = selectedId === hotspot.id && !detail.hidden;
       const listButton = buttons.get(hotspot.id);
       const states = [examined ? 'examined' : 'not examined', questionAnswered ? 'question answered' : 'question not answered'];
@@ -90,8 +110,55 @@ export function mountInvestigationRoom(root, { image, alt, hotspots }) {
       target.classList.toggle('is-explored', examined);
       target.classList.toggle('is-selected', selected);
       target.setAttribute('aria-label', `Examine ${hotspot.label}, ${states.join(', ')}`);
-      target.querySelector('.investigation-room__marker').textContent = examined ? '✓' : String(hotspots.indexOf(hotspot) + 1);
+      target.querySelector('.investigation-room__marker').textContent = examined ? '✓' : (hotspot.markerLabel ?? String(hotspots.indexOf(hotspot) + 1));
     }
+  }
+
+  function createQuestion(hotspot, activity, activityKey, className) {
+    const panel = make('div', className);
+    const prompt = make('p', 'investigation-room__prompt', activity.prompt);
+    const answers = make('div', 'investigation-room__answers');
+    const feedback = make('p', 'investigation-room__feedback');
+    const responseKey = `${hotspot.id}::${activityKey}`;
+    feedback.hidden = true;
+    feedback.setAttribute('role', 'status');
+    activity.choices.forEach((choice, index) => {
+      const answer = make('button', 'investigation-room__answer', choice.label);
+      answer.type = 'button';
+      if (responses.get(responseKey) === index) answer.setAttribute('aria-pressed', 'true');
+      answer.addEventListener('click', () => {
+        answeredQuestions.add(responseKey);
+        answeredHotspots.add(hotspot.id);
+        responses.set(responseKey, index);
+        feedback.hidden = false;
+        feedback.textContent = choice.correct ? activity.correctFeedback : activity.retryFeedback;
+        answers.querySelectorAll('button').forEach(button => button.removeAttribute('aria-pressed'));
+        answer.setAttribute('aria-pressed', 'true');
+        updateExplored();
+      });
+      answers.append(answer);
+    });
+    const previousResponse = responses.get(responseKey);
+    if (previousResponse !== undefined) {
+      feedback.hidden = false;
+      feedback.textContent = activity.choices[previousResponse].correct ? activity.correctFeedback : activity.retryFeedback;
+    }
+    panel.append(prompt, answers, feedback);
+    if (observationTiming === 'after-answer') {
+      const deferredObservationLabel = make('p', 'investigation-room__label', 'Observation');
+      const hasPreviousResponse = previousResponse !== undefined;
+      const deferredObservation = make('p', 'investigation-room__observation', hasPreviousResponse ? activity.observation : '');
+      deferredObservation.hidden = !hasPreviousResponse;
+      deferredObservation.setAttribute('role', 'status');
+      panel.append(deferredObservationLabel, deferredObservation);
+      answers.addEventListener('click', event => {
+        if (event.target.closest('button')) {
+          deferredObservation.hidden = false;
+          deferredObservation.textContent = activity.observation;
+        }
+      });
+    }
+    return panel;
   }
 
   function select(hotspot, trigger) {
@@ -99,34 +166,39 @@ export function mountInvestigationRoom(root, { image, alt, hotspots }) {
     returnFocus = trigger;
     selectedId = hotspot.id;
     objectTitle.textContent = hotspot.label;
-    observation.textContent = hotspot.observation;
+    observation.textContent = observationTiming === 'after-answer' ? '' : hotspot.observation;
+    observationLabel.hidden = observationTiming === 'after-answer';
+    observation.hidden = observationTiming === 'after-answer';
     exercise.replaceChildren();
-    const prompt = make('p', 'investigation-room__prompt', hotspot.prompt);
-    const answers = make('div', 'investigation-room__answers');
-    const feedback = make('p', 'investigation-room__feedback');
-    feedback.hidden = true;
-    feedback.setAttribute('role', 'status');
-    hotspot.choices.forEach((choice, index) => {
-      const answer = make('button', 'investigation-room__answer', choice.label);
-      answer.type = 'button';
-      if (responses.get(hotspot.id) === index) answer.setAttribute('aria-pressed', 'true');
-      answer.addEventListener('click', () => {
-        answered.add(hotspot.id);
-        responses.set(hotspot.id, index);
-        feedback.hidden = false;
-        feedback.textContent = choice.correct ? hotspot.correctFeedback : hotspot.retryFeedback;
-        answers.querySelectorAll('button').forEach(button => button.removeAttribute('aria-pressed'));
-        answer.setAttribute('aria-pressed', 'true');
-        updateExplored();
+    exercise.append(createQuestion(hotspot, hotspot, 'main', 'investigation-room__question'));
+    if (hotspot.secondaryActivity) {
+      const secondary = hotspot.secondaryActivity;
+      const action = make('button', 'investigation-room__secondary-action', secondary.actionLabel);
+      action.type = 'button';
+      action.setAttribute('aria-controls', 'investigation-secondary-detail');
+      action.setAttribute('aria-expanded', 'false');
+      const panel = make('section', 'investigation-room__secondary');
+      panel.id = 'investigation-secondary-detail';
+      panel.hidden = true;
+      panel.setAttribute('aria-labelledby', 'investigation-secondary-title');
+      const secondaryTitle = make('h4', 'investigation-room__secondary-title', secondary.title || secondary.actionLabel);
+      secondaryTitle.id = 'investigation-secondary-title';
+      secondaryTitle.tabIndex = -1;
+      const secondaryObservation = observationTiming === 'on-open'
+        ? make('p', 'investigation-room__observation', secondary.observation)
+        : null;
+      panel.append(secondaryTitle);
+      if (secondaryObservation) panel.append(secondaryObservation);
+      panel.append(createQuestion(hotspot, secondary, 'secondary', 'investigation-room__question'));
+      action.addEventListener('click', () => {
+        const opening = panel.hidden;
+        panel.hidden = !opening;
+        action.setAttribute('aria-expanded', String(opening));
+        action.textContent = opening ? (secondary.closeLabel || 'Hide this detail') : secondary.actionLabel;
+        if (opening) secondaryTitle.focus({ preventScroll: true });
       });
-      answers.append(answer);
-    });
-    const previousResponse = responses.get(hotspot.id);
-    if (previousResponse !== undefined) {
-      feedback.hidden = false;
-      feedback.textContent = hotspot.choices[previousResponse].correct ? hotspot.correctFeedback : hotspot.retryFeedback;
+      exercise.append(action, panel);
     }
-    exercise.append(prompt, answers, feedback);
     detail.hidden = false;
     shell.classList.add('has-selection');
     updateExplored();
@@ -144,7 +216,7 @@ export function mountInvestigationRoom(root, { image, alt, hotspots }) {
     target.style.width = `${width * 100}%`;
     target.style.height = `${height * 100}%`;
     target.setAttribute('aria-label', `Examine ${hotspot.label}`);
-    const marker = make('span', 'investigation-room__marker', String(index + 1));
+    const marker = make('span', 'investigation-room__marker', hotspot.markerLabel ?? String(index + 1));
     marker.setAttribute('aria-hidden', 'true');
     target.append(marker);
     target.addEventListener('click', event => select(hotspot, event.currentTarget));
@@ -175,11 +247,11 @@ export function mountInvestigationRoom(root, { image, alt, hotspots }) {
     if (returnFocus?.isConnected) returnFocus.focus();
   });
 
-  shell.append(heading, discovery, workspace, listTitle, list, status);
+  shell.append(heading, discovery, workspace, listHeading, list, status);
   root.replaceChildren(shell);
   return {
     get exploredIds() { return [...explored]; },
-    get answeredIds() { return [...answered]; },
+    get answeredIds() { return [...answeredHotspots]; },
     get selectedId() { return detail.hidden ? null : selectedId; }
   };
 }

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131a18">
+  <title>M10.2 · Three Windows Investigation Preview</title>
+  <link rel="stylesheet" href="../../src/view/investigation-room.css">
+  <style>
+    :root { color-scheme: dark; font-family: Georgia, 'Times New Roman', serif; background: #101715; color: #f0ead9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    main { width: min(1180px, 100% - 32px); margin: 0 auto; padding: 1.3rem 0 2.5rem; }
+    .prototype-header { margin: 0 0 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid #514a3b; }
+    .prototype-header p { margin: .35rem 0 0; color: #d1c9b6; }
+    .prototype-kicker { color: #e7c784; font: .76rem/1.4 Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    .prototype-title { margin: .25rem 0; font-size: clamp(1.65rem, 4vw, 2.5rem); font-weight: 400; }
+    .review-label, .development-notes { font: .82rem/1.5 Arial, sans-serif; color: #d1c9b6; }
+    .review-label { display: block; margin-top: .45rem; color: #f0d8a8; }
+    .development-notes { margin-top: 1.5rem; border-top: 1px solid #514a3b; padding-top: .85rem; }
+    .development-notes h2 { margin: 0 0 .4rem; color: #e7c784; font-size: .95rem; font-weight: 600; }
+    .development-notes p { margin: .35rem 0; }
+    button:focus-visible { outline: 3px solid #fff0c5; outline-offset: 3px; }
+    @media (max-width: 520px) { main { width: calc(100% - 24px); padding-top: 1rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="prototype-header">
+      <span class="prototype-kicker">Chapter III · S03 · Facade study</span>
+      <h1 class="prototype-title">Observe the windows</h1>
+      <p>Choose a window. Look for details that Watson can see.</p>
+      <p class="review-label">M10.2.1 – AUTHOR APPROVED – UX PROTOTYPE LOCKED</p>
+      <p class="review-label">AUTHOR APPROVED – PROTOTYPE LEARNING COPY LOCKED</p>
+    </header>
+    <div id="investigation-root"></div>
+    <section class="development-notes" aria-labelledby="development-notes-title">
+      <h2 id="development-notes-title">Development notes</h2>
+      <p>Isolated facade preview using the approved no-character architecture master. It does not grant evidence or save progress.</p>
+      <p>The window labels describe only their visible positions from the lawn. This preview does not assign rooms to people or show a shutter test result.</p>
+      <p>All learning questions and feedback in this preview are author-approved prototype copy.</p>
+    </section>
+  </main>
+  <script type="module">
+    import { mountInvestigationRoom } from '../../src/view/investigation-room.js';
+
+    const approvedImage = '../../assets/visual/masters/locations/stoke-moran/loc.case.speckled-band.stoke-moran.occupied-wing-facade.master__v01__approved.png';
+    mountInvestigationRoom(document.querySelector('#investigation-root'), {
+      image: approvedImage,
+      alt: 'A lawn-facing stone facade with three ground-floor windows. Scaffolding stands at the far right.',
+      title: 'Facade windows',
+      listTitle: 'Choose a window',
+      collectionLabel: 'Windows to examine',
+      progressLabel: 'windows',
+      backLabel: 'Back to the windows',
+      observationTiming: 'after-answer',
+      markerStyle: 'compact-top-edge',
+      hotspots: [
+        {
+          id: 'facade-window-left',
+          label: 'Left window',
+          markerLabel: '•',
+          bounds: [0.3652, 0.5503, 0.0964, 0.2158],
+          observation: 'Glass panes sit inside a stone frame.',
+          prompt: 'Which detail can Watson observe?',
+          choices: [
+            { label: 'Glass panes are visible.', correct: true },
+            { label: 'Closed wooden shutters cover it.', correct: false }
+          ],
+          correctFeedback: 'Yes. Glass panes are visible in this window.',
+          retryFeedback: 'Look at the opening again. Glass panes are visible here.'
+        },
+        {
+          id: 'facade-window-middle',
+          label: 'Middle window',
+          markerLabel: '•',
+          bounds: [0.5111, 0.5542, 0.1107, 0.2412],
+          observation: 'Closed wooden shutters cover the window inside its stone frame.',
+          prompt: 'Which detail can Watson observe?',
+          choices: [
+            { label: 'Closed wooden shutters cover the opening.', correct: true },
+            { label: 'Glass panes are visible.', correct: false }
+          ],
+          correctFeedback: 'Yes. The closed shutters are visible. Their operation has not been tested here.',
+          retryFeedback: 'Look at the opening again. Wooden shutters cover it.',
+          secondaryActivity: {
+            actionLabel: 'Look more closely at the shutters',
+            closeLabel: 'Hide shutter details',
+            title: 'Shutter details',
+            observation: 'The visible wooden panels have several horizontal slats.',
+            prompt: 'Which detail can Watson see on the panels?',
+            choices: [
+              { label: 'They have horizontal wooden slats.', correct: true },
+              { label: 'Clear glass fills the panels.', correct: false }
+            ],
+            correctFeedback: 'Yes. The horizontal slats are visible in the image.',
+            retryFeedback: 'Look at the panels again. They are made of horizontal wooden slats.'
+          }
+        },
+        {
+          id: 'facade-window-right',
+          label: 'Right window',
+          markerLabel: '•',
+          bounds: [0.6768, 0.5527, 0.1087, 0.2266],
+          observation: 'Glass panes sit inside a stone frame.',
+          prompt: 'Which detail can Watson observe?',
+          choices: [
+            { label: 'Glass panes are visible.', correct: true },
+            { label: 'Closed wooden shutters cover it.', correct: false }
+          ],
+          correctFeedback: 'Yes. Glass panes are visible in this window.',
+          retryFeedback: 'Look at the opening again. Glass panes are visible here.'
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
