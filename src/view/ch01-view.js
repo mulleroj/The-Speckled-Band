@@ -12,14 +12,14 @@ import { renderTeacherNote } from '../teacher/teacher-mode.js';
 import { setupCaseFile } from './evidence-board.js';
 import { renderEvidenceConnections } from './evidence-connections.js';
 
-export function mountChapterOne() {
+export function mountChapterOne(storage=window.localStorage) {
 const sceneIds = caseManifest.sceneIds;
 const evidenceCatalog = Object.fromEntries(Object.entries(evidenceRegistry).map(([id, item]) => [id, [item.title, item.description]]));
 const toEngine = state => validateState({ ...state, chapterId: 'ch01', sceneId: sceneIds[state.scene] });
 const fromEngine = saved => ({ ...saved, scene: Math.max(0, sceneIds.indexOf(saved.sceneId)) });
 let state;
 let deductionPromptOpen = false;
-try { state = fromEngine(loadGame(window.localStorage)); } catch { state = { scene: 0, ...freshState() }; }
+try { state = fromEngine(loadGame(storage)); } catch { state = { scene: 0, ...freshState() }; }
   const el = id => document.getElementById(id);
   function navigateToChapter(chapterId){const query=new URLSearchParams(window.location.search);query.set('chapter',chapterId);window.location.search=`?${query.toString()}`;}
 const sceneArt = Object.values(caseManifest.media).filter(item => item.type === 'illustration' && item.sceneId && item.source && !item.source.startsWith('inline:'));
@@ -36,7 +36,7 @@ const helenAnswers = Object.freeze({
   whistle:whistleAnswer
 });
   const journal = caseJournal(1,()=>({
-    storage:window.localStorage,current:state,teacher:state.teacher,stop:stopHelenAudio
+    storage:storage,current:state,teacher:state.teacher,stop:stopHelenAudio
   }));
   const caseFile = setupCaseFile({
     journal, readState:()=>toEngine(state),
@@ -56,7 +56,7 @@ const helenAnswers = Object.freeze({
   const showSaveResult = createSaveNotice(el('panelTitle'), save);
   function save(){
     let ok = false;
-    try { ok = persistGame(window.localStorage, toEngine(state)); } catch { /* Storage access denied. */ }
+    try { ok = persistGame(storage, toEngine(state)); } catch { /* Storage access denied. */ }
     return showSaveResult(ok);
   }
   function addEvidence(key,revealTrigger){state=fromEngine(acquireEvidence(toEngine(state),key,revealTrigger));}

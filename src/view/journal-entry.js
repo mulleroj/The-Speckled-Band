@@ -18,8 +18,9 @@ export function caseJournal(n, context) {
         if(!trigger.isConnected)return;
         const ctx={...context(),n};
         ctx.stop?.();
-        book??=readPage(ctx.storage,n);
-        showJournal(ctx,book,tab,trigger,()=>{note.textContent=book.dirty?'Notebook changes are not saved.':'';});
+        if(ctx.storage.school)book=readPage(ctx.storage,n);
+        else book??=readPage(ctx.storage,n);
+        showJournal(ctx,book,tab,trigger,()=>{note.textContent=book.dirty?'Notebook changes are not saved.':'';ctx.storage.school?.refresh?.();});
       } catch {
         note.textContent='The notebook is unavailable. You can keep reading.';
       } finally { trigger.disabled=false; }

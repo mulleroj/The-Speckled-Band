@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "private": true,
-  "description": "Static B1 interactive mystery, Chapter I vertical slice",
+  "description": "The Speckled Band, a five-chapter B1 mystery with Reading Mode, Classroom Mode and printable investigation reports",
   "engines": {
     "node": ">=20"
   },

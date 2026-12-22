@@ -45,6 +45,7 @@ function select(parent,title,choices,value,change) {
 
 export function showJournal(ctx,book,tab,trigger,close) {
   const {n,current,teacher}=ctx;
+  const school=ctx.storage?.school;
   const {page}=book;
   const {notes}=page;
   const dialog=add(document.body,'dialog','','reading-book case-pages');
@@ -287,12 +288,14 @@ export function showJournal(ctx,book,tab,trigger,close) {
     }
     update();
     const right=add(spread,'section');
+    if(school&&n===4)school.order(right,page,save);
+    if(school&&n===3)add(right,'p','Compare past and present. Include one thing you need to check in My question.','ink-help');
     heading(right,'My working idea');
     field(right,'observation','I noticed …');
     // Save the previous version once per edit, in the same write as the
     // first keystroke. A reload before blur must not revive obsolete links.
     let editing=false;
-    const input=field(right,'idea',activity.idea,notes,(old,value)=>{
+    const input=field(right,'idea',school?.writing[n]||activity.idea,notes,(old,value)=>{
       if(editing||old===value)return;
       editing=true;
       if(old.trim()){
@@ -304,7 +307,7 @@ export function showJournal(ctx,book,tab,trigger,close) {
     });
     input.onblur=()=>{editing=false;};
     field(right,'reason','I think so because …');
-    field(right,'question',activity.question);
+    field(right,'question',school&&n===3?'My question · What do I need to check?':activity.question);
     field(right,'person','Someone I want to ask about (optional)');
     button(right,'Connect my evidence',()=>show('Board'),'ink-primary');
     const history=group(right,'Earlier ideas');
@@ -399,19 +402,25 @@ export function showJournal(ctx,book,tab,trigger,close) {
   }
 
   function report() {
+    if(school?.original){
+      school.showOriginal(paper);
+      button(paper,'My reflection',()=>{dialog.close();school.overview(trigger);});
+      return;
+    }
     const locked=current.submitted;
     const submitted=locked&&page.submission||page;
     cap(paper,locked?'Watson’s account · submitted':'Watson’s account · draft');
     heading(paper,view.explained?'What changed my mind?':'My investigation report');
-    add(paper,'p',locked?'This is the account I gave before opening the door.':'Optional. Use the details you found. “I don’t know yet” is a fair answer. Submit with the three choices in the story.');
+    add(paper,'p',school?'Write your idea, explain one link and ask a question. Attach two clues below. You can be unsure if you explain why.':
+      locked?'This is the latest account saved in Reading Mode. It may have changed after the door opened.':'Optional. Use the details you found. “I don’t know yet” is a fair answer. Submit with the three choices in the story.');
     if(locked)prompts.forEach(([label,options],i)=>add(paper,'p',label+' '+options[current.answers[i]],'ink-help'));
     if(!locked){
       if(view.pilot?.notes.idea)add(paper,'blockquote','III · '+view.pilot.notes.idea);
       for(const row of view.sounds.filter(x=>x.sceneId==='ch04.s07'))add(paper,'blockquote',row.text);
       if(view.pages[4]?.notes.question)add(paper,'blockquote',view.pages[4].notes.question);
     }
-    for(const [k,label] of Object.entries(reportFields)){
-      if(!locked)field(paper,k,label,page.report);
+    for(const [k,label] of Object.entries(school?.labels||reportFields)){
+      if(!locked)field(paper,k,school?label+(['who','support','question'].includes(k)?' · required':' · optional'):label,page.report);
       else if(submitted.report[k]){cap(paper,label);add(paper,'p',submitted.report[k]);}
     }
     const count=add(paper,'p');
@@ -423,12 +432,15 @@ export function showJournal(ctx,book,tab,trigger,close) {
     for(const item of list){
       if(locked&&!submitted.attached.includes(item.id))continue;
       const row=record(items,item);
+      row.dataset.reportSource=item.id;
       if(!locked){
+        const relation=school?select(row,'This clue …',relationNames,page.links[item.id],v=>{page.links[item.id]=v;save();}):null;
         const choose=button(row,'',()=>{
           page.attached=page.attached.includes(item.id)?page.attached.filter(x=>x!==item.id):[...page.attached,item.id];
           save();refresh();total();
         });
         function refresh(){
+          if(relation)relation.parentElement.hidden=!page.attached.includes(item.id);
           choose.setAttribute('aria-pressed',String(page.attached.includes(item.id)));
           choose.textContent=page.attached.includes(item.id)?'✓ Attached · remove':'Attach';
         }

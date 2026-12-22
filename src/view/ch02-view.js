@@ -10,8 +10,8 @@ import { attachAudioControl, stopSceneAudio } from '../audio/audio-player.js';
 const ids=chapterTwo.sceneIds;
 const sceneArt = Object.values(caseManifest.media).filter(item => item.type === 'illustration' && item.sceneId && item.source && !item.source.startsWith('inline:'));
 
-export function mountChapterTwo(){
-  let storage,storageUnavailable=false;try{storage=window.localStorage;}catch{storage={getItem:()=>null,setItem:()=>{throw new Error('Browser storage unavailable');}};storageUnavailable=true;}
+export function mountChapterTwo(supplied){
+  let storage,storageUnavailable=false;try{storage=supplied??window.localStorage;}catch{storage={getItem:()=>null,setItem:()=>{throw new Error('Browser storage unavailable');}};storageUnavailable=true;}
   const old=loadGame(storage);const history=saveEnvelope(old).chapters;
   let state=old.chapterId==='ch02'?validateState(old):startChapter('ch02',history);
   if(!state)return;

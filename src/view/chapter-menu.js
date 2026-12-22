@@ -1,3 +1,4 @@
+import { chapterUrl, schoolStorage, mountMode } from './classroom-entry.js';
 import { caseManifest } from '../content/case.js';
 import { journey } from '../engine/journey.js';
 import { stopSceneAudio } from '../audio/audio-player.js';
@@ -10,7 +11,7 @@ export function chapterMenu(current, stopExtra=()=>{}) {
   stopSceneAudio();
   stopExtra();
   let storage;
-  try { storage=window.localStorage; } catch {}
+  try { storage=schoolStorage()??window.localStorage; } catch {}
   const {available}=journey(storage);
   if(!dialog.isConnected){
     document.body.append(dialog);
@@ -32,7 +33,7 @@ export function chapterMenu(current, stopExtra=()=>{}) {
     }
     control.onclick=()=>{
       dialog.close();
-      if(chapter.id!==current)location.search='?chapter='+chapter.id;
+      if(chapter.id!==current)location.search=chapterUrl(chapter.id);
     };
     row.append(control);
     list.append(row);
@@ -49,9 +50,11 @@ export function chapterHeader(current, {rehearsal=false, stopExtra}={}) {
   else chapters.onclick=()=>chapterMenu(current,stopExtra);
   const restart=header.querySelector('#restartBtn');
   const label='Restart Chapter '+['I','II','III','IV','V'][Number(current.slice(2))-1];
-  restart.title=label;
-  restart.setAttribute('aria-label',label);
+  if(schoolStorage())restart.textContent='New attempt';
+  restart.title=schoolStorage()?'New attempt':label;
+  restart.setAttribute('aria-label',restart.title);
   if (!header.isConnected) document.querySelector('.shell').prepend(header);
+  if(!rehearsal)mountMode(header);
   return {
     actions:header.querySelector('.header-actions'),
     teacher:header.querySelector('#teacherToggle'),

@@ -1,3 +1,4 @@
+import { chapterUrl } from './classroom-entry.js';
 import { storyPage } from './story-page.js';
 import { caseJournal } from './journal-entry.js';
 import { movableOrder, changeOrder } from './movable-order.js';
@@ -41,6 +42,20 @@ export function mountChapterFive(root,storage,{rehearsal,histories,watch,teacher
     try { raw=JSON.parse(storage.getItem(key)); } catch {}
   }
   let state=restoreFinal(raw,watch?.teacher ?? teacherMode);
+  const school=storage.school;
+  if(school){
+    const original=school.original;
+    // A legacy submitted flag never opens the door in a school attempt.
+    if(original){
+      state.answers=[...original.answers];
+      state.submitted=true;
+      state.index=Math.max(2,state.index);
+      if(!inOrder(state.order))state.skipped=true;
+    }else{
+      state.submitted=false;
+      state.index=Math.min(1,state.index);
+    }
+  }
   const css=add(document.head,'link');
   css.rel='stylesheet';
   css.href='/src/view/ch05.css';
@@ -66,7 +81,7 @@ export function mountChapterFive(root,storage,{rehearsal,histories,watch,teacher
     render();
   };
   if(listening)add(controls,'a','Back to voice choices','mini-btn').href='/previews/dabing-V.html';
-  else add(controls,'a','Return to Chapter IV','mini-btn').href='?chapter=ch04'+(rehearsal?'&devProduction=ch04&rehearsal=1':'');
+  else add(controls,'a','Return to Chapter IV','mini-btn').href=chapterUrl('ch04')+(rehearsal?'&devProduction=ch04&rehearsal=1':'');
   const {fill,stage,heading,panel,progress,story,footnote,caption}=storyPage(root,'The Final Deduction');
   stage.classList.add('night-stage');
   const report=createSaveNotice(progress,save);
@@ -179,6 +194,11 @@ export function mountChapterFive(root,storage,{rehearsal,histories,watch,teacher
     }
     add(task,'p','Choose an idea, a fact and a question. You can change your answer before opening the door.');
     button(nav,'← Back',()=>go(0));
+    if(school){
+      prompts.forEach(([label,values],i)=>select(label,values,state.answers[i],value=>{state.answers[i]=value;}));
+      school.finalTask(task,nav,save);
+      return;
+    }
     const submit=button(nav,'Submit my account',async()=>{
       if(!accountReady(state))return;
       submit.disabled=true;
@@ -211,18 +231,20 @@ export function mountChapterFive(root,storage,{rehearsal,histories,watch,teacher
     });
     add(task,'p','Story note · The snake and its behaviour are part of this mystery. Do not use the story as a science lesson.','instruction');
     button(nav,'← Read the explanation again',()=>go(3));
-    button(nav,'Review my account',()=>go(1));
+    if(!school)button(nav,'Review my account',()=>go(1));
   }
   async function render(){
     stopSceneAudio();
     const version=++revision;
+    if(school?.original&&state.index<2)state.index=2;
     const i=state.index;
+    if(school){task.onchange=null;school.refresh=null;}
     story.replaceChildren();task.replaceChildren();nav.replaceChildren();
     task.hidden=false;
     save();
     let ending;
     if(i>=2){
-      if(!state.submitted || !accountReady(state))return go(1);
+      if(!state.submitted || !accountReady(state) || (school&&!school.original))return go(1);
       try{ending=await import('../content/ch05-ending.js');}
       catch{
         if(version!==revision)return;
@@ -258,11 +280,14 @@ export function mountChapterFive(root,storage,{rehearsal,histories,watch,teacher
     else if(i===4)reflect(ending.language);
     else{
       task.hidden=true;
-      button(nav,'← Back',()=>go(i-1));
+      if(i!==2||!school)button(nav,'← Back',()=>go(i-1));
       button(nav,i===2?'Read Holmes’s explanation':'Close the case',()=>go(i+1),'action');
     }
     if(!rehearsal&&i===1)journal.offer(task,state.submitted?'Read my report':'Add my investigation report','Report');
-    if(!rehearsal&&i>=3)journal.offer(nav,'Compare my report','Report');
+    if(school?.original&&i>=2){
+      button(nav,'My original deduction · My reflection',e=>school.overview(e.currentTarget));
+      button(nav,'Preview my PDF',e=>school.preview(e.currentTarget));
+    }else if(!rehearsal&&i>=3)journal.offer(nav,'Compare my report','Report');
     heading.focus({preventScroll:true});
     window.scrollTo({top:0,behavior:'instant'});
   }

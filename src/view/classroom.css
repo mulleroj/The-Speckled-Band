@@ -1,0 +1,78 @@
+/* Classroom controls use the book's type, brass accents and notebook paper. */
+.school-bar {display:flex;align-items:center;justify-content:space-between;gap:.5em;flex-wrap:wrap;padding:3px clamp(15px,3vw,40px);background:#102021;border-bottom:1px solid #40504a}
+.school-bar span {font: .73rem/1.3 Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#cedad3}
+.school-bar button {min-height:44px;color:var(--gold);border:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#937a51}
+.school-active {color:var(--gold);border-color:currentColor;max-width:22ch;overflow-wrap:anywhere}
+.school-unavailable {display:block;max-width:36rem;margin:10vh auto;padding:2rem;color:#fff4db}
+.school-unavailable a {color:var(--gold)}
+dialog.school-window {
+  padding:0;width:min(46rem,95vw);max-width:96vw;max-height:92dvh;
+  background:#142424;color:#f8efd9;border:1px solid #ae966a;
+  overflow:auto;line-height:1.55;overscroll-behavior:contain;
+}
+.school-window::backdrop {background:#061213d9}
+.school-top {position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;
+  background:#101f20;border-bottom:1px solid #937a51;padding:.75rem 1.2rem;gap:12px}
+.school-top h2,.school-body h3,.school-task h4 {font-family:Georgia,serif;font-weight:400;margin:0}
+.school-body {padding:clamp(14px,4vw,32px);overflow-wrap:anywhere}
+.school-body h3 {margin:1em 0 .45em;color:#eac48b;font-size:1.35rem}
+.school-body :is(label,summary,button,a,input,textarea) {scroll-margin-top:6rem}
+.school-body :is(label,summary) {display:block;margin:.7em 0}
+.school-window :is(input:not([type=checkbox]),textarea) {display:block;width:100%;margin-top:5px;padding:12px;color:#192220;background:#fff8e9;font:1rem/1.5 Georgia,serif;border:1px solid #dec187}
+.school-window .school-check {display:flex;align-items:start;gap:14px;padding:.7rem 0;border-top:1px solid #425450;cursor:pointer}
+.school-check input {width:21px;height:21px;flex-shrink:0;accent-color:#e3ba77}
+.school-check span span {display:block;color:#cad9d2;font: .91rem/1.55 Arial,sans-serif}
+.school-body summary {color:#ebc488;text-decoration:underline;cursor:pointer}
+.school-body .school-hint,.school-id {color:#c3d6d2;font:.88rem/1.55 Arial,sans-serif}
+.school-window .mini-btn,.school-task .mini-btn,.school-stale .mini-btn {display:inline-flex;align-items:center;min-height:44px;margin:4px 6px 4px 0;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.school-window .action {margin:.8rem 0}
+.school-task {margin:1rem 0;padding:16px;border:1px solid #53615a;background:#192d2c}
+.school-task h4 {font-size:1.22rem}
+.school-task small {letter-spacing:.1em;color:#eac48b;font: .82rem/1.7 Arial,sans-serif;text-transform:uppercase}
+.school-task p,.school-gate .school-task p {margin:.4em 0;line-height:1.45}
+.school-missing,.school-error,.night-task .school-error {color:#ffdcad}
+.school-error:empty {display:none}
+.school-answer,.school-citation {overflow-wrap:anywhere;margin:.55em 0}
+.school-answer p,.school-citation blockquote {white-space:pre-wrap;margin:.15em 0 .55em}
+.school-citation {padding-left:12px;border-left:2px solid #b59765}
+.school-stale {position:fixed;inset:auto 0 0;z-index:11;background:#162321;border-top:1px solid var(--gold);padding:10px;text-align:center}
+.school-stale button {margin-left:1rem!important}
+.school-sheet {margin:1rem auto 0;background:#fffdf5;color:#111;line-height:1.43;padding:clamp(12px,4vw,35px);overflow-wrap:anywhere}
+.school-sheet h2,.school-sheet h3,.school-sheet h4,.school-sheet p,.school-sheet blockquote {color:#111;line-height:1.4}
+.school-sheet h2 {font:normal 1.85em Georgia,serif;margin:.3em 0}
+.school-sheet h3 {font:normal 1.3em Georgia,serif;border-bottom:1px solid;margin:1.15em 0 .5em}
+.school-sheet h4 {margin:1em 0 .45em}
+.school-sheet :is(h2,h3,h4,strong,small) {break-after:avoid}
+.school-sheet strong {display:block;font:bold .94em/1.4 Arial,sans-serif}
+.school-stamp {display:inline-block;padding:4px 10px;border:1.5px solid;font-weight:bold}
+.school-rubric {break-inside:avoid}
+.school-rubric div::before {content:'';display:inline-block;border:1px solid;width:.9em;height:.9em;margin:0 .6em 0 0}
+.school-rubric div {margin:.5em 0}
+.school-print {display:none}
+@media print {
+  @page {size:A4;margin:16mm 17mm 17mm}
+  html:has(.school-print),body:has(.school-print) {display:block!important;overflow:visible!important;height:auto!important;min-height:0!important;background:white!important;margin:0!important;padding:0!important}
+  body:has(.school-print)>:not(.school-print),body:has(.school-print) dialog::backdrop {display:none!important}
+  .school-print {display:block!important;color:black;background:white;font:11pt/1.42 Georgia,serif;margin:0;padding:0;max-width:none;overflow:visible}
+  .school-print * {color:black!important;border-color:black!important;box-shadow:none!important;text-shadow:none!important;orphans:3;widows:3}
+  .school-answer,.school-citation {break-inside:avoid}
+  .school-print .school-answer p {word-break:normal}
+  .school-print h4 {break-inside:avoid;margin:.75em 0 .25em}
+  .school-print {font-size:10.8pt;line-height:1.28}
+  .school-print .school-stamp {margin:.3em 0}
+  .school-print .school-stamp+p {margin:.25em 0}
+  .school-print h3 {margin:.75em 0 .4em}
+  .school-print .school-answer {margin:.32em 0}
+  .school-print .school-answer strong {display:inline;line-height:1.3}
+  .school-print .school-answer p {display:inline;line-height:1.32}
+  .school-print .school-answer p::before {content:'  '}
+  .school-print .school-deduction {break-before:page;margin-top:0}
+  .school-print .school-citation p {margin:.15em 0}
+  .school-print .school-citation blockquote {margin:.1em 0}
+  .school-print .school-rubric {margin-top:1.3em;padding:.2em 1em .6em;border:1px solid}
+  .school-print .school-rubric h3 {border:none}
+  .school-print .school-rubric div,.school-print .school-rubric p {margin:.3em 0}
+  .school-print .school-rubric div::before {vertical-align:middle}
+  .school-print section:not(.school-rubric) {break-inside:avoid}
+  .school-print>p {white-space:pre-wrap}
+}

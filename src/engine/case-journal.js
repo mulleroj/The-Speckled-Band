@@ -22,6 +22,8 @@ export function normalize(raw,n) {
   return {
     notes:map(fields,k=>clean(raw?.notes?.[k])),
     kept, answers,
+    ...(n===4 && Array.isArray(raw?.classOrder) && raw.classOrder.length<=3 &&
+      new Set(raw.classOrder).size===raw.classOrder.length && raw.classOrder.every(i=>[0,1,2].includes(i))?{classOrder:[...raw.classOrder]}:{}),
     hint:[1,2,3,4].includes(raw?.hint)?raw.hint:0,
     selected:ids.includes(raw?.selected)?raw.selected:'',
     history:Array.isArray(raw?.history)?raw.history.map(v=>typeof v==='string'?v.slice(0,820):'').filter(Boolean).slice(-20):[],
@@ -62,7 +64,11 @@ export function readPage(storage,n) {
       base=next;
       dirty=false;
       return '';
-    } catch {return 'Not saved. Copy your words before leaving or try again.';}
+    } catch {
+      // A school draft may still be recoverable in the tab while writes are blocked.
+      if(storage.school)try { base=storage.getItem(key); } catch {}
+      return 'Not saved. Copy your words before leaving or try again.';
+    }
   }
   return {page,save,warning,get dirty(){return dirty;}};
 }

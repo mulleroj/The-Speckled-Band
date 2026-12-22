@@ -1,3 +1,4 @@
+import { chapterUrl } from './classroom-entry.js';
 import { storyPage } from './story-page.js';
 import { caseJournal } from './journal-entry.js';
 import { movableOrder, changeOrder } from './movable-order.js';
@@ -93,7 +94,7 @@ export function mountChapterFour(root,storage,{rehearsal,histories,teacherMode})
     render();
   };
   if(!rehearsal){
-    add(tools,'a','Return to Chapter III','mini-btn').href='?chapter=ch03';
+    add(tools,'a','Return to Chapter III','mini-btn').href=chapterUrl('ch03');
   }
   else if(mode==='review' || mode==='confirmed')add(tools,'a','Back to voice choices','mini-btn').href='/previews/dabing-IV.html';
   else if(listening)add(tools,'a','Back to voice choices','mini-btn').href='/previews/hlasy-IV.html';
@@ -228,7 +229,7 @@ export function mountChapterFour(root,storage,{rehearsal,histories,teacherMode})
       notebook(task);
       add(task,'p','The door is still closed.','instruction');
       add(task,'a','Continue to Chapter V · The Final Deduction','mini-btn').href =
-        '?chapter=ch05'+(rehearsal?'&devProduction=ch05&rehearsal=1':'');
+        chapterUrl('ch05')+(rehearsal?'&devProduction=ch05&rehearsal=1':'');
       return;
     }
     const answer = state.answers[scene.id];

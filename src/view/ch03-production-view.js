@@ -1,3 +1,4 @@
+import { chapterUrl } from './classroom-entry.js';
 import { storyPage } from './story-page.js';
 import { caseJournal } from './journal-entry.js';
 import { chapterHeader } from './chapter-menu.js';
@@ -84,7 +85,7 @@ export function mountChapterThree(root, storage, initialCheckpoint, histories = 
   root.className = 'ch03-production';
   const {actions:headerActions, teacher:teacherButton, restart:restartButton, badge} = chapterHeader('ch03');
   const back = node('a', 'Return to Chapter II', 'mini-btn');
-  back.href = '?chapter=ch02';
+  back.href = chapterUrl('ch02');
   headerActions.append(back);
   const {fill,stage,heading:sceneTitle,panel,progress,story,footnote,caption} = storyPage(root,'The House of Secrets');
   const image = node('img',undefined,'scene-art art-window');
@@ -310,7 +311,7 @@ export function mountChapterThree(root, storage, initialCheckpoint, histories = 
     if (checkpoint.completed) {
       interaction.append(node('p', 'Chapter III ends before the night watch.', 'instruction'));
       const next = node('a','Continue to Chapter IV · The Night Watch','mini-btn');
-      next.href = '?chapter=ch04';
+      next.href = chapterUrl('ch04');
       interaction.append(next);
       return;
     }

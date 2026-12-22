@@ -1,6 +1,6 @@
 # Sherlock Holmes: The Speckled Band — The Baker Street Cases
 
-**Status:** Chapters I and II are playable. Later chapters, final media, manual assistive-technology review, and production release remain open.
+**Status** · Five playable chapters. Classroom Mode is a local pilot for author review.
 
 ## Run
 
@@ -10,9 +10,25 @@ For development, install the locked test dependency with `npm ci`, then run the 
 
 You can also deploy the contents of this folder as a static site on Netlify. Do not describe this prototype as deployed unless you actually deploy and check it.
 
-## Playable slice
+## Reading and classroom use
 
-- Chapter selection and independent resume progress for Chapters I and II.
+Reading Mode opens by default. Existing v3 chapters, notes, separate later saves and optional skips still work. You can revise a reading account even after seeing the ending. An older submission is only the latest known version. It cannot establish when the original idea was written.
+
+1. In **Classroom Mode**, enter a student code or leave it blank for an anonymous code. Do not enter a real name. Before starting, the teacher chooses tasks I–IV. The report in V is required. **Teacher Mode** still provides teaching notes separately.
+2. Select **Start a new school attempt**. Each attempt has its own ID, saved settings and separate chapter and notebook data. The classroom button shows the checklist. Open a reached task there or use the notebook in the story. Skipping does not complete assigned work. A student can read the transcript instead of listening.
+3. At the door, complete the three choices and report. Include an idea or reason for doubt, two distinct sourced clues, a link, its explanation and an open question. The checks cover structure. Only a teacher evaluates the argument.
+4. **Save my original account and open the door** saves the pre-reveal work once. A successful read-back is required before the ending loads. Compare **My original deduction** with **Holmes’s explanation**, then write **My reflection**. A new attempt keeps the old one and offers export first.
+5. Use **Preview my PDF** and **Print / Save as PDF**, choose A4, disable browser headers and footers, then submit the file manually through Teams. **Export draft** works before the reveal. A teacher gives up to one point each for a source, a reasoned link, an alternative or counterexample, and a limit on what is known. A wrong hypothesis can earn all four.
+
+### Recovery and privacy
+
+Reopen the same site, port and browser profile. Choose **Classroom Mode** and the saved code and ID. Use one tab per attempt. On a conflict, copy any unsaved text before reloading. If storage is unavailable or full, keep the tab open, export a draft if possible and retry after restoring browser access or freeing space. Do not clear the site's data. Exported PDFs cannot be imported to restore a game.
+
+Use localhost or HTTPS in a current browser with local storage and Web Locks. School submission stops if the browser cannot safely lock and verify a save. Shared profiles expose saved work to other users. Use separate browser profiles on shared devices. There is no account, cloud sync, automatic Teams upload, analytics service or automatic grade. Local storage and PDFs cannot prove authorship or prevent deliberate changes. The story is a static site, so the reveal gate is for normal play.
+
+## Playable book
+
+- The chapter menu and bookmark restore reading progress. Chapter III opens after II, IV after III and V after IV.
 - Chapter I opening: Watson's early-morning awakening at Baker Street.
 - Two opening responses (limited flavour branching).
 - Three individually collectible first impressions.
@@ -24,13 +40,13 @@ You can also deploy the contents of this folder as a static site on Netlify. Do 
 - Watson's chronological Case File and a separate Evidence Board tab, Teacher Mode, restart, local browser save, responsive layout, reduced-motion support.
 - All on-screen learner text is English at approximately B1. Teacher notes are English, too.
 
-## M02 architecture
+- Chapters III–V include room investigations, the night watch, the deduction and reflection. Illustrations, spoken passages and sound effects support text-first play.
 
-`src/content/` contains chapter copy, scene metadata, deduction definitions, the evidence registry, and logical media slots. `src/engine/` validates progression/evidence and migrates M01/M02 saves to version 3 with independent chapter histories. `src/view/` contains the Chapter I and II presentations; `src/teacher/` renders scene-keyed notes without mutating game state. Chapter III–V remain disabled. The architectural decisions and tradeoffs are in `docs/M02_ARCHITECTURE.md`; the Chapter II delivery record is `docs/M04_REPORT.md`.
+## Architecture and verification
 
-## Not implemented yet
+The content, progression and presentation modules live under `src/content/`, `src/engine/` and `src/view/`. The case-specific checklist and evidence selection are in `src/content/classroom-case.js`. Attempt isolation and the write-once original are in `src/engine/classroom.js`. The trigger, checklist and A4 printing are in the three classroom view modules. Chapter I–II saves keep their existing v3 format. The later chapters retain their own checkpoints.
 
-Approved portraits and illustrations, recorded voices, ambience/SFX, Chapters III–V, a Teacher Mode lesson pack, and production deployment. Manual screen-reader/assistive-technology and cross-browser reviews remain open.
+Run `node --test --test-concurrency=3 "tests/*.test.*"` for the regression suite. On Windows with Chrome, `node tools/check-classroom.mjs` also runs four complete playthroughs and creates anonymous examples in `artifacts/classroom/`. The original game progression, the local pilot and the check results are described in [Classroom Mode review](docs/CLASSROOM_MODE_V1.md).
 
 ## Design integrity
 
@@ -44,7 +60,7 @@ Observation -> inference -> question -> testimony. Players are Watson; Holmes is
 - https://www.arthur-conan-doyle.com/wiki/The_Adventure_of_the_Speckled_Band
 - https://sherlockholmes.stanford.edu/issue2.html
 
-Visual art currently consists solely of original inlined SVG shapes, not unlicensed modern film images. Sidney Paget's 1892 illustrations are a possible future public-domain reference; see https://commons.wikimedia.org/wiki/File:Spec-01.jpg.
+The existing artwork, voices and sound effects remain unchanged. Production and provenance notes are under `docs/`.
 
 ## Working with Codex
 

@@ -2,15 +2,20 @@ import { freshState, loadGame, saveEnvelope, startChapter, persistGame, createCh
 import { mountChapterOne } from './view/ch01-view.js';
 import { mountChapterTwo } from './view/ch02-view.js';
 
+import { chooseStorage, chapterUrl } from './view/classroom-entry.js';
 import { journey, rememberChapter } from './engine/journey.js';
 
 const query = new URLSearchParams(location.search);
 const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 const target=query.get('chapter');
-const rehearsal = local && ['ch04','ch05'].includes(target)
+const rehearsal = !query.has('attempt') && local && ['ch04','ch05'].includes(target)
   && query.get('devProduction')===target && query.get('rehearsal')==='1';
 let storage;
 try { storage=window.localStorage; } catch { storage={getItem:()=>null,setItem:()=>{throw new Error('Browser storage unavailable');}}; }
+if(!rehearsal)storage=await chooseStorage(storage,query);
+if(storage)mount();
+
+function mount(){
 const stored=rehearsal ? freshState() : loadGame(storage);
 const {available,resume}=journey(storage,stored);
 const requested=target || resume;
@@ -40,7 +45,7 @@ if (wantsFinal && (rehearsal || available.has('ch04'))) {
     if(watch?.index !== 7){
       if(!rehearsal){
         const back = document.createElement('a');
-        back.href = '?chapter=ch04';
+        back.href = chapterUrl('ch04');
         back.textContent = 'Finish Chapter IV first';
         root.append(back);
         return;
@@ -71,7 +76,8 @@ if (wantsFinal && (rehearsal || available.has('ch04'))) {
     }).catch(error => {
       root.textContent = `Chapter III could not be opened: ${error.message}`;
     });
-  } else if (active === 'ch02') mountChapterTwo();
-  else mountChapterOne();
-} else if (active === 'ch02') mountChapterTwo();
-else mountChapterOne();
+  } else if (active === 'ch02') mountChapterTwo(storage);
+  else mountChapterOne(storage);
+} else if (active === 'ch02') mountChapterTwo(storage);
+else mountChapterOne(storage);
+}
