@@ -32,6 +32,11 @@ export function printReport(data,reflection,locked){
   line(doc,'h2',data.title);
   line(doc,'p',locked?'My investigation report · Original saved':'Draft · The door is still closed','school-stamp');
   line(doc,'p','Student code · '+data.settings.code+'    /    Attempt · '+data.settings.id);
+  const {assignment,required}=data.settings;
+  line(doc,'strong',assignment?'Teacher assignment · '+assignment.title:'Independent practice · No teacher assignment');
+  if(assignment)line(doc,'div','Assignment ID · '+assignment.id);
+  const done=data.rows.filter(row=>row.assigned&&row.status==='Complete').map(row=>row.n);
+  line(doc,'div','Required activities · '+required.join(', ')+'    /    Complete · '+(done.join(', ')||'None yet'));
   line(doc,'h3','My activities');
   for(const row of data.rows){
     const section=line(doc,'section','');

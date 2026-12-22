@@ -8,7 +8,7 @@ import { journey, rememberChapter } from './engine/journey.js';
 const query = new URLSearchParams(location.search);
 const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 const target=query.get('chapter');
-const rehearsal = !query.has('attempt') && local && ['ch04','ch05'].includes(target)
+const rehearsal = !query.has('attempt') && !query.has('assignment') && local && ['ch04','ch05'].includes(target)
   && query.get('devProduction')===target && query.get('rehearsal')==='1';
 let storage;
 try { storage=window.localStorage; } catch { storage={getItem:()=>null,setItem:()=>{throw new Error('Browser storage unavailable');}}; }

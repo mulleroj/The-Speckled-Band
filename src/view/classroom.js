@@ -5,21 +5,10 @@ import { chapterUrl } from './classroom-entry.js';
 import { stopSceneAudio } from '../audio/audio-player.js';
 import { deduction, installPrint, printReport } from './classroom-print.js';
 
-function add(node,tag,text='',css=''){
-  const child=document.createElement(tag);
-  child.textContent=text;
-  child.className=css;
-  node.append(child);
-  return child;
-}
-function action(node,text,run,css='mini-btn'){
-  const btn=add(node,'button',text,css);
-  btn.type='button';btn.onclick=run;
-  return btn;
-}
-function link(node,text,url){
-  const a=add(node,'a',text,'mini-btn');a.href=url;
-}
+import { add, action, error, link, warning } from './classroom-ui.js';
+import { teacherOn, teacherForm } from './teacher-assignment.js';
+import { studentForm } from './student-assignment.js';
+
 function modal(title,trigger){
   stopSceneAudio();
   const dialog=add(document.body,'dialog','','school-window');
@@ -32,55 +21,31 @@ function modal(title,trigger){
   dialog.showModal();
   return {body,dialog};
 }
-function error(node){
-  const note=add(node,'p','','school-error');
-  note.setAttribute('role','alert');
-  return note;
-}
-const warning='On a shared device, other people using this browser profile can see your work. Use separate profiles. Save a PDF before you leave.';
 export function setup(base,trigger,previous){
   const store=classroomBook(base,config);
   const {body}=modal(previous?'New attempt':'Classroom Mode',trigger);
   if(previous){
     add(body,'p','Start again with a new ID. Your old work stays in this browser.');
     action(body,'Export this attempt first',e=>previous.preview(e.currentTarget));
+  }else if(teacherOn()){
+    teacherForm(body);
   }else{
-    add(body,'p','Reading Mode is on. Read at your own pace or start a separate school case.');
+    add(body,'p','Reading Mode is on. Teachers can turn on Teacher Mode to create an assignment.','school-hint');
   }
-  add(body,'p',warning,'school-hint');
-  const alert=error(body);
-  try{
-    const list=store.list();
-    if(list.length&&!previous){
-      add(body,'h3','Continue a school case');
-      for(const row of list)link(body,row.code+' · '+row.id.slice(0,8)+' · '+new Date(row.started).toLocaleDateString('en-GB'),'?attempt='+row.id);
-    }
-  }catch{alert.textContent='Local storage is unavailable. Allow storage and try again.';}
-  add(body,'h3','Teacher setup');
-  const field=add(body,'label','Student code · no name needed');
-  const code=add(field,'input');code.placeholder='Leave blank for a new code';code.maxLength=40;
-  code.autocomplete='off';
-  add(body,'p','Choose the required activities before you start. The final report is always required.');
-  const checks=tasks.map(t=>{
-    const row=add(body,'label','','school-check');
-    const check=add(row,'input');check.type='checkbox';check.checked=previous?previous.settings.required.includes(t.n):true;
-    check.disabled=t.n===config.final;
-    const desc=add(row,'span');
-    add(desc,'strong',t.n+' · '+t.title);
-    add(desc,'span',t.goal);
-    return check;
-  });
-  const result=error(body);
-  const start=action(body,'Start a new school attempt',()=>{
-    start.disabled=true;
+  if(!previous){
     try{
-      const meta=store.create(code.value,tasks.filter((t,i)=>checks[i].checked).map(t=>t.n));
-      location.assign('?attempt='+meta.id+'&chapter=ch01');
-    }catch{
-      start.disabled=false;
-      result.textContent='Could not start. Check browser storage, then try again. Your reading progress has not changed.';
-    }
-  },'action');
+      const list=store.list();
+      if(list.length){
+        add(body,'h3','Continue a school case');
+        for(const row of list){
+          const name=row.assignment?row.assignment.title+' · '+row.assignment.id:'Independent practice';
+          link(body,name+' · '+row.code+' · '+row.id.slice(0,8)+' · '+new Date(row.started).toLocaleDateString('en-GB'),'?attempt='+row.id);
+        }
+      }
+    }catch{error(body).textContent='Local storage is unavailable. Allow storage and try again.';}
+  }
+  if(previous||!teacherOn())studentForm(body,store,previous?.settings.assignment);
+  add(body,'p',warning,'school-hint');
 }
 
 function replayOrder(parent,page,save){
@@ -113,6 +78,7 @@ export function start(base,id,trigger){
   const sheet=()=>printReport(build(),original?storage.getItem('reflection')||'':'',!!original);
   installPrint(sheet);
   trigger.textContent='Classroom · '+settings.code;
+  if(settings.assignment)trigger.previousElementSibling.textContent='Teacher assignment · '+settings.assignment.title;
   trigger.classList.add('school-active');
   trigger.setAttribute('aria-label','Classroom Mode · '+settings.code);
   trigger.onclick=()=>overview(trigger);
@@ -177,6 +143,11 @@ export function start(base,id,trigger){
     dialog.addEventListener('close',()=>school.refresh?.());
     function draw(focus){
       body.replaceChildren();
+      const origin=add(body,'section','','school-task school-origin');
+      const item=settings.assignment;
+      add(origin,'small',item?'Teacher assignment':'Not assigned');
+      add(origin,'h4',item?.title||'Independent practice');
+      add(origin,'p',item?'Assignment ID · '+item.id:'No teacher assignment is linked to this attempt.','school-id');
       add(body,'p',settings.code+' · Attempt '+id,'school-id');
       add(body,'p',warning,'school-hint');
       const alert=error(body);

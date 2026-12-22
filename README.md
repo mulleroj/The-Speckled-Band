@@ -14,11 +14,13 @@ You can also deploy the contents of this folder as a static site on Netlify. Do 
 
 Reading Mode opens by default. Existing v3 chapters, notes, separate later saves and optional skips still work. You can revise a reading account even after seeing the ending. An older submission is only the latest known version. It cannot establish when the original idea was written.
 
-1. In **Classroom Mode**, enter a student code or leave it blank for an anonymous code. Do not enter a real name. Before starting, the teacher chooses tasks I–IV. The report in V is required. **Teacher Mode** still provides teaching notes separately.
-2. Select **Start a new school attempt**. Each attempt has its own ID, saved settings and separate chapter and notebook data. The classroom button shows the checklist. Open a reached task there or use the notebook in the story. Skipping does not complete assigned work. A student can read the transcript instead of listening.
+1. **Teacher** · In Reading Mode, turn on **Teacher Mode** and open **Classroom Mode**. Give the assignment a title and select the required activities I–IV. The report in V is always required. Choose **Create assignment**. Keep the ID and list. **Copy assignment** includes the instructions and link for Teams. **Copy link** and **Save QR code** share the same student view. **Duplicate assignment** starts a copy with a new ID. Use a shared HTTPS site for other devices. Localhost is only for testing on this computer.
+2. **Student** · Open the teacher's link, enter your code without your name and choose **Start assignment**. The assigned work is fixed. The same link and code reopen your latest attempt in this browser profile. With Teacher Mode off, **Classroom Mode** also offers **Independent practice** with all five activities and an optional code. Choose **Start a new school attempt** for practice. Each attempt has its own ID, chapter progress and notebook. Open reached tasks in the checklist or the story. Skipping does not complete assigned work. A student can read the transcript instead of listening.
 3. At the door, complete the three choices and report. Include an idea or reason for doubt, two distinct sourced clues, a link, its explanation and an open question. The checks cover structure. Only a teacher evaluates the argument.
 4. **Save my original account and open the door** saves the pre-reveal work once. A successful read-back is required before the ending loads. Compare **My original deduction** with **Holmes’s explanation**, then write **My reflection**. A new attempt keeps the old one and offers export first.
 5. Use **Preview my PDF** and **Print / Save as PDF**, choose A4, disable browser headers and footers, then submit the file manually through Teams. **Export draft** works before the reveal. A teacher gives up to one point each for a source, a reasoned link, an alternative or counterexample, and a limit on what is known. A wrong hypothesis can earn all four.
+
+Compare the assignment ID, title and required tasks in the PDF with the original Teams message. Anyone can switch on Teacher Mode. A link check catches copying errors but cannot verify authorship. Assignment titles are public. Keep personal details out of them. Older attempts retain their original tasks and show no teacher assignment. See [Teacher Assignment v1.1](docs/TEACHER_ASSIGNMENT_V1_1.md).
 
 ### Recovery and privacy
 
@@ -44,7 +46,7 @@ Use localhost or HTTPS in a current browser with local storage and Web Locks. Sc
 
 ## Architecture and verification
 
-The content, progression and presentation modules live under `src/content/`, `src/engine/` and `src/view/`. The case-specific checklist and evidence selection are in `src/content/classroom-case.js`. Attempt isolation and the write-once original are in `src/engine/classroom.js`. The trigger, checklist and A4 printing are in the three classroom view modules. Chapter I–II saves keep their existing v3 format. The later chapters retain their own checkpoints.
+The content, progression and presentation modules live under `src/content/`, `src/engine/` and `src/view/`. The case-specific checklist and evidence selection are in `src/content/classroom-case.js`. Attempt isolation and the write-once original are in `src/engine/classroom.js`. The trigger, checklist and A4 printing are in the classroom view modules. Chapter I–II saves keep their existing v3 format. The later chapters retain their own checkpoints.
 
 Run `node --test --test-concurrency=3 "tests/*.test.*"` for the regression suite. On Windows with Chrome, `node tools/check-classroom.mjs` also runs four complete playthroughs and creates anonymous examples in `artifacts/classroom/`. The original game progression, the local pilot and the check results are described in [Classroom Mode review](docs/CLASSROOM_MODE_V1.md).
 

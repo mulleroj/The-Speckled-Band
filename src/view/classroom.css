@@ -18,7 +18,7 @@ dialog.school-window {
 .school-body h3 {margin:1em 0 .45em;color:#eac48b;font-size:1.35rem}
 .school-body :is(label,summary,button,a,input,textarea) {scroll-margin-top:6rem}
 .school-body :is(label,summary) {display:block;margin:.7em 0}
-.school-window :is(input:not([type=checkbox]),textarea) {display:block;width:100%;margin-top:5px;padding:12px;color:#192220;background:#fff8e9;font:1rem/1.5 Georgia,serif;border:1px solid #dec187}
+.school-body :is(input:not([type=checkbox]),textarea) {display:block;width:100%;margin-top:5px;padding:12px;color:#192220;background:#fff8e9;font:1rem/1.5 Georgia,serif;border:1px solid #dec187}
 .school-window .school-check {display:flex;align-items:start;gap:14px;padding:.7rem 0;border-top:1px solid #425450;cursor:pointer}
 .school-check input {width:21px;height:21px;flex-shrink:0;accent-color:#e3ba77}
 .school-check span span {display:block;color:#cad9d2;font: .91rem/1.55 Arial,sans-serif}
@@ -49,6 +49,34 @@ dialog.school-window {
 .school-rubric div::before {content:'';display:inline-block;border:1px solid;width:.9em;height:.9em;margin:0 .6em 0 0}
 .school-rubric div {margin:.5em 0}
 .school-print {display:none}
+
+/* Assignment setup and the read-only student link. */
+.school-bar span {overflow-wrap:anywhere;max-width:100%}
+.school-landing {max-width:42rem;margin:clamp(1rem,5vw,4rem) auto;background:#142424;
+  color:#f8efd9;border:1px solid #ae966a;border-top:4px solid var(--gold)}
+.school-series {font: .78rem/1.6 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.school-landing h1,.school-landing h2 {margin:.3em 0;line-height:1.2;font-weight:400}
+.school-landing h1 {font-size:clamp(1.8rem,6vw,2.5rem);border-bottom:1px solid #937a51;padding-bottom:.5em}
+.school-landing h2 {font: .85rem/1.5 Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#cedad3}
+.school-landing h3 {margin:.2em 0}
+.school-landing .action {margin:.5rem 0}
+.school-options {border:0;min-width:0;padding:0;margin:1.3rem 0 .4rem}
+.school-options legend {color:#ebc488;font-size:1.15rem}
+.school-body .school-display {display:flex;align-items:center;gap:.7rem;min-height:44px;cursor:pointer}
+.school-display input {width:20px;height:20px;accent-color:var(--gold)}
+.school-prescribed {list-style:none;padding:0;margin:.6rem 0}
+.school-prescribed li {border-top:1px solid #425450;padding:.6rem 0}
+.school-prescribed span {display:block}
+.school-compact span {display:none}
+.school-caution {border-left:3px solid var(--gold);background:#302e25;padding:.7rem 1rem;color:#ffe4b9}
+.school-share {display:grid;grid-template-columns:minmax(0,1fr) min(42%,16rem);gap:1.25rem;margin:1rem 0}
+.school-qr {text-align:center;min-width:0}
+.school-qr canvas {width:min(100%,16rem);height:auto;display:block;margin:auto;image-rendering:pixelated}
+.school-window .school-share textarea {font: .9rem/1.5 monospace;overflow-wrap:anywhere;resize:vertical}
+@media (max-width:620px) {
+  .school-share {grid-template-columns:minmax(0,1fr)}
+  .school-landing {margin:.5rem}
+}
 @media print {
   @page {size:A4;margin:16mm 17mm 17mm}
   html:has(.school-print),body:has(.school-print) {display:block!important;overflow:visible!important;height:auto!important;min-height:0!important;background:white!important;margin:0!important;padding:0!important}

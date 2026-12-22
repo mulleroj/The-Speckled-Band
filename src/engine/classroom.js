@@ -1,3 +1,5 @@
+import { validAssignment, studentCode } from './assignment.js';
+
 // A classroom attempt has its own key space. The original is never a draft key.
 // Reading Mode continues to use the browser's unmodified storage.
 const idPattern=/^[a-f0-9]{32}$/;
@@ -10,14 +12,23 @@ export function classroomBook(base,config) {
     if(data?.id!==id || data.version!==1 || typeof data.code!=='string' ||
       !Array.isArray(data.required)||!data.required.every(n=>config.tasks.some(t=>t.n===n))||
       !data.required.includes(config.final))throw Error('Attempt unavailable');
+    if('assignment' in data && (!validAssignment(data.assignment) ||
+      JSON.stringify(data.required)!==JSON.stringify(data.assignment.required) ||
+      studentCode(data.code)!==data.code))throw Error('Invalid assignment settings');
     return data;
   }
-  function create(code,required) {
+  function create(code,required,assignment) {
+    if(assignment!==undefined){
+      if(!validAssignment(assignment))throw Error('Invalid assignment');
+      code=studentCode(code);
+      required=assignment.required;
+    }
     const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
     const key=prefix(id)+'settings';
     if(base.getItem(key)!==null)throw Error('Duplicate attempt');
     const data={version:1,id,started:Date.now(),code:code.trim().slice(0,40)||'Student-'+id.slice(0,6),
       required:config.tasks.filter(t=>required.includes(t.n)||t.n===config.final).map(t=>t.n)};
+    if(assignment)data.assignment=structuredClone(assignment);
     write(key,JSON.stringify(data));
     return data;
   }

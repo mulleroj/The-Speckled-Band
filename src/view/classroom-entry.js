@@ -22,6 +22,18 @@ export async function chooseStorage(base,query){
   const load=()=>import('./classroom.js');
   const style=document.createElement('link');
   style.rel='stylesheet';style.href='/src/view/classroom.css';document.head.append(style);
+  if(query.has('assignment')){
+    const main=document.createElement('main');
+    main.className='school-landing school-body';
+    document.body.replaceChildren(main);
+    try{
+      const {landing}=await import('./student-assignment.js');
+      landing(base,main);
+    }catch{
+      main.textContent='Could not open this assignment. Reload the page or ask your teacher for help.';
+    }
+    return null;
+  }
   if(!query.has('attempt')){
     button.textContent='Classroom Mode';
     button.title='Start or continue a school case';
