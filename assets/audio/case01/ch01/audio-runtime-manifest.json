@@ -1,0 +1,190 @@
+{
+  "audioMomentCount": 23,
+  "selection": "provisional",
+  "items": [
+    {
+      "audioMomentId": "ch01.entry.story.01",
+      "chapterId": "ch01",
+      "text": "London, early April. A strange visitor has arrived at 221B Baker Street — and with her comes a mystery that begins in a quiet country house.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.entry.story.01.mp3",
+      "variant": "A",
+      "sha256": "055226b938f87a7f61507def236c011a554fee12544553661926675b89070f97"
+    },
+    {
+      "audioMomentId": "ch01.entry.story.02",
+      "chapterId": "ch01",
+      "text": "You are Dr John Watson. Observe carefully, collect facts in your case file, and help Sherlock Holmes decide what they mean.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.entry.story.02.mp3",
+      "variant": "A",
+      "sha256": "7e19759792e9e73cd1a709d1d10c629b9477589b3bcc90bf8245ae00b67c3444"
+    },
+    {
+      "audioMomentId": "ch01.awakening.story.01",
+      "chapterId": "ch01",
+      "text": "It was a cold April morning. I was still asleep when Sherlock Holmes entered my bedroom. He was already dressed.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.awakening.story.01.mp3",
+      "variant": "A",
+      "sha256": "f75a87d01d047233596a071592904c42d823b62c98cc573f3ebe16b7f37e6be0"
+    },
+    {
+      "audioMomentId": "ch01.awakening.story.02",
+      "chapterId": "ch01",
+      "text": "Wake up, Watson. We have a visitor. A young woman came to see me before sunrise.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.awakening.story.02.mp3",
+      "variant": "A",
+      "sha256": "8bbb72de3c482395e756235376d1f6db27b047f6e84dbba3bb7fc12e518a0d2d"
+    },
+    {
+      "audioMomentId": "ch01.awakening.story.03",
+      "chapterId": "ch01",
+      "text": "Holmes rarely rose early. Something about this visit must be important.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.awakening.story.03.mp3",
+      "variant": "A",
+      "sha256": "3c60dafd8b2ef91731a8c514037d61f25417c2172674f05006c0c448b8cb9ea5"
+    },
+    {
+      "audioMomentId": "ch01.observations.story.01",
+      "chapterId": "ch01",
+      "text": "A fire was burning in the sitting room. A young woman dressed in black sat by the window. A dark veil hid her face.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.observations.story.01.mp3",
+      "variant": "A",
+      "sha256": "d7eab18e0cc925f4c2332157bfcf30625b62822708ff1822e12934fc32f3d140"
+    },
+    {
+      "audioMomentId": "ch01.observations.story.02",
+      "chapterId": "ch01",
+      "text": "Please sit near the fire. You look very cold.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.observations.story.02.mp3",
+      "variant": "A",
+      "sha256": "0dd4f5141f7cd3d74cb44d60fb3644815dae52252056be3514c3f29ee6d2a7a3"
+    },
+    {
+      "audioMomentId": "ch01.observations.story.03",
+      "chapterId": "ch01",
+      "text": "It is not the cold, Mr Holmes. I am afraid.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.observations.story.03.mp3",
+      "variant": "A",
+      "sha256": "e022ef2623befd239b929a8b4228fde0399033c7e0214e30cbe27032edc7b46a"
+    },
+    {
+      "audioMomentId": "ch01.observations.story.04",
+      "chapterId": "ch01",
+      "text": "Her voice confirms that something has frightened her. You listen carefully.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.observations.story.04.mp3",
+      "variant": "A",
+      "sha256": "d2ba29d561f2612d10143774b8d743ff6408322e505771e2daa8dfaf8e0c36a7"
+    },
+    {
+      "audioMomentId": "ch01.observations.story.05",
+      "chapterId": "ch01",
+      "text": "You stand beside Holmes and take a careful look at the stranger.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.observations.story.05.mp3",
+      "variant": "A",
+      "sha256": "1a17969a78dc7fa2f99dc4caf2cecba345b43c558a3ad226b5c49e97e20b7d33"
+    },
+    {
+      "audioMomentId": "ch01.deduction.story.01",
+      "chapterId": "ch01",
+      "text": "Holmes turns towards you. The visitor has not yet explained why she came.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.deduction.story.01.mp3",
+      "variant": "A",
+      "sha256": "d1aebe33a466f1040ab3a3696e07f3b7d2fa8d8c201ec9c0c00c04682cf3132f"
+    },
+    {
+      "audioMomentId": "ch01.deduction.story.02",
+      "chapterId": "ch01",
+      "text": "Well, Watson? What do the ticket and the mud tell you?",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.deduction.story.02.mp3",
+      "variant": "A",
+      "sha256": "4e8289bd8197dc91dbefbd1bde27e84ad8e81276137a68f95b6d31423c4ab02a"
+    },
+    {
+      "audioMomentId": "ch01.deduction.story.03",
+      "chapterId": "ch01",
+      "text": "Choose the conclusion that is best supported by what you observed.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.deduction.story.03.mp3",
+      "variant": "A",
+      "sha256": "c6faf41ff33997202272fa13b357b68ea5a19745eb0012f91a7f3e8888ef14d1"
+    },
+    {
+      "audioMomentId": "ch01.testimony.story.01",
+      "chapterId": "ch01",
+      "text": "The visitor slowly lifts her veil. She looks exhausted. She tells you that her name is Helen Stoner and that she has come from Stoke Moran.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.testimony.story.01.mp3",
+      "variant": "A",
+      "sha256": "5c1fb52a5991d1084193855267ed17b115f1cb603024f9ea7693fdbeb16b5672"
+    },
+    {
+      "audioMomentId": "ch01.testimony.story.02",
+      "chapterId": "ch01",
+      "text": "My sister died two years ago. I am afraid the same thing may happen to me.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.testimony.story.02.mp3",
+      "variant": "A",
+      "sha256": "a2e261cbc721ab9106d67a37a49aa40d3a8633541edd54a01ba32606f4e381d7"
+    },
+    {
+      "audioMomentId": "ch01.testimony.story.03",
+      "chapterId": "ch01",
+      "text": "Last night, in Julia’s old room, I heard a low whistle. That is why I came to you this morning.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.testimony.story.03.mp3",
+      "variant": "A",
+      "sha256": "54dcafc3efc1f7dcc70cec7938893d6658bfb517882162cfdbf6fc761271e885"
+    },
+    {
+      "audioMomentId": "ch01.testimony.story.04",
+      "chapterId": "ch01",
+      "text": "You and Holmes must understand the story before visiting her home.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.testimony.story.04.mp3",
+      "variant": "A",
+      "sha256": "41014e98f8c6a81787f5038f474783e5b223ea4c3a2ce70ac4644800d9f2434a"
+    },
+    {
+      "audioMomentId": "ch01.closing.story.01",
+      "chapterId": "ch01",
+      "text": "Helen lowers her voice. Her hands are trembling again.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.closing.story.01.mp3",
+      "variant": "A",
+      "sha256": "93b178cbcbe5a13d2293fe2ee17ad31da392afa3550128840f41082ff3375926"
+    },
+    {
+      "audioMomentId": "ch01.closing.story.02",
+      "chapterId": "ch01",
+      "text": "On the night Julia died, I heard a low whistle. Then I heard a noise like metal falling.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.closing.story.02.mp3",
+      "variant": "A",
+      "sha256": "62257359632a735a8d393de50ad4dd133cc97dbfe2f0ec70c19455cea50aa8b0"
+    },
+    {
+      "audioMomentId": "ch01.closing.story.03",
+      "chapterId": "ch01",
+      "text": "Just before my sister died, she spoke of a speckled band. I still do not know what she meant.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.closing.story.03.mp3",
+      "variant": "A",
+      "sha256": "f77f607e4da2580fb25e5b755e7ab6fe36b59cc2df24be20088f2d3600d5b8bc"
+    },
+    {
+      "audioMomentId": "ch01.closing.story.04",
+      "chapterId": "ch01",
+      "text": "Holmes grows silent. An old house. A strange night sound. A death without an explanation.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.closing.story.04.mp3",
+      "variant": "A",
+      "sha256": "5cfe20ae887d13eecd8575d316248d14412dbb08adf8739737b80b1109c9606d"
+    },
+    {
+      "audioMomentId": "ch01.closing.story.05",
+      "chapterId": "ch01",
+      "text": "We must examine the facts at Stoke Moran, Watson. Until then, we must not pretend to know the answer.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.closing.story.05.mp3",
+      "variant": "A",
+      "sha256": "e34e4c47e2aaaa28087cb146dbb4f55f310f531005dad3bcab8e1d5f702ac57f"
+    },
+    {
+      "audioMomentId": "ch01.closing.story.06",
+      "chapterId": "ch01",
+      "text": "The first case file is open. The mystery has only begun.",
+      "audioPath": "/assets/audio/case01/ch01/story/ch01.closing.story.06.mp3",
+      "variant": "A",
+      "sha256": "521aedaf3f4ff70ab7cbc99c23f0ae1590795102b08f524fd69f5c021045ab27"
+    }
+  ]
+}

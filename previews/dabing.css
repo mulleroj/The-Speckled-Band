@@ -1,0 +1,34 @@
+*{box-sizing:border-box}
+body{margin:0;background:#0b1c20;color:#fbf1db;font:16px/1.5 system-ui,sans-serif}
+main{width:min(940px,94%);margin:24px auto 60px}
+header{background:linear-gradient(90deg,#102527 5%,#102527e8 40%,#10252745),var(--art) center 42%/cover;border-radius:14px;padding:clamp(16px,4vw,36px);border:1px solid #486059}
+small,.gold{color:#eac484;font-weight:650;letter-spacing:.08em}
+h1,h2,blockquote{font-family:Georgia,serif;font-weight:400;margin:0}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.2}
+h2{font-size:27px}
+header p{max-width:520px;text-shadow:0 1px 5px #000;margin:10px 0}
+a{color:inherit;text-underline-offset:4px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.between{justify-content:space-between}
+button,select,input{font:inherit;border:1px solid #65817b;background:#173236;color:inherit;border-radius:8px;min-height:44px;padding:8px 13px;max-width:100%}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:#f5cc84;box-shadow:inset 0 0 0 1px #f5cc84}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #ff9847;outline-offset:3px}
+.primary,button[aria-pressed=true]{color:#102327;background:#f1ce91;border-color:#f1ce91;font-weight:bold}
+nav{margin:20px 0 12px}
+#progress{margin-left:auto;font-weight:bold}
+progress{accent-color:#e4b976;width:100%;height:8px;display:block;margin:10px 0 20px}
+#status{margin:8px 0;color:#eac484;min-height:24px}
+article{border:2px solid transparent;border-radius:12px;background:#f6efdf;color:#152f33;margin:14px 0;padding:clamp(14px,3vw,24px)}
+article.playing{border-color:#ffaa45;box-shadow:0 0 0 2px #ffaa45}
+article b{color:#28594e}
+blockquote{font-size:clamp(20px,3vw,25px);line-height:1.4;margin:12px 0 20px}
+article button{background:#fffcf4;border-color:#82968f}
+article button[aria-pressed=true],article button.playing{background:#145348;color:#fff;border-color:#145348}
+article .row{gap:7px}
+aside{padding:18px;border:1px solid #607268;border-radius:12px;margin-top:22px}
+aside p{margin:8px 0 14px}
+input{flex:1;min-width:min(100%,360px);font:16px monospace;letter-spacing:.04em}
+#notice,#copyStatus{color:#f1ce91}
+@media(max-width:600px){button,select{padding:7px 10px}#progress{margin:0}aside{padding:12px}input{font-size:13px;letter-spacing:0;padding:4px}select{width:100%}header{background-position:center}article .row{gap:6px}}

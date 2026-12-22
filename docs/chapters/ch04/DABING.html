@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Watch · Dabingový scénář</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:62rem;background:#fbf6e9;color:#203433;font:1rem/1.5 system-ui}
+main,header{padding:1.5rem}header{background:#173537;color:#f9ecd4}small{letter-spacing:.14em;color:#e3bd7c}
+h1,h2,blockquote{font-family:Georgia,serif;font-weight:400;margin:0}h1{font-size:clamp(2rem,6vw,4rem)}
+h2{font-size:1.8rem;border-bottom:2px solid #b3935f;padding:.5rem 0}article{display:grid;grid-template-columns:12rem 1fr;gap:1rem;border-bottom:1px solid #cbbea3;padding:1rem 0;break-inside:avoid}
+blockquote{font-size:1.25rem}code{display:block;color:#625b4b;font-size:.81rem}article p{margin:.5rem 0 0;color:#435750;font-size:.95rem}
+nav{display:flex;flex-wrap:wrap;gap:.45rem}button,select{background:#ffefd0;color:#172f30;padding:.7rem;font:inherit;border:1px solid #a87d45;border-radius:4px;cursor:pointer}
+[hidden]{display:none}section{margin-bottom:2rem}
+@media(max-width:680px){article{display:block}blockquote{margin-top:.7rem}}
+@media print{body,header{background:white;color:black}header,main{padding:0}small{color:black}nav{display:none}h1{font-size:2rem}h2{font-size:1.4rem;break-after:avoid}article{grid-template-columns:10rem 1fr;padding:.55rem 0}blockquote{font-size:12pt}article p,header p{font-size:10pt}section+section{break-before:page}}
+</style>
+<header>
+<small>THE BAKER STREET CASES &nbsp; / &nbsp; IV</small>
+<h1 lang="en">The Night Watch</h1>
+<p>Pracovní scénář pro dva hlasy · <span id="count"></span></p>
+<p>Watson vypráví i mluví stejným hlasem. V dialogu reaguje živěji. Holmes mluví úsporně a tiše. Čti pouze anglické věty. Zachovej srozumitelnost pro úroveň B1. Efekty se přehrávají zvlášť.</p>
+<nav><select aria-label="Výběr role"><option value="">Všechny role</option><option value="both">Watson celkem</option><option value="Narrator">Watson vypravěč</option><option value="Watson">Watson dialog</option><option value="Holmes">Holmes</option></select>
+<button id="print">Tisk / PDF</button><button id="export">Stáhnout výběr CSV</button></nav>
+</header>
+<main></main>
+<script>
+const script = [
+  {
+    "title": "01 · A light in the trees",
+    "lines": [
+      {
+        "id": "ch04.s01.narrator.01",
+        "speaker": "Narrator",
+        "text": "I stood at our upstairs window. Across the road, Dr Roylott was shouting at the boy who drove his carriage. The boy could hardly open the heavy gate.",
+        "direction": "Watson sleduje dění za oknem. Drž přirozené tempo, žádná předtucha řešení."
+      },
+      {
+        "id": "ch04.s01.narrator.02",
+        "speaker": "Narrator",
+        "text": "The carriage went on. A few minutes later, a light came on among the trees. It was in the sitting room.",
+        "direction": "Nech krátkou pauzu mezi příjezdem a světlem."
+      },
+      {
+        "id": "ch04.s01.holmes.03",
+        "speaker": "Holmes",
+        "text": "“Watson, there is real danger tonight. I have doubts about taking you with me.”",
+        "direction": "Holmes mluví vážně, má o přítele obavy."
+      },
+      {
+        "id": "ch04.s01.watson.04",
+        "speaker": "Watson",
+        "text": "“Can I help?”",
+        "direction": "Prostá nabídka pomoci, rozhodně a klidně."
+      },
+      {
+        "id": "ch04.s01.holmes.05",
+        "speaker": "Holmes",
+        "text": "“You can.”",
+        "direction": "Krátce a přímo, bez důrazu navíc."
+      }
+    ]
+  },
+  {
+    "title": "02 · The bed and the rope",
+    "lines": [
+      {
+        "id": "ch04.s02.holmes.01",
+        "speaker": "Holmes",
+        "text": "“Helen told me that Julia could smell the doctor’s cigar in her room. So I expected to find a small opening between the rooms.”",
+        "direction": "Holmes vysvětluje svůj postup. Odděl Heleninu zprávu od vlastní úvahy."
+      },
+      {
+        "id": "ch04.s02.watson.02",
+        "speaker": "Watson",
+        "text": "“And we found one. But why put a bell rope beside it?”",
+        "direction": "Watson se snaží představit si uspořádání pokoje."
+      },
+      {
+        "id": "ch04.s02.holmes.03",
+        "speaker": "Holmes",
+        "text": "“Did you notice the bed? It was fixed to the floor. Julia could never move it away from the rope and the opening.”",
+        "direction": "Krátká pauza po otázce. Lehce zdůrazni „fixed“."
+      },
+      {
+        "id": "ch04.s02.narrator.04",
+        "speaker": "Narrator",
+        "text": "I tried to picture the room again.",
+        "direction": "Tiše, jako vzpomínku."
+      }
+    ]
+  },
+  {
+    "title": "03 · The middle window",
+    "lines": [
+      {
+        "id": "ch04.s03.narrator.01",
+        "speaker": "Narrator",
+        "text": "At about nine the lights went out. At eleven a bright light appeared in the middle window.",
+        "direction": "Zřetelně odděl časové údaje. U druhého světla lehce zrychli."
+      },
+      {
+        "id": "ch04.s03.holmes.02",
+        "speaker": "Holmes",
+        "text": "“That is our signal.”",
+        "direction": "Krátké potvrzení, hlas tlumený."
+      },
+      {
+        "id": "ch04.s03.narrator.03",
+        "speaker": "Narrator",
+        "text": "We crossed the road and went through a gap in the park wall. On the lawn, something rushed out of the bushes. I nearly cried out. Holmes took my wrist.",
+        "direction": "Zrychli při pohybu v křoví a před poslední větou zadrž dech."
+      },
+      {
+        "id": "ch04.s03.holmes.04",
+        "speaker": "Holmes",
+        "text": "“The baboon!”",
+        "direction": "Rychlé poznání. Drž hlas nízko."
+      },
+      {
+        "id": "ch04.s03.narrator.05",
+        "speaker": "Narrator",
+        "text": "We took off our shoes and climbed through the open window. Holmes closed the shutters and put the lamp on the table.",
+        "direction": "Zpomal při vstupu do pokoje."
+      },
+      {
+        "id": "ch04.s03.narrator.06",
+        "speaker": "Narrator",
+        "text": "Holmes sat on the edge of the bed with his cane. He had some matches and a short candle. I sat in a chair and put my revolver on the corner of the table.",
+        "direction": "Klidný popis rozmístění předmětů. Bez zvláštního důrazu na jednotlivé věci."
+      }
+    ]
+  },
+  {
+    "title": "04 · In the dark",
+    "lines": [
+      {
+        "id": "ch04.s04.holmes.01",
+        "speaker": "Holmes",
+        "text": "“Stay awake. Make no sound. They could see a light through the opening.”",
+        "direction": "Tichý, jasný pokyn. Mezi větami nech krátké pauzy."
+      },
+      {
+        "id": "ch04.s04.narrator.02",
+        "speaker": "Narrator",
+        "text": "He put out the lamp. I could not even see the bed.",
+        "direction": "Po zhasnutí udělej pauzu."
+      },
+      {
+        "id": "ch04.s04.narrator.03",
+        "speaker": "Narrator",
+        "text": "A bird called outside. Later I heard a noise like a cat near the window. Far away, the church clock rang every fifteen minutes.",
+        "direction": "Naslouchej. Pták i hodiny jsou daleko. Zvuky se přehrávají samostatně."
+      },
+      {
+        "id": "ch04.s04.narrator.04",
+        "speaker": "Narrator",
+        "text": "Midnight. One. Two. Three. I sat with my eyes open in the dark.",
+        "direction": "Každou hodinu odděl krátkým tichem. Poslední větu přečti pomalu."
+      }
+    ]
+  },
+  {
+    "title": "05 · A line of light",
+    "lines": [
+      {
+        "id": "ch04.s05.narrator.01",
+        "speaker": "Narrator",
+        "text": "For a second, I saw light at the small opening. Then it was dark again. I could smell burning oil and hot metal. Something moved softly in the next room.",
+        "direction": "Rychlý začátek, po záblesku zpomal. Pach popiš věcně."
+      },
+      {
+        "id": "ch04.s05.narrator.02",
+        "speaker": "Narrator",
+        "text": "For half an hour I heard nothing more. The smell grew stronger.",
+        "direction": "Dopřej čekání prostor, neztrácej srozumitelnost."
+      },
+      {
+        "id": "ch04.s05.narrator.03",
+        "speaker": "Narrator",
+        "text": "Then came a very soft, steady sound. It was like steam coming out of a kettle.",
+        "direction": "Ztiš hlas. Pára je přirovnání. Nepředváděj zvuk ústy."
+      }
+    ]
+  },
+  {
+    "title": "06 · The match",
+    "lines": [
+      {
+        "id": "ch04.s06.narrator.01",
+        "speaker": "Narrator",
+        "text": "Holmes sprang up. As he struck a match, I heard a low, clear whistle. He hit at the bell rope with his cane again and again.",
+        "direction": "Zrychli. Hvízdnutí patří ke škrtnutí sirkou. Mezi tyto děje nevkládej pauzu."
+      },
+      {
+        "id": "ch04.s06.holmes.02",
+        "speaker": "Holmes",
+        "text": "“Did you see it, Watson?”",
+        "direction": "Naléhavě, stále potichu. Oslov přítele."
+      },
+      {
+        "id": "ch04.s06.narrator.03",
+        "speaker": "Narrator",
+        "text": "The sudden light hurt my eyes. I could see Holmes and his cane, but I could not see what he was hitting.",
+        "direction": "Watson je oslněný. Zdůrazni hranici toho, co vidí."
+      },
+      {
+        "id": "ch04.s06.narrator.04",
+        "speaker": "Narrator",
+        "text": "He stopped. He was watching the small opening. Then a terrible cry came from the next room. After that, silence.",
+        "direction": "Krátká pauza před výkřikem i po něm. Výkřik pouze popiš."
+      }
+    ]
+  },
+  {
+    "title": "07 · Two knocks",
+    "lines": [
+      {
+        "id": "ch04.s07.narrator.01",
+        "speaker": "Narrator",
+        "text": "Holmes lit the lamp. I took my revolver and followed him into the corridor.",
+        "direction": "Zpomal a vrať se k opatrnému pohybu chodbou."
+      },
+      {
+        "id": "ch04.s07.narrator.02",
+        "speaker": "Narrator",
+        "text": "He knocked twice on Dr Roylott’s door.",
+        "direction": "Dvojí zaklepání má samostatný efekt. Po větě nech dvě doby ticha."
+      },
+      {
+        "id": "ch04.s07.narrator.03",
+        "speaker": "Narrator",
+        "text": "No one answered.",
+        "direction": "Velmi klidně, bez dramatického dozvuku."
+      },
+      {
+        "id": "ch04.s07.narrator.04",
+        "speaker": "Narrator",
+        "text": "I had a question. I did not yet have proof.",
+        "direction": "Watson zvažuje další krok. Neprozrazuj řešení."
+      }
+    ]
+  }
+];
+const role = {Narrator:'Watson · vypravěč', Watson:'Watson · dialog', Holmes:'Holmes'};
+const select = document.querySelector('select');
+const main = document.querySelector('main');
+let rows;
+function add(parent,tag,text){
+  const node=document.createElement(tag);
+  node.textContent=text;
+  parent.append(node);
+  return node;
+}
+function render(){
+  main.replaceChildren();
+  rows=[['ID','Scéna','Role','Text EN','Režijní poznámka']];
+  for(const scene of script){
+    const lines=scene.lines.filter(l=>!select.value || (select.value==='both' ? l.speaker!=='Holmes' : l.speaker===select.value));
+    if(!lines.length)continue;
+    const section=add(main,'section','');
+    add(section,'h2',scene.title).lang='en';
+    for(const line of lines){
+      const entry=add(section,'article','');
+      const actor=add(entry,'div','');
+      add(actor,'strong',role[line.speaker]);
+      add(actor,'code',line.id);
+      const body=add(entry,'div','');
+      add(body,'blockquote',line.text).lang='en';
+      add(body,'p',line.direction);
+      rows.push([line.id,scene.title,role[line.speaker],line.text,line.direction]);
+    }
+  }
+  document.querySelector('#count').textContent='Počet replik ve výběru '+(rows.length-1);
+}
+select.onchange=render;
+document.querySelector('#print').onclick=()=>window.print();
+document.querySelector('#export').onclick=()=>{
+  const text=rows.map(row=>row.map(cell=>'"'+cell.replaceAll('"','""')+'"').join(';')).join('\r\n');
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob(['\uFEFF',text],{type:'text/csv;charset=utf-8'}));
+  link.download='IV-'+(select.value||'all')+'.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+render();
+</script>
+</html>

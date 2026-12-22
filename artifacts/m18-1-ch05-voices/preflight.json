@@ -1,0 +1,284 @@
+{
+  "flow_id": "13rSuBXfQyuQpXtJN8q8",
+  "model": "eleven_v3",
+  "takes": 2,
+  "capCredits": 1981,
+  "approvedInChat": true,
+  "paidRetries": false,
+  "estimate": 1980.8019,
+  "scenes": [
+    {
+      "title": "Before we go in",
+      "n": 2,
+      "joshua": 2,
+      "james": 0,
+      "chars": 136
+    },
+    {
+      "title": "My account",
+      "n": 2,
+      "joshua": 2,
+      "james": 0,
+      "chars": 159
+    },
+    {
+      "title": "Beyond the door",
+      "n": 6,
+      "joshua": 4,
+      "james": 2,
+      "chars": 454
+    },
+    {
+      "title": "On the way back",
+      "n": 11,
+      "joshua": 5,
+      "james": 6,
+      "chars": 1043
+    },
+    {
+      "title": "The last page",
+      "n": 2,
+      "joshua": 2,
+      "james": 0,
+      "chars": 189
+    }
+  ],
+  "groups": [
+    {
+      "first": 1,
+      "last": 4,
+      "credits": 294.9705
+    },
+    {
+      "first": 5,
+      "last": 10,
+      "credits": 453.9546
+    },
+    {
+      "first": 11,
+      "last": 16,
+      "credits": 605.9394
+    },
+    {
+      "first": 17,
+      "last": 23,
+      "credits": 625.9374
+    },
+    {
+      "first": 1,
+      "last": 23,
+      "credits": 1980.8019
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ch05.s01.narrator.01",
+      "node_id": "jq5qOtbRMewQPgcekvDz",
+      "model": "eleven_v3",
+      "voice": "XcewRAiLXNhG1QTvdTFl",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 49.995
+    },
+    {
+      "id": "ch05.s01.narrator.02",
+      "node_id": "Y5BCiJS8v1JOE18fu8aP",
+      "model": "eleven_v3",
+      "voice": "XcewRAiLXNhG1QTvdTFl",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 85.9914
+    },
+    {
+      "id": "ch05.s02.narrator.01",
+      "node_id": "oylRZpbdkfBteBISeU5L",
+      "model": "eleven_v3",
+      "voice": "XcewRAiLXNhG1QTvdTFl",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 86.9913
+    },
+    {
+      "id": "ch05.s02.narrator.02",
+      "node_id": "Y34FOg9KulsEAl47D8X8",
+      "model": "eleven_v3",
+      "voice": "XcewRAiLXNhG1QTvdTFl",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 71.9928
+    },
+    {
+      "id": "ch05.s03.narrator.01",
+      "node_id": "VFrfnCmRRXW2YjL4B4Uj",
+      "model": "eleven_v3",
+      "voice": "XcewRAiLXNhG1QTvdTFl",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 93.9906
+    },
+    {
+      "id": "ch05.s03.narrator.02",
+      "node_id": "Y2J3Re7VSTjjFVP31lst",
+      "model": "eleven_v3",
+      "voice": "XcewRAiLXNhG1QTvdTFl",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 124.9875
+    },
+    {
+      "id": "ch05.s03.holmes.03",
+      "node_id": "zsWBjdsoxS8fKD1JhVX9",
+      "model": "eleven_v3",
+      "voice": "lUTamkMw7gOzZbFIwmq4",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 25.9974
+    },
+    {
+      "id": "ch05.s03.narrator.04",
+      "node_id": "lDIeSRum8Hni9RLgJjzE",
+      "model": "eleven_v3",
+      "voice": "XcewRAiLXNhG1QTvdTFl",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 56.9943
+    },
+    {
+      "id": "ch05.s03.holmes.05",
+      "node_id": "pZEk18HpLUqiL1NFkslT",
+      "model": "eleven_v3",
+      "voice": "lUTamkMw7gOzZbFIwmq4",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 52.9947
+    },
+    {
+      "id": "ch05.s03.narrator.06",
+      "node_id": "zAWNeOi1FyuonM4V0DFR",
+      "model": "eleven_v3",
+      "voice": "XcewRAiLXNhG1QTvdTFl",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 98.9901
+    },
+    {
+      "id": "ch05.s04.narrator.01",
+      "node_id": "FnLcNHl6lDCdPVBTya94",
+      "model": "eleven_v3",
+      "voice": "XcewRAiLXNhG1QTvdTFl",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 125.9874
+    },
+    {
+      "id": "ch05.s04.holmes.02",
+      "node_id": "wbUytqqn837UGbIPt2ns",
+      "model": "eleven_v3",
+      "voice": "lUTamkMw7gOzZbFIwmq4",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 120.9879
+    },
+    {
+      "id": "ch05.s04.watson.03",
+      "node_id": "wokMgZU5h4Cc6GHefUOr",
+      "model": "eleven_v3",
+      "voice": "XcewRAiLXNhG1QTvdTFl",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 30.9969
+    },
+    {
+      "id": "ch05.s04.holmes.04",
+      "node_id": "NAOQIa8IGmgvbhiO9GfI",
+      "model": "eleven_v3",
+      "voice": "lUTamkMw7gOzZbFIwmq4",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 138.9861
+    },
+    {
+      "id": "ch05.s04.watson.05",
+      "node_id": "ltiRm9nxkkgnMpb5cIPG",
+      "model": "eleven_v3",
+      "voice": "XcewRAiLXNhG1QTvdTFl",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 53.9946
+    },
+    {
+      "id": "ch05.s04.holmes.06",
+      "node_id": "IyaRm9p5qIhqrmVn8NAw",
+      "model": "eleven_v3",
+      "voice": "lUTamkMw7gOzZbFIwmq4",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 134.9865
+    },
+    {
+      "id": "ch05.s04.holmes.07",
+      "node_id": "mEEE8Xm2WSlEcsZp8g6Z",
+      "model": "eleven_v3",
+      "voice": "lUTamkMw7gOzZbFIwmq4",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 178.9821
+    },
+    {
+      "id": "ch05.s04.watson.08",
+      "node_id": "wxaZSLHsEbuYEkmvHiFs",
+      "model": "eleven_v3",
+      "voice": "XcewRAiLXNhG1QTvdTFl",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 39.996
+    },
+    {
+      "id": "ch05.s04.holmes.09",
+      "node_id": "99ufbW6fh3twJ4N3pBw1",
+      "model": "eleven_v3",
+      "voice": "lUTamkMw7gOzZbFIwmq4",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 144.9855
+    },
+    {
+      "id": "ch05.s04.watson.010",
+      "node_id": "qfNsI47vvryYE5AYdWh4",
+      "model": "eleven_v3",
+      "voice": "XcewRAiLXNhG1QTvdTFl",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 26.9973
+    },
+    {
+      "id": "ch05.s04.holmes.011",
+      "node_id": "wzSrJBKvJYTGgjbTfYjO",
+      "model": "eleven_v3",
+      "voice": "lUTamkMw7gOzZbFIwmq4",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 45.9954
+    },
+    {
+      "id": "ch05.s05.narrator.01",
+      "node_id": "5akKuVZy0sFjsoJ3oV7Y",
+      "model": "eleven_v3",
+      "voice": "XcewRAiLXNhG1QTvdTFl",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 85.9914
+    },
+    {
+      "id": "ch05.s05.narrator.02",
+      "node_id": "Ux6fNEL7GrvWhdHNr6O1",
+      "model": "eleven_v3",
+      "voice": "XcewRAiLXNhG1QTvdTFl",
+      "format": "mp3_44100_128",
+      "existingTakes": 0,
+      "credits": 102.9897
+    }
+  ],
+  "queueHash": "2fe3a4ba35fbfe0ea8c35c60b2343b934da813f3c7338e2de482ac3e7778b637",
+  "at": "2026-12-21T16:10:12.648Z"
+}

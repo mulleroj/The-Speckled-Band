@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zvuky noci · The Night Watch</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f5efdf;background:#0c1e21;font:16px/1.5 system-ui,sans-serif}
+main{width:min(840px,93%);margin:clamp(16px,4vw,48px) auto}
+header{background:linear-gradient(90deg,#112729 5%,#102427db 52%,#10242722),url('/assets/visual/variants/scenes/night-watch/01-v01.png') center 40%/cover;border-radius:14px;padding:24px;border:1px solid #486059}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.15;margin:6px 0}
+h1{font-size:clamp(34px,6vw,48px)}
+h2{font-size:clamp(22px,4vw,27px)}
+p{margin:6px 0}
+small{font-size:13px;font-weight:650;letter-spacing:.07em;color:#edca85}
+section{padding:20px;background:#f6efdf;color:#163438;border-radius:12px;margin:14px 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+section small{color:#426661}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+button{color:#163438;background:#fffcf4;border:1px solid #748b82;border-radius:8px;font:inherit;min-height:44px;padding:9px 14px;cursor:pointer}
+button.new{background:#145348;color:white}
+button:hover,button[aria-pressed=true]{color:#102327;background:#f1ce91}
+:focus-visible{outline:3px solid #eb913c;outline-offset:3px}
+a{color:#f4cd85;text-underline-offset:4px}
+#status{min-height:24px}
+@media(max-width:680px){section{grid-template-columns:1fr;padding:16px}button{flex:1;padding:8px}header{padding:16px}}
+</style>
+<main>
+<header>
+<small>THE BAKER STREET CASES &nbsp; / &nbsp; KAPITOLA IV</small>
+<h1>Zvuky noci</h1>
+<p>Porovnej původní efekty s nahrávkami, které teď uslyšíš ve hře.</p>
+</header>
+<section aria-label="Tiché syčení">
+<div><small>SCÉNA 05 + 06</small><h2>Tiché syčení</h2><p lang="en">Soft, steady sound · Earlier sound</p></div>
+<div class="controls">
+<button data-sound="/artifacts/m17-8-effects/soft-v1.wav">▶ Předchozí</button>
+<button class="new" data-sound="/assets/audio/case01/ch04/effects/steady-sound.wav">▶ Ve hře</button>
+</div></section>
+<section aria-label="Sirka a hvízdnutí">
+<div><small>SCÉNA 06</small><h2>Sirka a hvízdnutí</h2><p lang="en">Whistle as the match lit</p></div>
+<div class="controls">
+<button data-sound="/artifacts/m17-8-effects/old-whistle.wav">▶ Původní</button>
+<button class="new" data-sound="/assets/audio/case01/ch04/effects/match-whistle.wav">▶ Ve hře</button>
+</div></section>
+<section aria-label="Dvojí zaklepání">
+<div><small>SCÉNA 07</small><h2>Dvojí zaklepání</h2><p lang="en">Two knocks</p></div>
+<div class="controls">
+<button data-sound="/artifacts/m17-8-effects/old-knocks.wav">▶ Původní</button>
+<button class="new" data-sound="/assets/audio/case01/ch04/effects/two-knocks.wav">▶ Ve hře</button>
+</div></section>
+<p id="status" role="status">Opětovným stisknutím přehrávání zastavíš.</p>
+<a href="/?chapter=ch04&amp;devProduction=ch04&amp;rehearsal=1&amp;listen=confirmed">Otevřít kapitolu IV ve hře ↗</a>
+</main>
+<script>
+const statusLine = document.querySelector('#status');
+let active;
+function stop(message='Zastaveno.'){
+  if(active){
+    active.audio.pause();
+    active.button.setAttribute('aria-pressed','false');
+    active.button.textContent=active.label;
+    active=null;
+  }
+  statusLine.textContent=message;
+}
+for(const button of document.querySelectorAll('button')){
+  const label=button.textContent;
+  const title=button.closest('section').querySelector('h2').textContent;
+  button.setAttribute('aria-pressed','false');
+  button.onclick=()=>{
+    const same=active?.button===button;
+    stop();
+    if(same)return;
+    const audio=new Audio(button.dataset.sound);
+    active={button,audio,label};
+    button.setAttribute('aria-pressed','true');
+    button.textContent='■ Zastavit';
+    statusLine.textContent=title+' · '+label.slice(2);
+    audio.onended=()=>{if(active?.audio===audio)stop('Dohráno.');};
+    const fail=()=>{if(active?.audio===audio)stop('Nahrávku se nepodařilo přehrát.');};
+    audio.onerror=fail;
+    audio.play().catch(fail);
+  };
+}
+window.addEventListener('pagehide',()=>stop());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+</script>
+</html>

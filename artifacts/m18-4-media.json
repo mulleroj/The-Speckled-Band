@@ -1,0 +1,1071 @@
+{
+  "list": [
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s01.holmes.question.mp3",
+      "seconds": 1.12,
+      "peak": 0.5301231741905212
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s05.watson.03.mp3",
+      "seconds": 1.28,
+      "peak": 0.8898330330848694
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.narration.safe.mp3",
+      "seconds": 2.24,
+      "peak": 0.8895926475524902
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s01.holmes.02.mp3",
+      "seconds": 2.5861224489795918,
+      "peak": 0.7341943383216858
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s01.holmes.04.mp3",
+      "seconds": 1.2277551020408164,
+      "peak": 0.6543979644775391
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s01.holmes.06.mp3",
+      "seconds": 3.709387755102041,
+      "peak": 0.7512689232826233
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s01.holmes.09.mp3",
+      "seconds": 2.3510204081632655,
+      "peak": 0.5674458742141724
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s01.holmes.01.mp3",
+      "seconds": 3.709387755102041,
+      "peak": 0.795095682144165
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s01.holmes.03.mp3",
+      "seconds": 2.0375510204081633,
+      "peak": 0.6442170143127441
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s02.holmes.02.mp3",
+      "seconds": 1.9591836734693877,
+      "peak": 0.654503583908081
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s02.holmes.01.mp3",
+      "seconds": 2.0375510204081633,
+      "peak": 0.5724822878837585
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s02.holmes.03.mp3",
+      "seconds": 5.877551020408164,
+      "peak": 0.8528152704238892
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s02.holmes.05.mp3",
+      "seconds": 4.284081632653061,
+      "peak": 0.6936507821083069
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s03.holmes.03.mp3",
+      "seconds": 2.0375510204081633,
+      "peak": 0.7489806413650513
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s03.holmes.06.mp3",
+      "seconds": 2.4293877551020406,
+      "peak": 0.6664564609527588
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s04.holmes.01.mp3",
+      "seconds": 3.9706122448979593,
+      "peak": 0.8672088384628296
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s04.holmes.02.mp3",
+      "seconds": 4.911020408163266,
+      "peak": 0.8303568959236145
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s04.holmes.03.mp3",
+      "seconds": 3.317551020408163,
+      "peak": 0.7341973185539246
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s04.holmes.05.mp3",
+      "seconds": 5.642448979591837,
+      "peak": 0.4778536260128021
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s05.holmes.02.mp3",
+      "seconds": 4.96,
+      "peak": 0.7743302583694458
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s05.holmes.04.mp3",
+      "seconds": 8.16,
+      "peak": 0.6815263628959656
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s05.holmes.01.mp3",
+      "seconds": 10.08,
+      "peak": 0.9544051289558411
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s05.holmes.03.mp3",
+      "seconds": 2.64,
+      "peak": 0.8917442560195923
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s06.holmes.02.mp3",
+      "seconds": 8.56,
+      "peak": 0.7444067001342773
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s06.holmes.04.mp3",
+      "seconds": 3.76,
+      "peak": 0.7563531398773193
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s02.holmes.report-threat.mp3",
+      "seconds": 5.44,
+      "peak": 0.862721860408783
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s02.holmes.safety.mp3",
+      "seconds": 13.2,
+      "peak": 0.7934624552726746
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s02.holmes.repairs.mp3",
+      "seconds": 2.72,
+      "peak": 0.6066082119941711
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s03.holmes.map.mp3",
+      "seconds": 10.64,
+      "peak": 0.8295011520385742
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s03.holmes.close-shutters.mp3",
+      "seconds": 3.2,
+      "peak": 0.7199018597602844
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s03.holmes.shutter-result.mp3",
+      "seconds": 7.36,
+      "peak": 0.7200343608856201
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s03.holmes.corridor-question.mp3",
+      "seconds": 3.36,
+      "peak": 0.5848987698554993
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s04.holmes.rope-question.mp3",
+      "seconds": 1.6,
+      "peak": 0.6623079180717468
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s04.holmes.ventilator-date-question.mp3",
+      "seconds": 1.2,
+      "peak": 0.6886448264122009
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s04.holmes.no-wire.mp3",
+      "seconds": 6.4,
+      "peak": 0.7208269238471985
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s04.holmes.identifies-opening.mp3",
+      "seconds": 5.68,
+      "peak": 0.8256096243858337
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.holmes.safe-question.mp3",
+      "seconds": 1.6,
+      "peak": 0.5334906578063965
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.holmes.safe-followup.mp3",
+      "seconds": 1.36,
+      "peak": 0.8278173804283142
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.holmes.cat-in-safe.mp3",
+      "seconds": 2.24,
+      "peak": 0.6475522518157959
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.holmes.milk-notice.mp3",
+      "seconds": 1.44,
+      "peak": 0.5425576567649841
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.holmes.chair-intro.mp3",
+      "seconds": 1.92,
+      "peak": 0.9023303389549255
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.holmes.chair-result.mp3",
+      "seconds": 2.32,
+      "peak": 0.5236444473266602
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.holmes.notice-lash.mp3",
+      "seconds": 2.32,
+      "peak": 0.793567419052124
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.holmes.ask-lash.mp3",
+      "seconds": 1.52,
+      "peak": 0.6633933782577515
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.holmes.leave.mp3",
+      "seconds": 5.44,
+      "peak": 0.7986013889312744
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s06.holmes.advice.mp3",
+      "seconds": 5.36,
+      "peak": 0.5239375829696655
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s06.holmes.crown-question.mp3",
+      "seconds": 1.36,
+      "peak": 0.642516553401947
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s06.holmes.window-visible-question.mp3",
+      "seconds": 1.44,
+      "peak": 0.5366500020027161
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s06.holmes.plan.mp3",
+      "seconds": 20.76734693877551,
+      "peak": 0.7981271147727966
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s06.holmes.watch-plan.mp3",
+      "seconds": 5.76,
+      "peak": 0.9055257439613342
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s06.holmes.withhold.mp3",
+      "seconds": 2.96,
+      "peak": 0.9110587239265442
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s02.watson.03.mp3",
+      "seconds": 9.247346938775511,
+      "peak": 0.8779869675636292
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s02.watson.02.mp3",
+      "seconds": 6.922448979591837,
+      "peak": 0.665760338306427
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s04.watson.04.mp3",
+      "seconds": 3.5526530612244898,
+      "peak": 0.8530120253562927
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s05.watson.02.mp3",
+      "seconds": 6.96,
+      "peak": 0.9071946144104004
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s06.watson.03.mp3",
+      "seconds": 4.56,
+      "peak": 0.6678566336631775
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s02.choice-group.helen-response.listen.watson.mp3",
+      "seconds": 4.4,
+      "peak": 0.9096329808235168
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s02.choice-group.helen-response.stay-near.watson.mp3",
+      "seconds": 2.72,
+      "peak": 0.9017289280891418
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s04.watson.no-bell.mp3",
+      "seconds": 1.44,
+      "peak": 0.7827182412147522
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.watson.lash-answer.mp3",
+      "seconds": 5.44,
+      "peak": 0.7180576324462891
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s01.narration.s01Opening.01.mp3",
+      "seconds": 18.677551020408163,
+      "peak": 0.9110877513885498
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s01.narration.s01Opening.05.mp3",
+      "seconds": 10.52734693877551,
+      "peak": 0.9008265733718872
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s01.narration.s01Opening.08.mp3",
+      "seconds": 5.642448979591837,
+      "peak": 0.8094338178634644
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s01.narration.s01Opening.10.mp3",
+      "seconds": 6.6873469387755105,
+      "peak": 0.7853056192398071
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s01.narration.s01AfterChoice.04.mp3",
+      "seconds": 8.594285714285714,
+      "peak": 0.9292556643486023
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s01.narration.s01Exit.01.mp3",
+      "seconds": 14.445714285714285,
+      "peak": 0.9107223153114319
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s02.narration.s02Opening.01.mp3",
+      "seconds": 16.03918367346939,
+      "peak": 0.8894729018211365
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s02.narration.s02AfterAttempt.04.mp3",
+      "seconds": 6.426122448979592,
+      "peak": 0.8760004639625549
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s03.narration.s03Opening.01.mp3",
+      "seconds": 13.008979591836734,
+      "peak": 0.8791265487670898
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s03.narration.s03Opening.05.mp3",
+      "seconds": 7.314285714285714,
+      "peak": 0.9036765694618225
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s03.narration.s03Opening.08.mp3",
+      "seconds": 4.675918367346939,
+      "peak": 0.8696202635765076
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s03.narration.s03AfterChoice.02.mp3",
+      "seconds": 10.448979591836734,
+      "peak": 0.9174793362617493
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s04.narration.s04Opening.01.mp3",
+      "seconds": 15.68,
+      "peak": 0.921878457069397
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s04.narration.s04AfterAttempt.06.mp3",
+      "seconds": 9.76,
+      "peak": 0.8709235787391663
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s05.narration.s05Opening.01.mp3",
+      "seconds": 11.52,
+      "peak": 0.8852680921554565
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s06.narration.s06Opening.01.mp3",
+      "seconds": 13.92,
+      "peak": 0.8899874687194824
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s06.narration.s06Departure.01.mp3",
+      "seconds": 24.96,
+      "peak": 0.9120370149612427
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s01.narration.arrival.mp3",
+      "seconds": 21.92,
+      "peak": 0.8330801725387573
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s01.narration.house.mp3",
+      "seconds": 13.44,
+      "peak": 0.7843285202980042
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s01.narration.path.mp3",
+      "seconds": 10.72,
+      "peak": 0.9165390729904175
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s02.narration.meet.mp3",
+      "seconds": 5.2,
+      "peak": 0.8301708102226257
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s02.narration.exterior.mp3",
+      "seconds": 19.36,
+      "peak": 0.9383631944656372
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s03.narration.windows.mp3",
+      "seconds": 7.36,
+      "peak": 0.8812315464019775
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s03.narration.shutter-test.mp3",
+      "seconds": 24.267755102040816,
+      "peak": 0.9179375767707825
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s03.narration.entry.mp3",
+      "seconds": 14.32,
+      "peak": 0.8995391130447388
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s04.narration.room.mp3",
+      "seconds": 19.52,
+      "peak": 0.8989083170890808
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s04.narration.rope-test.mp3",
+      "seconds": 2.8,
+      "peak": 0.879665732383728
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s04.narration.question.mp3",
+      "seconds": 10.8,
+      "peak": 0.7742097973823547
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.narration.enter.mp3",
+      "seconds": 9.04,
+      "peak": 0.9068336486816406
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.narration.milk.mp3",
+      "seconds": 4.8,
+      "peak": 0.7146605849266052
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.narration.chair.mp3",
+      "seconds": 5.6,
+      "peak": 0.7174004912376404
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.narration.chair-limit.mp3",
+      "seconds": 5.12,
+      "peak": 0.8722473382949829
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.narration.lash.mp3",
+      "seconds": 10.24,
+      "peak": 0.891038179397583
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s06.narration.lawn.mp3",
+      "seconds": 9.44,
+      "peak": 0.8985055088996887
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s06.narration.crown.mp3",
+      "seconds": 9.68,
+      "peak": 0.8934096097946167
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s01.helen.03.mp3",
+      "seconds": 1.2277551020408164,
+      "peak": 0.4431037902832031
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s01.helen.07.mp3",
+      "seconds": 4.7542857142857144,
+      "peak": 0.6700896620750427
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s01.helen.11.mp3",
+      "seconds": 7.157551020408163,
+      "peak": 0.717633843421936
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s01.helen.02.mp3",
+      "seconds": 5.485714285714286,
+      "peak": 0.624870777130127
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s02.helen.welcome.mp3",
+      "seconds": 6.530612244897959,
+      "peak": 0.6095561385154724
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s02.helen.realizes.mp3",
+      "seconds": 7.52,
+      "peak": 0.5974370837211609
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s02.choice-group.helen-response.listen.helen-reply.mp3",
+      "seconds": 1.92,
+      "peak": 0.4787929952144623
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s02.choice-group.helen-response.stay-near.helen-reply.mp3",
+      "seconds": 3.28,
+      "peak": 0.6283621191978455
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s02.helen.repairs.mp3",
+      "seconds": 4.56,
+      "peak": 0.7946780920028687
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s03.helen.map.mp3",
+      "seconds": 2.4,
+      "peak": 0.7936221957206726
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s03.helen.corridor.mp3",
+      "seconds": 3.92,
+      "peak": 0.7436229586601257
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s04.helen.rope-belief.mp3",
+      "seconds": 7.76,
+      "peak": 0.5342859029769897
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s04.helen.ventilator-date.mp3",
+      "seconds": 5.12,
+      "peak": 0.8978416323661804
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.helen.safe-report.mp3",
+      "seconds": 2,
+      "peak": 0.9056551456451416
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.helen.safe-memory.mp3",
+      "seconds": 3.52,
+      "peak": 0.5872598886489868
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.helen.cat-in-safe.mp3",
+      "seconds": 2,
+      "peak": 0.770574688911438
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s05.helen.animals.mp3",
+      "seconds": 5.2,
+      "peak": 0.7027729153633118
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s06.helen.agrees.mp3",
+      "seconds": 1.04,
+      "peak": 0.40260979533195496
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s06.helen.crown.mp3",
+      "seconds": 1.12,
+      "peak": 0.304381787776947
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s06.helen.window-visible.mp3",
+      "seconds": 0.96,
+      "peak": 0.5767490267753601
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s06.helen.move.mp3",
+      "seconds": 2.48,
+      "peak": 0.49421587586402893
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s06.helen.ask-cause.mp3",
+      "seconds": 5.44,
+      "peak": 0.673740565776825
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s03.roylott.02.mp3",
+      "seconds": 1.6457142857142857,
+      "peak": 0.8948456645011902
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s03.roylott.04.mp3",
+      "seconds": 8.51591836734694,
+      "peak": 0.9304320812225342
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s03.roylott.07.mp3",
+      "seconds": 6.6873469387755105,
+      "peak": 0.9146811962127686
+    },
+    {
+      "url": "/assets/audio/case01/ch02/story/ch02.s03.roylott.01.mp3",
+      "seconds": 3.1608163265306124,
+      "peak": 0.8307554125785828
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s01.driver.confirm.mp3",
+      "seconds": 3.6310204081632653,
+      "peak": 0.8645835518836975
+    },
+    {
+      "url": "/assets/audio/case01/ch03/story/ch03.s01.driver.path.mp3",
+      "seconds": 2.5861224489795918,
+      "peak": 0.8746604323387146
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s01.narrator.01.mp3",
+      "seconds": 10.72,
+      "peak": 0.9132271409034729
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s01.narrator.02.mp3",
+      "seconds": 8.32,
+      "peak": 0.9137274026870728
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s01.holmes.03.mp3",
+      "seconds": 5.28,
+      "peak": 0.7240048050880432
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s01.watson.04.mp3",
+      "seconds": 0.96,
+      "peak": 0.6623697876930237
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s01.holmes.05.mp3",
+      "seconds": 0.96,
+      "peak": 0.7065545320510864
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s02.holmes.01.mp3",
+      "seconds": 7.68,
+      "peak": 0.8556408882141113
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s02.watson.02.mp3",
+      "seconds": 4.32,
+      "peak": 0.880983293056488
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s02.holmes.03.mp3",
+      "seconds": 6.96,
+      "peak": 0.8215663433074951
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s02.narrator.04.mp3",
+      "seconds": 2,
+      "peak": 0.6713519096374512
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s03.narrator.01.mp3",
+      "seconds": 6.88,
+      "peak": 0.7004448771476746
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s03.holmes.02.mp3",
+      "seconds": 1.6,
+      "peak": 0.66107577085495
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s03.narrator.03.mp3",
+      "seconds": 12,
+      "peak": 0.8784824013710022
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s03.holmes.04.mp3",
+      "seconds": 1.12,
+      "peak": 0.8360323905944824
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s03.narrator.05.mp3",
+      "seconds": 8.24,
+      "peak": 0.747542142868042
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s03.narrator.06.mp3",
+      "seconds": 13.28,
+      "peak": 0.9073611497879028
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s04.holmes.01.mp3",
+      "seconds": 6.48,
+      "peak": 0.4992291331291199
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s04.narrator.02.mp3",
+      "seconds": 3.84,
+      "peak": 0.8607487082481384
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s04.narrator.03.mp3",
+      "seconds": 10.72,
+      "peak": 0.8390929102897644
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s04.narrator.04.mp3",
+      "seconds": 9.04,
+      "peak": 0.8524320721626282
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s05.narrator.01.mp3",
+      "seconds": 12.72,
+      "peak": 0.9033638834953308
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s05.narrator.02.mp3",
+      "seconds": 5.28,
+      "peak": 0.9058825969696045
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s05.narrator.03.mp3",
+      "seconds": 6.4,
+      "peak": 0.737009584903717
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s06.narrator.01.mp3",
+      "seconds": 10.32,
+      "peak": 0.8958348035812378
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s06.holmes.02.mp3",
+      "seconds": 1.28,
+      "peak": 0.3522246479988098
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s06.narrator.03.mp3",
+      "seconds": 7.84,
+      "peak": 0.7943758964538574
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s06.narrator.04.mp3",
+      "seconds": 10.64,
+      "peak": 0.7978465557098389
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s07.narrator.01.mp3",
+      "seconds": 6.08,
+      "peak": 0.9014086723327637
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s07.narrator.02.mp3",
+      "seconds": 2.72,
+      "peak": 0.9181126952171326
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s07.narrator.03.mp3",
+      "seconds": 2.24,
+      "peak": 0.7630872130393982
+    },
+    {
+      "url": "/assets/audio/case01/ch04/story/ch04.s07.narrator.04.mp3",
+      "seconds": 3.28,
+      "peak": 0.6366192698478699
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s01.narrator.01.mp3",
+      "seconds": 4.16,
+      "peak": 0.8041965365409851
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s01.narrator.02.mp3",
+      "seconds": 7.92,
+      "peak": 0.8008162975311279
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s02.narrator.01.mp3",
+      "seconds": 6.32,
+      "peak": 0.7818939089775085
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s02.narrator.02.mp3",
+      "seconds": 7.44,
+      "peak": 0.867950439453125
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s03.narrator.01.mp3",
+      "seconds": 7.84,
+      "peak": 0.8307139873504639
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s03.narrator.02.mp3",
+      "seconds": 10.24,
+      "peak": 0.9189904928207397
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s03.holmes.03.mp3",
+      "seconds": 1.92,
+      "peak": 0.7536610960960388
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s03.narrator.04.mp3",
+      "seconds": 5.84,
+      "peak": 0.8990121483802795
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s03.holmes.05.mp3",
+      "seconds": 5.12,
+      "peak": 0.8672881126403809
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s03.narrator.06.mp3",
+      "seconds": 8,
+      "peak": 0.8190451860427856
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s04.narrator.01.mp3",
+      "seconds": 8.96,
+      "peak": 0.9051265120506287
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s04.holmes.02.mp3",
+      "seconds": 7.84,
+      "peak": 0.7976676225662231
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s04.watson.03.mp3",
+      "seconds": 1.76,
+      "peak": 0.7388854026794434
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s04.holmes.04.mp3",
+      "seconds": 10.48,
+      "peak": 0.7163746356964111
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s04.watson.05.mp3",
+      "seconds": 4.48,
+      "peak": 0.7896441221237183
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s04.holmes.06.mp3",
+      "seconds": 9.2,
+      "peak": 0.9107956886291504
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s04.holmes.07.mp3",
+      "seconds": 11.52,
+      "peak": 0.6337785720825195
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s04.watson.08.mp3",
+      "seconds": 2.48,
+      "peak": 0.7568591833114624
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s04.holmes.09.mp3",
+      "seconds": 9.92,
+      "peak": 0.7417797446250916
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s04.watson.010.mp3",
+      "seconds": 2,
+      "peak": 0.8854314684867859
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s04.holmes.011.mp3",
+      "seconds": 3.44,
+      "peak": 0.5887930393218994
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s05.narrator.01.mp3",
+      "seconds": 6.48,
+      "peak": 0.8679059147834778
+    },
+    {
+      "url": "/assets/audio/case01/ch05/story/ch05.s05.narrator.02.mp3",
+      "seconds": 7.44,
+      "peak": 0.8005627989768982
+    },
+    {
+      "url": "/assets/audio/case01/ch01/testimony/ch01.testimony.helen.answer-01.v01.mp3",
+      "seconds": 12.8,
+      "peak": 0.48047521710395813
+    },
+    {
+      "url": "/assets/audio/case01/ch01/testimony/ch01.testimony.helen.answer-02.v01.mp3",
+      "seconds": 9.28,
+      "peak": 0.3630029857158661
+    },
+    {
+      "url": "/assets/audio/case01/ch01/testimony/ch01.testimony.helen.answer-03.v01.mp3",
+      "seconds": 8.4,
+      "peak": 0.5118532776832581
+    },
+    {
+      "url": "/assets/audio/case01/ch04/effects/church-bell.wav",
+      "seconds": 3.6,
+      "peak": 0.25345343351364136
+    },
+    {
+      "url": "/assets/audio/case01/ch04/effects/match-whistle.wav",
+      "seconds": 1.8599773242630386,
+      "peak": 0.15969689190387726
+    },
+    {
+      "url": "/assets/audio/case01/ch04/effects/night-watch.wav",
+      "seconds": 10.549977324263038,
+      "peak": 0.2757207155227661
+    },
+    {
+      "url": "/assets/audio/case01/ch04/effects/steady-sound.wav",
+      "seconds": 2.4699773242630387,
+      "peak": 0.2180829793214798
+    },
+    {
+      "url": "/assets/audio/case01/ch04/effects/two-knocks.wav",
+      "seconds": 1.8499773242630386,
+      "peak": 0.40999317169189453
+    }
+  ],
+  "images": [
+    {
+      "url": "assets/visual/variants/scenes/baker-street/scene.case01.ch01-entry.room-that-waits__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "assets/visual/variants/scenes/baker-street/scene.case01.ch01-s02.sudden-awakening__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "assets/visual/variants/scenes/baker-street/scene.case01.ch01-s03.first-observations__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "assets/visual/variants/scenes/baker-street/scene.case01.ch01-deduction.first-deduction__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "assets/visual/variants/scenes/baker-street/scene.case01.ch01-testimony.helen-lifts-veil__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "assets/visual/variants/scenes/baker-street/scene.case01.ch01-closing.silent-reaction__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "assets/visual/variants/scenes/baker-street/scene.case01.ch02-s01.hidden-bruises__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "assets/visual/variants/scenes/baker-street/scene.case01.ch02-s02.difficult-puzzle__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "assets/visual/variants/scenes/baker-street/scene.case01.ch02-s03.unwelcome-visitor__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "assets/visual/variants/scenes/baker-street/scene.case01.ch02-s04.holmes-straightens-poker__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "assets/visual/variants/scenes/baker-street/scene.case01.ch02-s05.price-of-marriage__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "assets/visual/variants/scenes/waterloo-station/scene.case01.ch02-s06.journey-begins__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "/assets/visual/variants/scenes/stoke-moran/scene.case01.ch03-s01.arrival-leatherhead__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "/assets/visual/variants/scenes/stoke-moran/scene.case01.ch03-s02.old-manor__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "/assets/visual/variants/scenes/stoke-moran/scene.case01.ch03-s03.three-windows__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "/assets/visual/variants/scenes/stoke-moran/scene.case01.ch03-s04.unusual-details__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "/assets/visual/variants/scenes/stoke-moran/scene.case01.ch03-s05.roylott-room__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "/assets/visual/variants/scenes/stoke-moran/scene.case01.ch03-s06.before-nightfall__v01__approved.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "/assets/visual/variants/scenes/night-watch/01-v01.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "/assets/visual/variants/scenes/night-watch/03-v01.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "/assets/visual/variants/scenes/night-watch/04-clock.svg",
+      "w": 150,
+      "h": 150
+    },
+    {
+      "url": "/assets/visual/variants/scenes/night-watch/05-v01.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "/assets/visual/variants/scenes/night-watch/06-v01.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "/assets/visual/variants/scenes/night-watch/07-v01.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "/assets/visual/variants/scenes/final-deduction/01-v01.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "/assets/visual/variants/scenes/final-deduction/02-v01.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "/assets/visual/variants/scenes/final-deduction/03-v01.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "/assets/visual/variants/scenes/final-deduction/04-v01.png",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "url": "/assets/visual/variants/scenes/final-deduction/05-v01.png",
+      "w": 1536,
+      "h": 1024
+    }
+  ]
+}

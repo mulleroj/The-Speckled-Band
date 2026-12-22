@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Watson’s field notes · Stoke Moran</title>
+<style>
+:root{color-scheme:dark;--gold:#edc580;--cream:#fbf2df;--line:#475a52;--ink:#172e29;--paper:#f4ead2}
+*{box-sizing:border-box}
+body{margin:0;color:var(--cream);background:#0d191b;font:1.04rem/1.5 Georgia,serif}
+main,header{width:min(94%,1460px);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand,.eyebrow,.tag,small,footer,button,summary,.stamp{font-family:Arial,sans-serif}
+.brand,.eyebrow,.stamp,.tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:bold}
+.brand{display:flex;align-items:center;gap:12px;line-height:1.6}
+.brand span{color:var(--gold);font:1.45rem Georgia;border:1px solid #ba925c;border-radius:100%;width:40px;height:40px;display:grid;place-items:center}
+.brand small{display:block;color:#abc0b8;letter-spacing:.11em;font-size:.63rem}
+nav,.row,.tools{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+button,summary{font-size:.9rem;min-height:44px;line-height:1.35;cursor:pointer}
+button{color:inherit;background:transparent;border:1px solid #667971;padding:.63rem .9rem;border-radius:4px}
+button:hover,summary:hover{background:#ffffff12}
+button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffc96e;outline-offset:3px}
+nav button[aria-current]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:normal;line-height:1.1}
+h1{font-size:clamp(1.9rem,3vw,3rem)}
+.eyebrow{display:block;color:var(--gold);margin-bottom:6px}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin:24px 0 18px}
+.heading p{color:#c1d3cb;font-size:1.1rem;max-width:39ch;text-align:right}
+.grid{display:grid;grid-template-columns:minmax(0,1.93fr) minmax(330px,1fr);gap:22px;align-items:start}
+.photo{position:relative;isolation:isolate;aspect-ratio:3/2;border:1px solid #9a8159;background:#21342f;touch-action:manipulation}
+.photo img{width:100%;height:100%;display:block;position:absolute;inset:0;object-fit:contain;z-index:-1}
+.pin,.area{position:absolute;transform:translate(-50%,-50%);padding:0;min-width:44px;min-height:44px;display:grid;place-items:center;border:0}
+.pin{width:14%;height:27%}
+.pin span,.found{display:grid;place-items:center;min-width:34px;height:34px;font-size:.93rem;padding:0 6px;border-radius:20px;border:1px solid var(--gold);background:#112b29f2;box-shadow:0 1px 5px #0009;color:#fff4dc}
+.pin:hover,.pin:focus-visible,.area:focus-visible{outline:2px solid #ffdb8d;outline-offset:-3px;background:#ffe09924}
+.pin.filled span{color:#162e24;background:#f4d294}
+.area,.area:hover{cursor:crosshair;background:transparent}
+.area .found{background:#163b31;position:absolute;left:45%;top:40%}
+.area.hint{outline:3px dashed #ffd992;outline-offset:-4px;background:#f3c0692b}
+.tools{margin-top:12px;justify-content:space-between}
+details{margin-top:8px;color:#d4dfd9}
+summary{padding:10px 0;color:var(--gold)}
+details p{padding:5px 0 12px}
+aside{background:var(--paper);color:var(--ink);padding:clamp(18px,2vw,34px);border-top:5px solid #c99756;box-shadow:0 9px 18px #0003}
+aside :focus-visible{outline-color:#ab4f0e!important}
+.tag{color:#7d4b28;margin-bottom:10px}
+h2{font-size:clamp(1.6rem,2.1vw,2.1rem);margin-bottom:12px}
+aside p{margin-bottom:12px}
+aside button{border-color:#9c9780;background:#fffcf084;font-size:.94rem}
+aside button:hover{background:#fffaf0;border-color:var(--ink)}
+aside button[aria-pressed=true],aside button.primary{background:#184138;color:#fff7e2;border-color:#184138}
+aside button.primary:hover{background:#285b4c}
+#actions,.stack{display:grid;gap:8px}
+#actions button{text-align:left}
+#actions .primary{text-align:center}
+.quote{border-left:2px solid #b78a4f;padding-left:13px;font-size:1.03rem;font-style:italic}
+#feedback{margin-top:16px;border-top:1px solid #b8ad90;padding-top:12px;min-height:48px;color:#62411f}
+#feedback.good{color:#155a39}
+#feedback:empty{display:none}
+#next{margin-top:12px;width:100%}
+.stamp{display:inline-block;margin-top:12px;color:#225340;letter-spacing:.09em;border:1px solid;padding:7px}
+#hint{color:var(--gold);padding:8px 0}
+#hint:empty{display:none}
+#record{margin-top:14px}
+#record p{padding:9px 0;margin:0;border-top:1px solid #c4b799;font-size:1rem}
+#record b{display:block;font:600 .79rem Arial;color:#356052}
+#instruction{font-size:1.11rem}
+footer{color:#adc0b7;font-size:.8rem;margin:24px 0 18px;padding-top:13px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:890px){.grid{grid-template-columns:1fr;gap:14px}.heading{display:block;margin:16px 0}.heading p{text-align:left;margin-top:9px;max-width:none}nav{width:100%}nav button{flex:1;padding:7px 4px;font-size:.82rem}header{padding:12px 0}main{max-width:700px}.photo{max-height:none}.tools button{padding:6px;font-size:.8rem}aside{padding:18px}details{margin-top:0}.pin span{font-size:.8rem;min-width:29px;height:29px}.pin.filled span{font-size:.73rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span aria-hidden="true">✦</span><div>The Baker Street Cases<small>Watson’s field notes &nbsp; / &nbsp; 01</small></div></div>
+<nav aria-label="Try an activity"><button>1 · Windows</button><button>2 · Bedroom</button><button>3 · Case notes</button></nav>
+</header>
+<main>
+<div class="heading"><div><span class="eyebrow">Chapter III &nbsp; / &nbsp; Stoke Moran</span><h1 tabindex="-1"></h1></div><p id="brief"></p></div>
+<div class="grid">
+<section aria-label="Scene">
+<div class="photo" id="photo"><img alt="" id="picture"></div>
+<div class="tools"><button id="help">Give me a hint</button><button id="reset">Try again</button></div>
+<p id="hint" role="status"></p>
+<details id="access"><summary>Use a text description</summary><p id="description"></p><div class="row" id="alternatives"></div></details>
+</section>
+<aside aria-label="Watson’s notebook">
+<div class="tag" id="tag"></div><h2 id="task"></h2>
+<p id="instruction"></p><p class="quote" id="source"></p>
+<div id="actions"></div>
+<div id="feedback" aria-live="polite"></div><div id="record"></div>
+<button id="next" class="primary" hidden></button>
+</aside>
+</div>
+<footer>Activity preview &nbsp;·&nbsp; Try the scenes in any order. Your game and Case File stay unchanged.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const tabs=[...document.querySelectorAll('nav button')];
+const scenes=[
+  ['The three windows','Match each bedroom to a window. Start from the main house.',
+   'occupied-wing-facade','Three ground-floor windows face the lawn. The main house is on the left. The middle window has closed shutters. The scaffolding is on the right.'],
+  ['Julia’s bedroom','Follow two short clues. Select the matching places in the room.',
+   'julias-bedroom-interior','The door is on the left. The window is near a chair. The fireplace is in the centre. On the right, a cord hangs down to the pillow. A small opening is high on the wall above it.'],
+  ['Dr Roylott’s bedroom','Sort Watson’s notes. What can he see, and what did he learn from Helen?',
+   'roylotts-bedroom-interior','A chair stands by the window. A small dish sits on a closed iron safe. A leather lash hangs by the bed. The end forms a loop.']
+];
+const zones=[
+  ['By the window',32,40,28,58],['At the fireplace',61,46,26,39],
+  ['Near the pillow',87,41,20,35],['High on the right wall',90,12,19,23]
+];
+const names=['Julia','Helen','Roylott'];
+const notes=[
+  ['The safe held papers years ago.',1,'Helen remembers looking inside once.'],
+  ['The end of the lash forms a loop.',0,'Look at the end hanging beside the bed.'],
+  ['Why is the lash tied like this?',2,'Watson can see the shape. He does not know its purpose.'],
+  ['A small dish is on the safe.',0,'The dish is visible on top of the safe.']
+];
+const groups=['I can see it','Helen told me','Still a question'];
+const states=[{rooms:[],selected:0},{step:0},{step:0}];
+let current=0, hint=0;
+function make(tag,parent,text,cls){
+ const n=document.createElement(tag); if(text)n.textContent=text; if(cls)n.className=cls;parent.append(n);return n;
+}
+function button(parent,text,fn,cls){
+ const b=make('button',parent,text,cls);b.type='button';b.onclick=fn;return b;
+}
+function mark(node,x,y,w,h){
+ Object.assign(node.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
+}
+function explain(text,good=false){
+ $('feedback').textContent=text;$('feedback').classList.toggle('good',good);
+}
+function task(tag,title,body,quote=''){
+ $('tag').textContent=tag;$('task').textContent=title;$('instruction').textContent=body;
+ $('source').hidden=!quote;$('source').textContent=quote;
+}
+function done(message){
+ explain(message,true);$('next').hidden=false;$('next').textContent=current===2?'Back to the windows':'Next scene →';
+ $('help').hidden=true;$('hint').textContent='';
+}
+function load(index,focus=true){
+ current=index;hint=0;
+ tabs.forEach((b,i)=>i===index?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ const [title,brief,file,description]=scenes[index];
+ document.querySelector('h1').textContent=title;$('brief').textContent=brief;
+ $('picture').src='../assets/visual/masters/locations/stoke-moran/loc.case.speckled-band.stoke-moran.'+file+'.master__v01__approved.png';
+ $('picture').alt=title+'. A full description is available below.';
+ $('description').textContent=description;$('access').open=false;
+ $('photo').querySelectorAll('button').forEach(b=>b.remove());$('photo').onclick=null;
+ for(const id of ['actions','record','alternatives','hint','feedback'])$(id).replaceChildren();
+ $('next').hidden=true;$('help').hidden=false;$('actions').hidden=false;
+ [windows,room,notebook][index]();
+ if(focus){document.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function windows(){
+ const s=states[0],places=['Left','Middle','Right'],labels=['Julia’s room','Helen’s former room','Dr Roylott’s room'];
+ task('01  /  Map the rooms','Who slept where?','Choose a name, then select a window. You can move a name at any time.',
+ 'Helen confirms that her former room is farthest from the main house. Julia had the middle room. Helen sleeps there now.');
+ const pins=[],alts=[],cards=[];
+ function select(i){
+   if(s.selected===null){explain('Choose a name before you move it.');return}
+   const previous=s.rooms.indexOf(s.selected);
+   if(previous!==-1)s.rooms[previous]=undefined;
+   s.rooms[i]=s.selected;
+   const next=names.findIndex((_,j)=>!s.rooms.includes(j));
+   s.selected=next<0?null:next;
+   s.checked=false;
+   sync();
+   explain(next<0?'All three rooms are marked. Check your map.':places[i]+' window marked. Now place '+labels[next]+'.');
+ }
+ places.forEach((place,i)=>{
+   const pin=button($('photo'),'',()=>select(i),'pin');mark(pin,[37,51.8,67.1][i],55,14,26);
+   make('span',pin);pins.push(pin);
+   alts.push(button($('alternatives'),place,()=>select(i)));
+ });
+ labels.forEach((label,i)=>cards.push(button($('actions'),label,()=>{s.selected=i;sync();explain('Select a window for '+label+'.')})));
+ button($('actions'),'Check my map',()=>{
+   if([0,1,2].some(i=>s.rooms[i]===undefined)){explain('Place a name at each of the three windows.');return}
+   if(s.rooms[1]!==0){explain('Which room did Helen move into? Read her account again.');return}
+   if(s.rooms[2]!==1){explain('Look for the tall part of the house. Which window is farthest away from it?');return}
+   s.checked=true;sync();$('next').focus();
+ },'primary');
+ function sync(){
+   cards.forEach((b,i)=>{
+     const pos=s.rooms.indexOf(i);b.textContent=labels[i]+(pos<0?'':'  ·  '+places[pos]);
+     b.setAttribute('aria-pressed',String(s.selected===i));
+   });
+   pins.forEach((b,i)=>{
+     const label=names[s.rooms[i]];
+     b.querySelector('span').textContent=label||String(i+1);
+     b.classList.toggle('filled',!!label);
+     b.setAttribute('aria-label',places[i]+' window, '+(label||'no name'));
+     alts[i].textContent=places[i]+(label?' · '+label:'');
+   });
+   $('next').hidden=!s.checked;$('help').hidden=!!s.checked;
+   if(s.checked)done('Your map matches Helen’s account. The picture shows the windows. Helen told us whose rooms they were.');
+ }
+ sync();
+ $('help').onclick=()=>{$('hint').textContent=hint++?'Start with Julia. Helen now sleeps in the room Julia used.':'The taller part of the house on the left is the main house.'};
+}
+function room(){
+ const s=states[1],targets=[],alts=[];
+ function refresh(){
+   const first=s.step===0;
+   targets.forEach((b,i)=>{
+     b.replaceChildren();b.classList.remove('hint');
+     const found=i>=2&&i<s.step+2;
+     if(found)make('span',b,'✓ '+(i-1),'found');
+     b.setAttribute('aria-label',zones[i][0]+(found?', found':''));
+     alts[i].textContent=zones[i][0]+(found?' ✓':'');
+   });
+   if(s.step===2){
+     task('02  /  Two details found','What can we say?','A bell rope hangs beside the bed. There is a small opening high on the wall.','Helen thinks the rope goes to the housekeeper’s room.');
+     done('We can see the rope, but we cannot see where it leads. What could Holmes do to check?');
+   }else{
+     task('02  /  Clue '+(s.step+1)+' of 2',first?'Start at the bed':'Follow the line up',
+       first?'Find something that hangs down and ends on the pillow.':'Look above the first detail. Find a small dark opening near the ceiling.',
+       first?'A pillow is where you rest your head.':'The first detail is a bell rope. Its end rests on the pillow.');
+   }
+ }
+ function pick(i){
+   if(s.step===2)return;
+   if(i!==s.step+2){
+     explain(i===2?'You have found that one. Now look higher.':s.step?'Look up towards the ceiling above the bed.':'Start with the white pillow. What touches it?');return;
+   }
+   s.step++;hint=0;$('hint').textContent='';refresh();
+   if(s.step===1)explain('You found the bell rope. Now look above it.',true);
+   if(s.step===2)$('next').focus();
+ }
+ zones.forEach(([label,x,y,w,h],i)=>{
+   const b=button($('photo'),'',()=>pick(i),'area');
+   mark(b,x,y,w,h);targets.push(b);
+   alts.push(button($('alternatives'),label,()=>pick(i)));
+ });
+ $('photo').onclick=e=>{if(!e.target.closest('button')&&s.step<2)pick(-1)};
+ $('help').onclick=()=>{
+   if(hint++===0)$('hint').textContent=s.step?'The opening is above the bed, near the top of the wall.':'A pillow is the soft part where you rest your head. Look at the bed on the right.';
+   else {targets[s.step+2].classList.add('hint');$('hint').textContent='Look inside the gold border.'}
+ };
+ refresh();
+}
+function notebook(){
+ const s=states[2];
+ function refresh(){
+   $('record').replaceChildren();
+   notes.slice(0,s.step).forEach(([text,group])=>{
+     const p=make('p',$('record'));make('b',p,groups[group]);p.append(text);
+   });
+   if(s.step===notes.length){
+     task('03  /  Watson’s notebook','Ready for Holmes','Your notes keep what you saw separate from what you heard.');
+     $('actions').hidden=true;
+     done('The safe is closed. Helen saw papers years ago. We still do not know what is inside today.');
+   }else{
+     task('03  /  Note '+(s.step+1)+' of '+notes.length,notes[s.step][0],'Where does this note belong?',
+       'Helen on the safe — “Only once, years ago. It was full of papers.”');
+   }
+ }
+ groups.forEach((label,i)=>button($('actions'),label,()=>{
+   const [text,group,why]=notes[s.step];
+   if(i!==group){explain(['Look again at the bed and the safe. Can you see this detail?','Can you see through a closed door? Who remembers the papers?','The shape is visible. Does it tell us why someone tied it?'][group]);return}
+   s.step++;$('hint').textContent='';explain(why,true);refresh();
+   const target=s.step===4?$('next'):$('task');target.tabIndex=target=== $('next')?0:-1;target.focus();
+ }));
+ $('help').onclick=()=>{$('hint').textContent=['Think about the words “years ago”.','Look at the leather strap beside the bed.','Knowing the shape is different from knowing the reason.','Look at the top of the safe.'][s.step]};
+ refresh();
+}
+tabs.forEach((b,i)=>b.onclick=()=>load(i));
+$('next').onclick=()=>load((current+1)%3);
+$('reset').onclick=()=>{states[current]=current===0?{rooms:[],selected:0}:{step:0};load(current)};
+load(0,false);
+</script>
+</body>
+</html>

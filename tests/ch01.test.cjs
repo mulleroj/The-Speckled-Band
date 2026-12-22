@@ -47,7 +47,7 @@ async function serveLocalApp(context) {
     if (url.pathname === '/' || url.pathname === '/index.html') return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html });
     const file = path.resolve(root, `.${decodeURIComponent(url.pathname)}`);
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) return route.fulfill({ status: 404, body: 'Not found' });
-    const contentType = file.endsWith('.js') ? 'text/javascript; charset=utf-8' : file.endsWith('.png') ? 'image/png' : file.endsWith('.mp3') ? 'audio/mpeg' : 'application/octet-stream';
+    const contentType = file.endsWith('.js') ? 'text/javascript; charset=utf-8' : file.endsWith('.json') ? 'application/json; charset=utf-8' : file.endsWith('.png') ? 'image/png' : file.endsWith('.mp3') ? 'audio/mpeg' : 'application/octet-stream';
     return route.fulfill({ status: 200, contentType, body: fs.readFileSync(file) });
   });
 }
@@ -150,7 +150,7 @@ test('all six Chapter I scene illustrations map to their runtime IDs and load ov
       await page.getByRole('button',{name:'She came by train and travelled along a muddy road.'}).click();
       await page.getByRole('button',{name:/Hear the visitor’s story/}).click(); await inspect(...sceneAssets[4]);
       await page.getByRole('button',{name:/Did Julia notice anything unusual/}).click(); await page.getByRole('button',{name:/Tell us about Stoke Moran/}).click();
-      await page.getByRole('button',{name:/What happened to your sister/}).click(); await page.getByRole('button',{name:/Listen to Julia’s last words/}).click(); await inspect(...sceneAssets[5]);
+      await page.getByRole('button',{name:/What happened to your sister/}).click(); await page.getByRole('button',{name:/What did Julia say\?/}).click(); await inspect(...sceneAssets[5]);
       assert.equal(inspected.length,6);
       for(let i=0;i<sceneAssets.length;i++){
         assert.equal(inspected[i].sceneId,sceneAssets[i][0]);
@@ -243,7 +243,7 @@ async function interviewAndClose(page) {
   await page.getByRole('button', { name: /Did Julia notice anything unusual/ }).click();
   await page.getByRole('button', { name: /Tell us about Stoke Moran/ }).click();
   await page.getByRole('button', { name: /What happened to your sister/ }).click();
-  await page.getByRole('button', { name: /Listen to Julia’s last words/ }).click();
+  await page.getByRole('button', { name: /What did Julia say\?/ }).click();
 }
 
 test('both Watson replies lead to the same clue-free, solvable observation scene', async () => {
@@ -325,7 +325,7 @@ test('Helen testimony presents the approved transcripts and optional mapped audi
       assert.match(await panel.locator('.helen-audio-status').innerText(),/not been played/);
       const audioResponse=await page.evaluate(async file=>{const response=await fetch(`/assets/audio/case01/ch01/testimony/ch01.testimony.helen.${file}`);return {status:response.status,type:response.headers.get('content-type'),bytes:(await response.arrayBuffer()).byteLength};},answer.file);
       assert.equal(audioResponse.status,200);assert.match(audioResponse.type,/audio\/mpeg/);assert.ok(audioResponse.bytes>0);
-      assert.equal(await page.getByRole('button',{name:/Listen to Julia’s last words/}).isDisabled(),index<2,'only the existing three question actions gate closing; playback is not required');
+      assert.equal(await page.getByRole('button',{name:/What did Julia say\?/}).isDisabled(),index<2,'only the existing three question actions gate closing; playback is not required');
       if(index===0){
         assert.equal(await page.evaluate(()=>window.__helenAudioInstances.length),0,'audio does not autoplay after question selection');
         await page.getByRole('button',{name:'Play Helen’s answer',exact:true}).click();
@@ -656,7 +656,7 @@ test('keyboard navigation, case dialog Escape, small mobile layout, and reduced 
     await tabUntil(/Tell us about Stoke Moran/); await enter();
     await tabUntil(/What happened to your sister/); await enter();
     await tabUntil(/Did Julia notice anything unusual/); await enter();
-    await tabUntil(/Listen to Julia’s last words/i); await enter();
+    await tabUntil(/What did Julia say\?/i); await enter();
     assert.match(await page.locator('#panelTitle').textContent(), /Words She Cannot Forget/);
     await noOverflow();
     await tabUntil(/Review Watson’s Case File/i); await enter();

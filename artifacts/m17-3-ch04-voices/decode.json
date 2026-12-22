@@ -1,0 +1,434 @@
+[
+  {
+    "id": "ch04.s01.narrator.02",
+    "variant": "A",
+    "seconds": 8.4,
+    "peak": 0.7602906227111816,
+    "rmsDb": -20.5,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s01.narrator.02",
+    "variant": "B",
+    "seconds": 8.32,
+    "peak": 0.9137274026870728,
+    "rmsDb": -19.1,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s01.holmes.05",
+    "variant": "A",
+    "seconds": 0.96,
+    "peak": 0.8704845905303955,
+    "rmsDb": -21.6,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s01.holmes.05",
+    "variant": "B",
+    "seconds": 0.96,
+    "peak": 0.7065545320510864,
+    "rmsDb": -22.2,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s02.holmes.01",
+    "variant": "A",
+    "seconds": 7.68,
+    "peak": 0.8556408882141113,
+    "rmsDb": -20.4,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s02.holmes.01",
+    "variant": "B",
+    "seconds": 7.28,
+    "peak": 0.8446260690689087,
+    "rmsDb": -21.3,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s02.watson.02",
+    "variant": "A",
+    "seconds": 4.48,
+    "peak": 0.9208717346191406,
+    "rmsDb": -18.7,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s02.watson.02",
+    "variant": "B",
+    "seconds": 4.32,
+    "peak": 0.880983293056488,
+    "rmsDb": -19.6,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s02.holmes.03",
+    "variant": "A",
+    "seconds": 8.08,
+    "peak": 0.8719712495803833,
+    "rmsDb": -20.3,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s02.holmes.03",
+    "variant": "B",
+    "seconds": 6.96,
+    "peak": 0.8215663433074951,
+    "rmsDb": -20.3,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s02.narrator.04",
+    "variant": "A",
+    "seconds": 1.92,
+    "peak": 0.9107377529144287,
+    "rmsDb": -20.1,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s02.narrator.04",
+    "variant": "B",
+    "seconds": 2,
+    "peak": 0.6713519096374512,
+    "rmsDb": -20,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s03.narrator.01",
+    "variant": "A",
+    "seconds": 6.88,
+    "peak": 0.8000938892364502,
+    "rmsDb": -19.4,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s03.narrator.01",
+    "variant": "B",
+    "seconds": 6.88,
+    "peak": 0.7004448771476746,
+    "rmsDb": -20.2,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s03.holmes.02",
+    "variant": "A",
+    "seconds": 1.28,
+    "peak": 0.751323938369751,
+    "rmsDb": -20.9,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s03.holmes.02",
+    "variant": "B",
+    "seconds": 1.6,
+    "peak": 0.66107577085495,
+    "rmsDb": -23.3,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s03.narrator.03",
+    "variant": "A",
+    "seconds": 12,
+    "peak": 0.8784824013710022,
+    "rmsDb": -20,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s03.narrator.03",
+    "variant": "B",
+    "seconds": 13.28,
+    "peak": 0.8959389328956604,
+    "rmsDb": -19.9,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s03.holmes.04",
+    "variant": "A",
+    "seconds": 1.36,
+    "peak": 0.7705981731414795,
+    "rmsDb": -18.1,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s03.holmes.04",
+    "variant": "B",
+    "seconds": 1.12,
+    "peak": 0.8360323905944824,
+    "rmsDb": -15.5,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s03.narrator.05",
+    "variant": "A",
+    "seconds": 8.56,
+    "peak": 0.789206862449646,
+    "rmsDb": -20.1,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s03.narrator.05",
+    "variant": "B",
+    "seconds": 8.24,
+    "peak": 0.747542142868042,
+    "rmsDb": -20.5,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s03.narrator.06",
+    "variant": "A",
+    "seconds": 13.28,
+    "peak": 0.9073611497879028,
+    "rmsDb": -20.9,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s03.narrator.06",
+    "variant": "B",
+    "seconds": 13.36,
+    "peak": 0.897411048412323,
+    "rmsDb": -20,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s04.holmes.01",
+    "variant": "A",
+    "seconds": 6.48,
+    "peak": 0.48288390040397644,
+    "rmsDb": -26,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s04.holmes.01",
+    "variant": "B",
+    "seconds": 6.48,
+    "peak": 0.4992291331291199,
+    "rmsDb": -25.9,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s04.narrator.02",
+    "variant": "A",
+    "seconds": 3.84,
+    "peak": 0.8607487082481384,
+    "rmsDb": -19.6,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s04.narrator.02",
+    "variant": "B",
+    "seconds": 4.24,
+    "peak": 0.7996616363525391,
+    "rmsDb": -20.9,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s04.narrator.03",
+    "variant": "A",
+    "seconds": 10.48,
+    "peak": 0.9198978543281555,
+    "rmsDb": -18.6,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s04.narrator.03",
+    "variant": "B",
+    "seconds": 10.72,
+    "peak": 0.8390929102897644,
+    "rmsDb": -20.1,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s04.narrator.04",
+    "variant": "A",
+    "seconds": 8.4,
+    "peak": 0.7668732404708862,
+    "rmsDb": -22.8,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s04.narrator.04",
+    "variant": "B",
+    "seconds": 9.04,
+    "peak": 0.8524320721626282,
+    "rmsDb": -22.3,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s05.narrator.01",
+    "variant": "A",
+    "seconds": 12.56,
+    "peak": 0.8823508620262146,
+    "rmsDb": -20.7,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s05.narrator.01",
+    "variant": "B",
+    "seconds": 12.72,
+    "peak": 0.9033638834953308,
+    "rmsDb": -20.1,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s05.narrator.02",
+    "variant": "A",
+    "seconds": 6.32,
+    "peak": 0.9138610363006592,
+    "rmsDb": -20.3,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s05.narrator.02",
+    "variant": "B",
+    "seconds": 5.28,
+    "peak": 0.9058825969696045,
+    "rmsDb": -20.2,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s05.narrator.03",
+    "variant": "A",
+    "seconds": 6.4,
+    "peak": 0.737009584903717,
+    "rmsDb": -20.7,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s05.narrator.03",
+    "variant": "B",
+    "seconds": 5.52,
+    "peak": 0.7115230560302734,
+    "rmsDb": -20.9,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s06.narrator.01",
+    "variant": "A",
+    "seconds": 11.28,
+    "peak": 0.9031752347946167,
+    "rmsDb": -19.7,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s06.narrator.01",
+    "variant": "B",
+    "seconds": 10.32,
+    "peak": 0.8958348035812378,
+    "rmsDb": -18.6,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s06.holmes.02",
+    "variant": "A",
+    "seconds": 1.2,
+    "peak": 0.8211954236030579,
+    "rmsDb": -19.2,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s06.holmes.02",
+    "variant": "B",
+    "seconds": 1.28,
+    "peak": 0.3522246479988098,
+    "rmsDb": -24.9,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s06.narrator.03",
+    "variant": "A",
+    "seconds": 6.96,
+    "peak": 0.8788048624992371,
+    "rmsDb": -20.8,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s06.narrator.03",
+    "variant": "B",
+    "seconds": 7.84,
+    "peak": 0.7943758964538574,
+    "rmsDb": -20.5,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s06.narrator.04",
+    "variant": "A",
+    "seconds": 10.4,
+    "peak": 0.7716919183731079,
+    "rmsDb": -22.2,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s06.narrator.04",
+    "variant": "B",
+    "seconds": 10.64,
+    "peak": 0.7978465557098389,
+    "rmsDb": -21.2,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s07.narrator.01",
+    "variant": "A",
+    "seconds": 5.36,
+    "peak": 0.8979660272598267,
+    "rmsDb": -17.9,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s07.narrator.01",
+    "variant": "B",
+    "seconds": 6.08,
+    "peak": 0.9014086723327637,
+    "rmsDb": -18.4,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s07.narrator.02",
+    "variant": "A",
+    "seconds": 2.8,
+    "peak": 0.9334099292755127,
+    "rmsDb": -19,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s07.narrator.02",
+    "variant": "B",
+    "seconds": 2.72,
+    "peak": 0.9181126952171326,
+    "rmsDb": -19,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s07.narrator.03",
+    "variant": "A",
+    "seconds": 1.36,
+    "peak": 0.7052785158157349,
+    "rmsDb": -19.7,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s07.narrator.03",
+    "variant": "B",
+    "seconds": 2.24,
+    "peak": 0.7630872130393982,
+    "rmsDb": -20.9,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s07.narrator.04",
+    "variant": "A",
+    "seconds": 4.56,
+    "peak": 0.876499354839325,
+    "rmsDb": -21.4,
+    "difference": 0
+  },
+  {
+    "id": "ch04.s07.narrator.04",
+    "variant": "B",
+    "seconds": 3.28,
+    "peak": 0.6366192698478699,
+    "rmsDb": -21.7,
+    "difference": 0
+  }
+]

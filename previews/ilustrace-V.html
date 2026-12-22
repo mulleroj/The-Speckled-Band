@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ilustrace kapitoly V · The Final Deduction</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1c20;color:#f7ecd9;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,93%);margin:clamp(20px,4vw,48px) auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small{letter-spacing:.13em;color:#eabe7b;font-size:13px;font-weight:650}
+h1,h2{font-family:Georgia,serif;line-height:1.15;font-weight:400;margin:6px 0}
+h1{font-size:clamp(30px,5vw,47px)}
+h2{font-size:clamp(23px,3vw,32px)}
+header a,button{display:inline-block;font:inherit;background:#f0cc91;color:#11292c;padding:11px 16px;border:1px solid #e2bd82;border-radius:6px;cursor:pointer;text-decoration:none}
+button:hover,header a:hover{background:#ffe5b4}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #fc9;outline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px;margin-block:24px}
+figure{margin:0}
+figure:only-child{grid-column:1/-1}
+img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;border-radius:8px;outline:1px solid #e7c78c42}
+figure a{display:block;cursor:zoom-in}
+figure a:hover img{outline:2px solid #e2bd82}
+figcaption{margin-top:12px}
+#reveal{text-align:center;border-block:1px solid #50615a;padding:20px 0}
+#reveal p{margin:0 0 12px}
+footer{padding-top:18px;color:#edcc94}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+<main>
+<header>
+<div><small>THE BAKER STREET CASES &nbsp; / &nbsp; ILUSTRACE V</small>
+<h1 lang="en">The Final Deduction</h1></div>
+<a href="/?chapter=ch05&amp;devProduction=ch05&amp;rehearsal=1&amp;listen=confirmed">Spustit kapitolu V ↗</a>
+</header>
+<p>Kliknutím na obrázek ho otevřeš v plné velikosti.</p>
+<div id="first" class="grid"></div>
+<div id="reveal">
+<p>Další tři ilustrace prozrazují rozuzlení případu.</p>
+<button type="button" aria-expanded="false" aria-controls="ending">Ukázat rozuzlení</button>
+</div>
+<div id="ending" hidden></div>
+<footer><a href="/previews/dabing-V.html">Poslech dabingu V</a><a href="#top">Nahoru ↑</a></footer>
+</main>
+<script type="module">
+import {firstScenes} from '../src/content/ch05.js';
+const ending=document.getElementById('ending');
+const button=document.querySelector('button');
+function draw(root,scenes){
+  for(const scene of scenes){
+    const figure=document.createElement('figure');
+    const link=document.createElement('a');
+    link.href=scene.art.src;
+    link.target='_blank';
+    link.rel='noopener';
+    const img=new Image();
+    img.lang='en';
+    img.alt=scene.art.alt;
+    img.src=scene.art.src;
+    const caption=document.createElement('figcaption');
+    const index=document.createElement('small');
+    index.textContent='SCÉNA '+scene.id.slice(-2);
+    const title=document.createElement('h2');
+    title.lang='en';
+    title.textContent=scene.title;
+    caption.append(index,title);
+    link.append(img);
+    figure.append(link,caption);
+    root.append(figure);
+  }
+}
+draw(document.getElementById('first'),firstScenes);
+button.onclick=async()=>{
+  if(!ending.childElementCount){
+    button.disabled=true;
+    try{
+      const {lastScenes}=await import('../src/content/ch05-ending.js');
+      const detail=document.createElement('div'),epilogue=document.createElement('div');
+      detail.className=epilogue.className='grid';
+      draw(detail,lastScenes.slice(0,1));
+      draw(epilogue,lastScenes.slice(1));
+      ending.append(detail,epilogue);
+    }catch{
+      button.textContent='Načíst znovu';
+      return;
+    }finally{button.disabled=false;}
+  }
+  ending.hidden=!ending.hidden;
+  button.setAttribute('aria-expanded',String(!ending.hidden));
+  button.textContent=ending.hidden?'Ukázat rozuzlení':'Skrýt rozuzlení';
+};
+</script>
+</html>
+

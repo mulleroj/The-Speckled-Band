@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Author playtest — Chapter III</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.55 system-ui, sans-serif; background: #102d2a; color: #f5efdf; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: clamp(1rem, 4vw, 2.5rem); }
+    main { max-width: 900px; margin: auto; }
+    h1, h2 { color: #f5df9c; }
+    .notice, fieldset { border: 1px solid #bc9a52; border-radius: .35rem; padding: 1rem; }
+    .notice { color: #f5df9c; }
+    fieldset { margin: 1rem 0; }
+    legend { padding: 0 .45rem; color: #f5df9c; font-weight: 700; }
+    label { display: block; margin: .75rem 0 .25rem; font-weight: 600; }
+    select, input, textarea, button, .button-link { font: inherit; }
+    select, input, textarea { width: 100%; padding: .65rem; border: 1px solid #d1c49f; border-radius: .25rem; color: #fff; background: #173d38; }
+    textarea { min-height: 5rem; resize: vertical; }
+    button, .button-link { display: inline-block; margin: .5rem .5rem .5rem 0; padding: .7rem 1rem; border: 1px solid #bc9a52; border-radius: .25rem; color: #fff; background: #173d38; text-decoration: none; cursor: pointer; }
+    :focus-visible { outline: 3px solid #f5df9c; outline-offset: 3px; }
+    .small { font-size: .92rem; color: #d8d2c2; }
+    @media (max-width: 520px) { body { padding: 1rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Chapter III — Author playtest</h1>
+    <p class="notice"><strong>Private local preview.</strong> The preview is served only from this computer and does not activate Chapter III. Game progress and these notes are not saved to browser storage. Export your notes before closing this page.</p>
+    <p><a class="button-link" href="index.html" target="_blank" rel="noopener">Open S01–S06 preview in a new tab</a></p>
+    <p class="small">Play the scenes in order. Use each scene’s Play audio button to listen to a real existing MP3. Text is always available if audio does not play. Try the mouse, keyboard and a narrow/mobile window. Record what felt unclear or incorrect; leave a field as “Not reviewed” if you did not check it.</p>
+    <form id="playtest">
+      <fieldset>
+        <legend>Playtest details</legend>
+        <label for="author">Name or initials (optional)</label>
+        <input id="author" name="author" autocomplete="name">
+        <label for="date">Date</label>
+        <input id="date" name="date" type="date" required>
+        <label for="overall">Whole-chapter impression</label>
+        <textarea id="overall" name="overall" placeholder="Pacing, story continuity, anything that stood out"></textarea>
+      </fieldset>
+      <div id="scenes"></div>
+      <fieldset>
+        <legend>Whole-chapter checks</legend>
+        <label for="transitions">Scene order, returns, ending, and carried notes</label>
+        <select id="transitions" name="transitions"><option>Not reviewed</option><option>Looks right</option><option>Needs attention</option></select>
+        <label for="responsive">Text, visuals, and controls at narrow, tablet, and wide sizes</label>
+        <select id="responsive" name="responsive"><option>Not reviewed</option><option>Looks right</option><option>Needs attention</option></select>
+        <label for="audio">Actual listening: speech clarity, pronunciation, and clip pairing</label>
+        <select id="audio" name="audio"><option>Not reviewed</option><option>Listened; looks right</option><option>Listened; needs attention</option><option>Could not listen</option></select>
+        <label for="overall-notes">Other comments</label>
+        <textarea id="overall-notes" name="overallNotes"></textarea>
+      </fieldset>
+      <button type="submit">Download comments as JSON</button>
+      <button type="reset">Clear this checklist</button>
+      <p id="export-status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script>
+    const sceneNames = [
+      ['S01', 'Arrival at Leatherhead'], ['S02', 'The Old Manor'], ['S03', 'The Three Windows'],
+      ['S04', 'Unusual Details'], ['S05', "Roylott's Room"], ['S06', 'Before Nightfall']
+    ];
+    const scenes = document.querySelector('#scenes');
+    for (const [id, title] of sceneNames) {
+      const fieldset = document.createElement('fieldset');
+      fieldset.innerHTML = `<legend>${id} — ${title}</legend>`;
+      for (const [suffix, label] of [['story', 'Story and dialogue'], ['visual', 'Illustration and text readability'], ['audio', 'Audio: listen to at least one line']]) {
+        const fieldId = `${id.toLowerCase()}-${suffix}`;
+        const labelNode = document.createElement('label');
+        labelNode.htmlFor = fieldId;
+        labelNode.textContent = label;
+        const select = document.createElement('select');
+        select.id = fieldId;
+        select.name = fieldId;
+        select.innerHTML = '<option>Not reviewed</option><option>Looks right</option><option>Needs attention</option><option>Could not check</option>';
+        fieldset.append(labelNode, select);
+      }
+      const labelNode = document.createElement('label');
+      labelNode.htmlFor = `${id.toLowerCase()}-comments`;
+      labelNode.textContent = 'Comments / exact place in the scene';
+      const notes = document.createElement('textarea');
+      notes.id = `${id.toLowerCase()}-comments`;
+      notes.name = notes.id;
+      fieldset.append(labelNode, notes);
+      scenes.append(fieldset);
+    }
+    document.querySelector('#date').value = new Date().toISOString().slice(0, 10);
+    document.querySelector('#playtest').addEventListener('submit', event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const result = { title: 'Chapter III author playtest', exportedAt: new Date().toISOString(), details: {}, scenes: [], wholeChapter: {} };
+      const values = new FormData(form);
+      result.details = { author: values.get('author') || '', date: values.get('date') || '' };
+      result.scenes = sceneNames.map(([id, title]) => ({
+        id, title,
+        story: values.get(`${id.toLowerCase()}-story`),
+        visual: values.get(`${id.toLowerCase()}-visual`),
+        audio: values.get(`${id.toLowerCase()}-audio`),
+        comments: values.get(`${id.toLowerCase()}-comments`) || ''
+      }));
+      result.wholeChapter = {
+        impression: values.get('overall') || '',
+        transitions: values.get('transitions'),
+        responsive: values.get('responsive'),
+        actualListening: values.get('audio'),
+        comments: values.get('overallNotes') || ''
+      };
+      const blob = new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `chapter-iii-author-playtest-${result.details.date || 'notes'}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+      document.querySelector('#export-status').textContent = 'JSON downloaded. The checklist does not upload or store your comments.';
+    });
+    document.querySelector('#playtest').addEventListener('reset', () => {
+      setTimeout(() => { document.querySelector('#date').value = new Date().toISOString().slice(0, 10); }, 0);
+    });
+  </script>
+</body>
+</html>

@@ -1,9 +1,15 @@
+import { caseJournal } from './journal-entry.js';
+import { chapterHeader } from './chapter-menu.js';
+import { createSaveNotice } from './save-notice.js';
 import { caseManifest } from '../content/case.js';
 import { evidenceRegistry, deduction } from '../content/evidence.js';
 import { chapterOne } from '../content/ch01.js';
+import { whistleAnswer } from '../content/whistle-answer.js';
+import { attachAudioControl, stopSceneAudio } from '../audio/audio-player.js';
+import { storyBlocks, storyIndex } from '../audio/ch01.js';
 import { freshState, loadGame, persistGame, saveEnvelope, acquireEvidence, validateState, startChapter, transitionToScene, canEnterScene, setEvidenceConnection, removeEvidenceConnection, EVIDENCE_CONNECTION_ACTIVITY_ID, EVIDENCE_CONNECTION_ID } from '../engine/state.js';
 import { renderTeacherNote } from '../teacher/teacher-mode.js';
-import { renderEvidenceBoard, setupCaseFileTabs } from './evidence-board.js';
+import { setupCaseFile } from './evidence-board.js';
 import { renderEvidenceConnections } from './evidence-connections.js';
 
 export function mountChapterOne() {
@@ -15,6 +21,7 @@ let state;
 let deductionPromptOpen = false;
 try { state = fromEngine(loadGame(window.localStorage)); } catch { state = { scene: 0, ...freshState() }; }
   const el = id => document.getElementById(id);
+  function navigateToChapter(chapterId){const query=new URLSearchParams(window.location.search);query.set('chapter',chapterId);window.location.search=`?${query.toString()}`;}
 const sceneArt = Object.values(caseManifest.media).filter(item => item.type === 'illustration' && item.sceneId && item.source && !item.source.startsWith('inline:'));
 const wideCompositionScenes = new Set(['ch01.observations', 'ch01.testimony', 'ch01.closing']);
 const helenAnswers = Object.freeze({
@@ -26,17 +33,43 @@ const helenAnswers = Object.freeze({
     audio: '/assets/audio/case01/ch01/testimony/ch01.testimony.helen.answer-02.v01.mp3',
     transcript: 'Julia was going to get married. But she died suddenly, just before the wedding. We still do not know why.'
   },
-  whistle: {
-    audio: '/assets/audio/case01/ch01/testimony/ch01.testimony.helen.answer-03.v01.mp3',
-    transcript: 'Julia told me that she had heard a low whistle on several nights. She did not know where it came from.'
-  }
+  whistle:whistleAnswer
 });
-  const caseTabs = setupCaseFileTabs();
-  function save(){try{persistGame(window.localStorage,toEngine(state));}catch{}}
+  const journal = caseJournal(1,()=>({
+    storage:window.localStorage,current:state,teacher:state.teacher,stop:stopHelenAudio
+  }));
+  const caseFile = setupCaseFile({
+    journal, readState:()=>toEngine(state),
+    stop:()=>{ stopSceneAudio(); stopHelenAudio(); },
+    connections:{
+      onSave:()=>updateLink(setEvidenceConnection),
+      onRemove:()=>updateLink(removeEvidenceConnection)
+    }
+  });
+  function updateLink(change) {
+    state=fromEngine(change(toEngine(state)));
+    save();
+    if (change===removeEvidenceConnection) render();
+    caseFile.render(1);
+    document.querySelector('.connection-board .connection-title')?.focus();
+  }
+  const showSaveResult = createSaveNotice(el('panelTitle'), save);
+  function save(){
+    let ok = false;
+    try { ok = persistGame(window.localStorage, toEngine(state)); } catch { /* Storage access denied. */ }
+    return showSaveResult(ok);
+  }
   function addEvidence(key,revealTrigger){state=fromEngine(acquireEvidence(toEngine(state),key,revealTrigger));}
   let selectedHelenAnswer = state.interviews.at(-1) || null;
   let helenAudio = null;
-  function stopHelenAudio(){if(helenAudio){helenAudio.pause();helenAudio.removeAttribute('src');helenAudio.load();helenAudio=null;}}
+  function stopHelenAudio(){
+    if(!helenAudio)return;
+    const audio=helenAudio;
+    helenAudio=null;
+    audio.pause();audio.removeAttribute('src');audio.load();
+    const status=document.querySelector('.helen-answer:not([hidden]) .helen-audio-status');
+    if(status)status.textContent='Playback stopped. You can play the answer again.';
+  }
   function changeScene(next){const moved=transitionToScene(toEngine(state),sceneIds[next]);if(moved.sceneId===state.sceneId)return;state=fromEngine(moved);save();render();window.scrollTo({top:0,behavior:'instant'});el('panelTitle').focus();}
   function setHeader(eyebrow,title,subtitle,overline,panelTitle,clock='London · Early April'){
     el('stageEyebrow').textContent=eyebrow;el('stageTitle').textContent=title;el('stageSubtitle').textContent=subtitle;
@@ -46,7 +79,15 @@ const helenAnswers = Object.freeze({
   function p(text){const node=document.createElement('p');node.textContent=text;return node;}
   function line(speaker,text){const node=document.createElement('div');node.className='dialogue';const name=document.createElement('b');name.textContent=speaker;node.append(name,document.createTextNode(text));return node;}
   function copy(...parts){el('storyCopy').replaceChildren(...parts);}
-  function renderBlocks(key, extra = []) { copy(...[...chapterOne.copy[key], ...extra].map(block => block.type === 'line' ? line(block.speaker, block.text) : p(block.text))); }
+  const recordings = storyIndex();
+  function renderBlocks(key) {
+    copy(...storyBlocks(key,state.approach).map(block=>{
+      const element = block.type === 'line' ? line(block.speaker,block.text) : p(block.text);
+      element.dataset.contentId = block.id;
+      attachAudioControl(element,block.text,stopHelenAudio,recordings);
+      return element;
+    }));
+  }
   function button(text,cb,options={}){
     const b=document.createElement('button');b.type='button';b.className=options.className||'choice';if(options.disabled)b.disabled=true;
     if(options.done)b.classList.add('observed');
@@ -56,10 +97,11 @@ const helenAnswers = Object.freeze({
   function choices(...items){el('choices').replaceChildren(...items);}
   function action(text,cb,disabled=false){el('primaryAction').replaceChildren(button(text,cb,{className:'action',disabled}));}
   function instruction(text){el('instruction').textContent=text;}
-  function teacher(text){renderTeacherNote(el('teacherNote'),state.teacher,text);}
+  function teacher(text,key){renderTeacherNote(el('teacherNote'),state.teacher,text,key);}
   function feedback(text,good=false){const node=el('feedback');node.hidden=!text;node.className=good?'feedback good':'feedback';node.textContent=text||'';}
   const jump=next=>changeScene(next);
   function render(){
+    stopSceneAudio();
     stopHelenAudio();
     el('teacherToggle').setAttribute('aria-pressed',String(state.teacher));el('teacherToggle').textContent=`Teacher Mode: ${state.teacher?'ON':'OFF'}`;
     el('badge').textContent=String(state.clues.length);el('progress').style.width=`${Math.round((state.scene/5)*100)}%`;
@@ -88,9 +130,9 @@ const helenAnswers = Object.freeze({
       choices(...chapterOne.openingChoices.map((choice,index)=>button(choice.label,()=>{state.approach=choice.id;jump(2);},{number:String.fromCharCode(65+index)})));
     }else if(state.scene===2){
       setHeader('The Sitting Room','The Veiled Visitor','Before you ask a question, look closely.','Scene 02 · First impressions','A Woman in Black','A few minutes later');
-      renderBlocks('observations',[{type:'p',text:state.approach==='questions'?'Her voice confirms that something has frightened her. You listen carefully.':'You stand beside Holmes and take a careful look at the stranger.'}]);
-      teacher(chapterOne.teacherNotes.observations);
-      instruction('Inspect at least two details. The case file icon in the header stores your observations.');
+      renderBlocks('observations');
+      teacher('Ask what Watson can see and what the visitor tells him. Which details might help him understand her journey?');
+      instruction('Look for two details about the journey. Open the Case File to read your notes.');
       const observe=(item,num)=>button(item.label,()=>{addEvidence(item.id,item.revealWhen);state.feedback=item.feedback;save();render();el('choices').children[Number(num)-1]?.focus();},{number:num,done:state.clues.includes(item.id)});
       choices(...chapterOne.evidenceChoices.map((item,index)=>observe(item,String(index+1))));
       if(state.feedback)feedback(state.feedback,true);
@@ -109,7 +151,7 @@ const helenAnswers = Object.freeze({
       });
       el('storyCopy').prepend(connection);
       el('storyCopy').querySelectorAll(':scope > :not(.connection-section)').forEach(node=>{node.hidden=!deductionPromptOpen;node.classList.add('deduction-original');});
-      teacher(deductionPromptOpen ? chapterOne.teacherNotes.deduction : '');
+      teacher(deductionPromptOpen ? chapterOne.teacherNotes.deduction : '', state.answer && chapterOne.teacherNotes.observations);
       instruction(deductionPromptOpen ? 'Select the best evidence-based deduction.' : 'Connect both observations or skip to Holmes’s question.');
       el('choices').hidden=!deductionPromptOpen;
       choices(...deduction.responses.map((response,i)=>button(response.text,()=>{state.answer=response.correct?'correct':`incorrect-${i}`;save();render();(response.correct?el('primaryAction').querySelector('button'):el('choices').children[i])?.focus();},{number:String.fromCharCode(65+i)})));
@@ -142,7 +184,7 @@ const helenAnswers = Object.freeze({
         row.append(question,answer);
         return row;
       }));
-      action('Listen to Julia’s last words →',()=>jump(5),!canEnterScene(toEngine(state),'ch01.closing'));
+      action('What did Julia say? →',()=>jump(5),!canEnterScene(toEngine(state),'ch01.closing'));
     }else {
       setHeader('The Investigation Opens','The Speckled Band','The answer is still hidden.','Chapter I · Closing scene','The Words She Cannot Forget','The visitor’s final clue');
       addEvidence('lastwords','reach-closing');save();
@@ -150,9 +192,10 @@ const helenAnswers = Object.freeze({
       renderBlocks('closing');
       teacher(chapterOne.teacherNotes.closing);
       const emph=document.createElement('div');emph.className='end-clue';emph.textContent='CASE OPENED  ·  THE INVESTIGATION CONTINUES';el('storyCopy').append(emph);
-      instruction(`${state.clues.length} observations collected. Your next destination: Stoke Moran.`);
-      action('Review Watson’s Case File',()=>openCase());
-      if(caseManifest.chapters.find(chapter=>chapter.id==='ch02')?.status==='ready')el('primaryAction').append(button('Continue to Chapter II →',()=>{window.location.search='chapter=ch02';},{className:'action ghost'}));
+      instruction(`${state.clues.length} notes in this chapter. Holmes has one more question for Helen.`);
+      action('Review Watson’s Case File',caseFile.open);
+      journal.offer(el('primaryAction'),'Compare the three accounts','Investigate');
+      if(caseManifest.chapters.find(chapter=>chapter.id==='ch02')?.status==='ready')el('primaryAction').append(button('Continue to Chapter II →',()=>{stopHelenAudio();navigateToChapter('ch02');},{className:'action ghost'}));
       el('primaryAction').append(button('Play Chapter I again',restartChapter,{className:'action ghost'}));
     }
   }
@@ -167,14 +210,15 @@ const helenAnswers = Object.freeze({
     let playButton,pauseButton,replayButton;
     const setStatus=text=>{status.textContent=text;};
     const startPlayback=async fromStart=>{
+      stopSceneAudio();
       if(!helenAudio){
         helenAudio=new Audio(answer.audio);helenAudio.preload='none';
         helenAudio.addEventListener('ended',()=>setStatus('Playback finished. You can replay Helen’s answer.'));
-        helenAudio.addEventListener('error',()=>setStatus('Audio is unavailable. You can still read Helen’s answer and continue.'));
+        helenAudio.addEventListener('error',event=>{if(event.target===helenAudio)setStatus('Audio is unavailable. You can still read Helen’s answer and continue.');});
       }
       const audio=helenAudio;
       if(fromStart)audio.currentTime=0;
-      try{await audio.play();setStatus('Helen’s answer is playing.');}catch{setStatus('Audio is unavailable. You can still read Helen’s answer and continue.');}
+      try{await audio.play();if(audio===helenAudio)setStatus('Helen’s answer is playing.');}catch{if(audio===helenAudio)setStatus('Audio is unavailable. You can still read Helen’s answer and continue.');}
     };
     playButton=button('Play answer',()=>startPlayback(false),{className:'mini-btn'});
     playButton.setAttribute('aria-label','Play Helen’s answer');
@@ -185,37 +229,9 @@ const helenAnswers = Object.freeze({
     controls.append(playButton,pauseButton,replayButton);
     panel.append(heading,transcript,controls,status);return panel;
   }
-  function openCase(){
-    renderCaseFile();
-    el('caseDialog').showModal();
-  }
-  function renderCaseFile(activeTab = 0){
-    const list=el('evidenceList');list.replaceChildren();
-    if(state.clues.length===0){const n=document.createElement('p');n.className='empty';n.textContent='No observations yet. Start the case and look carefully.';list.append(n);}
-    else {state.clues.forEach(k=>{if(!evidenceRegistry[k])return;const d=document.createElement('div');d.className='evidence-item';const h=document.createElement('b');h.textContent=evidenceRegistry[k].title;d.append(h,p(evidenceRegistry[k].description));list.append(d);});}
-    renderEvidenceBoard(el('evidenceBoard'),toEngine(state),{
-      onSave:()=>{state=fromEngine(setEvidenceConnection(toEngine(state)));save();renderCaseFile(1);document.querySelector('.connection-board .connection-title')?.focus();},
-      onRemove:()=>{state=fromEngine(removeEvidenceConnection(toEngine(state)));save();render();renderCaseFile(1);document.querySelector('.connection-board .connection-title')?.focus();}
-    });caseTabs.activate(activeTab);
-  }
-  function restartChapter(){if(window.confirm('Restart Chapter I? Your collected observations will be cleared.')){const previousTeacher=state.teacher;const histories=saveEnvelope(toEngine(state)).chapters;delete histories.ch01;deductionPromptOpen=false;state=fromEngine(startChapter('ch01',histories));state.teacher=previousTeacher;save();render();el('panelTitle').focus();}}
+  function restartChapter(){if(window.confirm('Restart Chapter I? Your collected observations will be cleared.')&&journal.restart()){const previousTeacher=state.teacher;const histories=saveEnvelope(toEngine(state)).chapters;delete histories.ch01;deductionPromptOpen=false;state=fromEngine(startChapter('ch01',histories));state.teacher=previousTeacher;save();render();el('panelTitle').focus();}}
   el('teacherToggle').addEventListener('click',()=>{state.teacher=!state.teacher;save();render();});
-  el('chapterBtn').addEventListener('click',()=>{
-    const list=el('chapterList');list.replaceChildren();
-    caseManifest.chapters.forEach(chapter=>{
-      const item=document.createElement('li');const control=document.createElement('button');control.type='button';control.className='choice';
-      control.textContent=`Chapter ${chapter.order} · ${chapter.title}${chapter.status==='planned'?' — In preparation':''}`;
-      control.disabled=chapter.status!=='ready';
-      if(chapter.status==='ready')control.addEventListener('click',()=>{el('chapterDialog').close();if(chapter.id!==state.chapterId)window.location.search=`chapter=${chapter.id}`;});
-      item.append(control);list.append(item);
-    });
-    el('chapterDialog').showModal();
-  });
-  el('closeChapterDialog').addEventListener('click',()=>el('chapterDialog').close());
-  el('caseBtn').addEventListener('click',openCase);
-  el('closeDialog').addEventListener('click',()=>el('caseDialog').close());
-  el('caseDialog').addEventListener('click',e=>{if(e.target===el('caseDialog'))el('caseDialog').close();});
-  el('chapterDialog').addEventListener('click',e=>{if(e.target===el('chapterDialog'))el('chapterDialog').close();});
+  chapterHeader('ch01',{stopExtra:stopHelenAudio});
   el('restartBtn').addEventListener('click',restartChapter);
   render();
 }

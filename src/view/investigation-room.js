@@ -20,7 +20,9 @@ export function mountInvestigationRoom(root, {
   backLabel = 'Back to the room',
   observationTiming = 'on-open',
   markerStyle = 'default',
-  hotspots
+  hotspots,
+  initialState = null,
+  onStateChange = null
 }) {
   if (!(root instanceof HTMLElement)) throw new TypeError('A room host element is required.');
   if (!['on-open', 'after-answer'].includes(observationTiming)) throw new TypeError('Invalid observation timing.');
@@ -46,6 +48,52 @@ export function mountInvestigationRoom(root, {
   const answeredHotspots = new Set();
   const answeredProgressItems = new Set();
   const responses = new Map();
+  const interactionId = (hotspot, key) => `${hotspot.id}::${key}`;
+  const stableChoiceId = choice => choice.id === undefined ? `label:${encodeURIComponent(choice.label)}` : choice.id;
+  const knownInteractions = new Map();
+  const knownHotspotIds = new Set();
+  for (const hotspot of hotspots) {
+    if (knownHotspotIds.has(hotspot.id)) throw new TypeError(`Duplicate hotspot ID: ${hotspot.id}`);
+    knownHotspotIds.add(hotspot.id);
+    const activities = [['main', hotspot]];
+    if (hotspot.secondaryActivity) activities.push(['secondary', hotspot.secondaryActivity]);
+    for (const [key, activity] of activities) {
+      const id = interactionId(hotspot, key);
+      if (activity.choices.some(choice => typeof stableChoiceId(choice) !== 'string' || !stableChoiceId(choice).trim())) {
+        throw new TypeError(`Invalid choice ID in ${id}`);
+      }
+      const choices = new Map(activity.choices.map(choice => [stableChoiceId(choice), choice]));
+      if (choices.size !== activity.choices.length) {
+        throw new TypeError(`Duplicate or invalid choice ID in ${id}`);
+      }
+      knownInteractions.set(id, { hotspot, key, activity, choices });
+    }
+  }
+  if (initialState && typeof initialState === 'object' && !Array.isArray(initialState) && initialState.version === 1) {
+    if (Array.isArray(initialState.exploredIds)) {
+      for (const id of initialState.exploredIds) {
+        if (knownHotspotIds.has(id)) explored.add(id);
+        for (const hotspot of hotspots) {
+          if (hotspot.secondaryActivity?.progressId === id) explored.add(id);
+        }
+      }
+    }
+    if (Array.isArray(initialState.responses)) {
+      for (const response of initialState.responses) {
+        if (!response || typeof response !== 'object' || typeof response.interactionId !== 'string' || typeof response.choiceId !== 'string') continue;
+        const interaction = knownInteractions.get(response.interactionId);
+        if (!interaction || !interaction.choices.has(response.choiceId)) continue;
+        responses.set(response.interactionId, response.choiceId);
+        answeredQuestions.add(response.interactionId);
+        const progressId = interaction.key === 'secondary'
+          ? interaction.hotspot.secondaryActivity.progressId || interaction.hotspot.id
+          : interaction.hotspot.id;
+        explored.add(progressId);
+        if (progressId === interaction.hotspot.id) answeredHotspots.add(interaction.hotspot.id);
+        answeredProgressItems.add(progressId);
+      }
+    }
+  }
   let returnFocus = null;
   let selectedId = null;
   const shell = make('section', 'investigation-room');
@@ -134,6 +182,11 @@ export function mountInvestigationRoom(root, {
         states.querySelector('.investigation-room__answered').textContent = secondaryAnswered ? 'Question answered' : 'Question not answered';
       }
     }
+    if (typeof onStateChange === 'function') onStateChange({
+      version:1,
+      exploredIds:[...explored],
+      responses:[...responses].map(([interactionId, choiceId]) => ({ interactionId, choiceId }))
+    });
   }
 
   function createQuestion(hotspot, activity, activityKey, className, progressId = hotspot.id) {
@@ -141,18 +194,20 @@ export function mountInvestigationRoom(root, {
     const prompt = make('p', 'investigation-room__prompt', activity.prompt);
     const answers = make('div', 'investigation-room__answers');
     const feedback = make('p', 'investigation-room__feedback');
-    const responseKey = `${hotspot.id}::${activityKey}`;
+    const responseKey = interactionId(hotspot, activityKey);
     feedback.hidden = true;
     feedback.setAttribute('role', 'status');
-    activity.choices.forEach((choice, index) => {
+    activity.choices.forEach(choice => {
       const answer = make('button', 'investigation-room__answer', choice.label);
       answer.type = 'button';
-      if (responses.get(responseKey) === index) answer.setAttribute('aria-pressed', 'true');
+      const choiceId = stableChoiceId(choice);
+      answer.dataset.choiceId = choiceId;
+      if (responses.get(responseKey) === choiceId) answer.setAttribute('aria-pressed', 'true');
       answer.addEventListener('click', () => {
         answeredQuestions.add(responseKey);
         if (progressId === hotspot.id) answeredHotspots.add(hotspot.id);
         answeredProgressItems.add(progressId);
-        responses.set(responseKey, index);
+        responses.set(responseKey, choiceId);
         feedback.hidden = false;
         feedback.textContent = choice.correct ? activity.correctFeedback : activity.retryFeedback;
         answers.querySelectorAll('button').forEach(button => button.removeAttribute('aria-pressed'));
@@ -164,7 +219,7 @@ export function mountInvestigationRoom(root, {
     const previousResponse = responses.get(responseKey);
     if (previousResponse !== undefined) {
       feedback.hidden = false;
-      feedback.textContent = activity.choices[previousResponse].correct ? activity.correctFeedback : activity.retryFeedback;
+      feedback.textContent = activity.choices.find(choice => stableChoiceId(choice) === previousResponse).correct ? activity.correctFeedback : activity.retryFeedback;
     }
     panel.append(prompt, answers, feedback);
     if (observationTiming === 'after-answer') {
@@ -291,6 +346,13 @@ export function mountInvestigationRoom(root, {
   return {
     get exploredIds() { return [...explored]; },
     get answeredIds() { return [...answeredHotspots]; },
-    get selectedId() { return detail.hidden ? null : selectedId; }
+    get selectedId() { return detail.hidden ? null : selectedId; },
+    getState() {
+      return {
+        version: 1,
+        exploredIds: [...explored],
+        responses: [...responses].map(([id, choiceId]) => ({ interactionId: id, choiceId }))
+      };
+    }
   };
 }

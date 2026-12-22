@@ -1,0 +1,32 @@
+import {chromium} from 'playwright';
+import fs from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+const profile=fs.mkdtempDisposableSync(join(tmpdir(),'watson-d-'));
+const base='http://127.0.0.1:53936/';
+const seed=JSON.parse(fs.readFileSync('artifacts/stage-d-game-1366.json')).save;
+let ctx;
+const fresh=async()=>{ctx=await chromium.launchPersistentContext(profile.path,{channel:'chrome',headless:true,viewport:{width:820,height:980}});let page=ctx.pages()[0];page.setDefaultTimeout(7500);return page;};
+const btn=(page,name)=>page.getByRole('button',{name,exact:true}).click();
+try{
+ const p=await fresh();await p.goto(base);await p.getByRole('button',{name:'Open the book'}).waitFor();
+ await p.evaluate(data=>{for(const [k,v] of Object.entries(data))localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))},seed);
+ await p.goto(base);await btn(p,'Compare my report');
+ await p.locator('.case-pages textarea').fill('I changed my mind after the test.');
+ await ctx.close();
+ const q=await fresh();await q.goto(base);await btn(q,'Compare my report');
+ const d=q.locator('.case-pages');
+ assert.equal(await d.locator('textarea').inputValue(),'I changed my mind after the test.');
+ assert.match(await d.innerText(),/I am still unsure/);
+ await btn(d,'Index');
+ await d.getByText('Hypotheses',{exact:true}).click();
+ const restored=await d.innerText();
+ assert.match(restored,/I could hear more than I saw/);
+ assert.match(restored,/The rope may not ring a bell/);
+ assert.match(restored,/Someone may be calling/);
+ await btn(d,'Close notebook');
+ await q.goto(base+'?chapter=ch01');await btn(q,'Compare the three accounts');await btn(d,'Index');
+ assert.doesNotMatch(await d.textContent(),/I could hear more than I saw|The rope may not ring a bell|I changed my mind after the test|safe|adder/i);
+ console.log('Restored V report and revised reflection in a new Chrome process. Earlier I, pilot III and IV hypotheses visible in V. Return to I excludes later content.');
+}finally{await ctx?.close();profile.remove();}

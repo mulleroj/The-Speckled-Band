@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IV · The Night Watch — The Baker Street Cases</title>
+<style>
+:root{color-scheme:dark;--ink:#f5ebd4;--gold:#e5c084;--muted:#b3c9c7;--line:#b3c9c73d;--night:#0b191e}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:1.16rem/1.53 Georgia,serif;background:radial-gradient(ellipse at 20% 5%,#1e4046,transparent 58%),var(--night);min-height:100vh}
+.shell{width:min(1120px,93%);margin:auto}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{font: .85rem/1.5 system-ui;color:var(--muted);padding:18px 0}
+header{border-bottom:1px solid var(--line)}
+.brand,.label,h3,.time{font:600 .76rem/1.5 system-ui;text-transform:uppercase;letter-spacing:.15em;color:var(--gold)}
+.brand{letter-spacing:.22em}
+main{display:grid;grid-template-columns:32% 1fr;border-bottom:1px solid var(--line)}
+aside{text-align:center;padding:35px 20px 24px 0;border-right:1px solid var(--line)}
+h1,h2{font-weight:400;line-height:1.12;margin:.25em 0 .45em}
+h1{font-size:clamp(2rem,3.3vw,2.9rem)}
+h2{font-size:clamp(2.1rem,4.4vw,3.55rem);text-wrap:balance}
+h2:focus{outline:none}
+.dial{width:min(100%,260px);display:block;margin:auto;color:var(--gold);filter:drop-shadow(0 10px 12px #020d1090)}
+.time{margin:.5rem auto 1.6rem}
+#notes{margin:auto;max-width:290px;transform:rotate(-1deg)}
+#notes,.paper{text-align:left;background:linear-gradient(112deg,#efe2c4,#ded0ae);color:#243637;padding:18px 20px;box-shadow:0 6px 12px #0003;font:italic 1rem/1.4 Georgia,serif}
+summary{font:small-caps bold 1.06rem/1.5 Georgia,serif;letter-spacing:.05em;cursor:pointer}
+#notes p,.paper p{border-top:1px solid #73624255;padding-top:7px;margin:8px 0}
+#scene{padding:34px 0 30px clamp(22px,4.5vw,68px);align-self:center;min-width:0}
+.progress{display:flex;gap:5px;width:min(34%,180px)}
+.progress i{height:3px;flex:1;background:var(--line)}
+.progress .read{background:var(--gold)}
+p{margin:.68em 0}
+blockquote{border-left:2px solid #b8935d;margin:1em 0;padding-left:1em;color:#ffefcd}
+blockquote b{display:block;color:var(--gold);font:600 .8rem/1.5 system-ui;letter-spacing:.07em}
+#task{padding:17px 20px;margin-top:22px;border:1px solid #cfa97266;background:#06141655}
+h3{margin:0 0 8px}
+.question{font-size:1.2rem;margin:.45rem 0 .8rem}
+.choices{display:grid;gap:8px}
+button{color:inherit;background:#183338;border:1px solid #728d8e;border-radius:4px;padding:.7rem 1rem;cursor:pointer;min-height:44px;font:500 1rem/1.35 system-ui}
+.choices button{text-align:left;display:flex;gap:.8rem;align-items:baseline}
+.choices span{color:var(--gold);font:italic 1rem Georgia,serif}
+button:hover:enabled{background:#275058}
+button:focus-visible,summary:focus-visible{outline:3px solid #ffdc8c;outline-offset:3px}
+button:disabled{opacity:.7;cursor:default}
+.primary,.primary:hover:enabled{background:var(--gold);color:#10262b;border-color:transparent;font-weight:650}
+.primary:hover:enabled{background:#ffe0a6}
+.link{background:transparent;border-color:transparent;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+nav{margin-top:20px}
+#feedback,.hint,#soundState,.sound{font: .95rem/1.5 system-ui;color:var(--muted)}
+#feedback:not(:empty){margin-top:.8rem;color:#ffe0a6}
+.sound{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sound button{font-size:.87rem;background:transparent;color:#efd59f}
+#soundState{display:block;margin-top:.3rem}
+[hidden]{display:none!important}
+@media(max-width:770px){
+  .shell{width:min(92%,620px)}header{padding:12px 0;gap:4px;font-size:.78rem}.brand{font-size:.69rem}
+  main{display:block}aside{padding:16px 0;border:0;text-align:left;display:grid;grid-template-columns:1fr 90px;align-items:center}
+  .dial{grid-area:1/2/3/3;width:90px}h1{font-size:1.85rem;margin:.15em 0}.time{margin:0}
+  #notes{grid-column:1/-1;width:100%;margin-top:10px;max-width:none;transform:none;padding:9px 14px}
+  #scene{padding:4px 0 20px}body{font-size:1.1rem}#task{padding:14px}
+  nav{gap:4px}button{padding:.68rem .75rem}.label{font-size:.7rem}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><span class="brand">The Baker Street Cases</span><span>Case 01 &nbsp; / &nbsp; The Speckled Band</span></header>
+<main>
+<aside>
+<div><div class="label">Chapter IV</div><h1>The Night Watch</h1></div>
+<svg class="dial" viewBox="-130 -130 260 260" aria-hidden="true">
+<defs>
+<linearGradient id="brass" x2="1" y2="1"><stop stop-color="#775834"/><stop offset=".35" stop-color="#efd59d"/><stop offset=".72" stop-color="#986d3c"/><stop offset="1" stop-color="#ecd2a2"/></linearGradient>
+<radialGradient id="face"><stop stop-color="#244046"/><stop offset="1" stop-color="#08191e"/></radialGradient>
+</defs>
+<circle r="118" fill="url(#face)" stroke="url(#brass)" stroke-width="5"/>
+<g fill="none" stroke="currentColor"><circle r="111"/><circle r="97" opacity=".5"/><circle r="69" opacity=".4"/>
+<path d="M-25 43h19l6 4 6-4h19M-25 43l9-3M25 43l-9-3" opacity=".7"/></g>
+<g id="ticks"></g>
+<text y="-33" fill="currentColor" text-anchor="middle" font-size="12" letter-spacing="3">IV</text>
+<g id="emblem" fill="currentColor">
+<path d="M5 -20a23 23 0 1 0 16 35A24 24 0 0 1 5 -20Z"/>
+<path d="M22 -20l2 7 6 2-6 2-2 7-2-7-6-2 6-2Z"/>
+</g>
+<g id="hands" fill="url(#brass)">
+<path id="hour" d="M0 -63L6 -46 2 -40 2 13 0 19 -2 13 -2 -40 -6 -46Z"/>
+<path id="minute" d="M0 -94L3 -72 1.3 -68 1.3 18 0 24 -1.3 18 -1.3 -68 -3 -72Z"/>
+<circle r="6"/><circle r="3" fill="#15222a"/>
+</g></svg>
+<div class="time" id="time"></div>
+<details id="notes"><summary>Watson’s notebook</summary><div id="entries"></div></details>
+</aside>
+<section id="scene" aria-labelledby="title">
+<div class="row"><span id="place" class="label"></span><span class="progress" aria-hidden="true"></span></div>
+<h2 tabindex="-1" id="title"></h2>
+<div id="story"></div>
+<div class="sound" id="cues"></div><button hidden id="stop">Stop sound</button><span id="soundState" role="status"></span>
+<section id="task" aria-labelledby="kind">
+<h3 id="kind"></h3><div id="activity"></div>
+<div id="feedback" role="status"></div>
+</section>
+<nav aria-label="Story"><button class="link" id="back">← Back</button><button id="forward" class="primary">Continue →</button></nav>
+</section>
+</main>
+<footer><span>Author draft &nbsp; · &nbsp; No progress is saved</span><span>Sound is optional. Read at your own pace.</span></footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const scenes = [
+  {
+    place:'The Crown Inn', time:'Dusk', title:'A light in the trees',
+    text:[
+      'I stood at our upstairs window. Across the road, Dr Roylott was shouting at the boy who drove his carriage. The boy could hardly open the heavy gate.',
+      'The carriage went on. A few minutes later, a light came on among the trees. It was in the sitting room.',
+      ['Holmes','“Watson, there is real danger tonight. I have doubts about taking you with me.”'],
+      ['Watson','“Can I help?”'],
+      ['Holmes','“You can.”']
+    ],
+    kind:'Decide', question:'I want to go with Holmes. Is it time to leave?',
+    choices:[
+      ['Cross the road now.','Look at the room. Where did Helen agree to put her lamp?'],
+      ['Wait for the light in the middle window.','Yes. Helen will put her lamp there when Dr Roylott goes to his room.',true]
+    ],
+    note:'Plan · Wait for Helen’s lamp in the middle window.'
+  },
+  {
+    place:'The Crown Inn', time:'Later that evening', title:'The bed and the rope',
+    text:[
+      ['Holmes','“Helen told me that Julia could smell the doctor’s cigar in her room. So I expected to find a small opening between the rooms.”'],
+      ['Watson','“And we found one. But why put a bell rope beside it?”'],
+      ['Holmes','“Did you notice the bed? It was fixed to the floor. Julia could never move it away from the rope and the opening.”'],
+      'I tried to picture the room again.'
+    ],
+    kind:'Check the source', question:'How do I know about the smell of the cigar?',
+    choices:[
+      ['Holmes repeated what Helen had told him.','Yes. Helen told Holmes about Julia. He used that story to form an idea.',true],
+      ['I noticed it in the room this afternoon.','What did Helen tell Holmes?']
+    ],
+    note:'Helen’s account · Julia could smell the cigar. Holmes says the bed was fixed to the floor.'
+  },
+  {
+    place:'Stoke Moran', time:'Eleven o’clock', hour:11, title:'The middle window',
+    text:[
+      'At about nine the lights went out. At eleven a bright light appeared in the middle window.',
+      ['Holmes','“That is our signal.”'],
+      'We crossed the road and went through a gap in the park wall. On the lawn, something rushed out of the bushes. I nearly cried out. Holmes took my wrist.',
+      ['Holmes','“The baboon!”'],
+      'We took off our shoes and climbed through the open window. Holmes closed the shutters and put the lamp on the table.'
+    ],
+    kind:'The watch', info:'Holmes sat on the edge of the bed with his cane. He had some matches and a short candle. I sat in a chair with my revolver on the corner of the table.',
+    note:'I saw · The lamp in the middle window at eleven.'
+  },
+  {
+    place:'The middle room', time:'Midnight to three', hour:3, title:'In the dark',
+    text:[
+      ['Holmes','“Stay awake. Make no sound. They could see a light through the opening.”'],
+      'He put out the lamp. I could not even see the bed.',
+      'A bird called outside. Later I heard a noise like a cat near the window. Far away, the church clock rang every fifteen minutes.',
+      'Midnight. One. Two. Three. I sat with my eyes open in the dark.'
+    ],
+    cues:[['bell','Church bell']],
+    kind:'Decide', question:'I want to check on Holmes. What can I do safely?',
+    choices:[
+      ['Whisper his name.','A whisper might travel through the opening.'],
+      ['Light the candle for a moment.','Think about what someone in the next room could see.'],
+      ['Stay still and listen.','I stayed awake. I could hear the clock even when I could see nothing.',true]
+    ],
+    note:'I heard · A bird, a sound like a cat and the church clock.'
+  },
+  {
+    place:'The middle room', time:'After three', title:'A line of light',
+    text:[
+      'For a second, I saw light at the small opening. Then it was dark again. I could smell burning oil and hot metal. Something moved softly in the next room.',
+      'For half an hour I heard nothing more. The smell grew stronger.',
+      'Then came a very soft, steady sound. It was like steam coming out of a kettle.'
+    ],
+    cues:[['soft','Soft, steady sound']],
+    kind:'Record the order', question:'Which came first? Choose all three in order.',
+    order:['A brief light','A smell of oil and hot metal','A soft, steady sound'],
+    note:'First light, then a smell. Much later I heard a soft, steady sound.'
+  },
+  {
+    place:'The middle room', time:'A moment later', title:'The match',
+    text:[
+      'Holmes sprang up. As he struck a match, I heard a low, clear whistle. He hit at the bell rope with his cane again and again.',
+      ['Holmes','“Did you see it, Watson?”'],
+      'The sudden light hurt my eyes. I could see Holmes and his cane, but I could not see what he was hitting.',
+      'He stopped. He was watching the small opening. Then a terrible cry came from the next room. After that, silence.'
+    ],
+    cues:[['soft','Earlier sound'],['whistle','Whistle as the match lit']],
+    kind:'Check my account', question:'Which sentence can I write with confidence?',
+    choices:[
+      ['The whistle came after the cry.','Think about the moment Holmes lit the match.'],
+      ['I heard a whistle as the match lit.','Yes. I heard it. I still did not know what made it.',true],
+      ['I saw exactly what the cane hit.','Remember what the sudden light did to my eyes.']
+    ],
+    note:'I heard · A whistle as the match lit. Later, a cry. I could not see what the cane hit.'
+  },
+  {
+    place:'The corridor', time:'Before dawn', title:'Two knocks',
+    text:[
+      'Holmes lit the lamp. I took my revolver and followed him into the corridor.',
+      'He knocked twice on Dr Roylott’s door.',
+      'No one answered.'
+    ],
+    kind:'A working idea', question:'What might connect the two rooms? Choose a question to take to the door.',
+    ideas:['Could the opening explain more than the smell?', 'Why did the bed have to stay near the rope?', 'What made the whistle?'],
+    info:'I had a question. I did not yet have proof.'
+  }
+];
+
+// The watch shows a precise time only when Watson gives one.
+for(let i = 0; i < 60; i++){
+  const mark = document.createElementNS('http://www.w3.org/2000/svg','path');
+  mark.setAttribute('d',i % 5 ? 'M0 -108v4' : 'M0 -109v10');
+  mark.setAttribute('stroke','currentColor');
+  mark.setAttribute('transform','rotate(' + i*6 + ')');
+  $('ticks').append(mark);
+  if(i % 5 === 0){
+    const number = document.createElementNS(mark.namespaceURI,'text');
+    number.setAttribute('x',83 * Math.sin(i*Math.PI/30));
+    number.setAttribute('y',6 - 83 * Math.cos(i*Math.PI/30));
+    number.setAttribute('text-anchor','middle');
+    number.setAttribute('fill','currentColor');
+    number.textContent = ['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'][i/5];
+    $('ticks').append(number);
+  }
+}
+let current = 0;
+const notes = new Map();
+let ctx, source;
+function silence(){
+  if(source){source.onended = null;source.stop();source = null;}
+  $('soundState').textContent = '';
+  $('stop').hidden = true;
+}
+// Short illustrative sounds. No microphone, external files or automatic playback.
+async function play(kind,label){
+  silence();
+  const scene = current;
+  try {
+    ctx ??= new AudioContext();
+    await ctx.resume();
+    if(scene !== current) return;
+    silence();
+    const rate = ctx.sampleRate;
+    const duration = kind === 'bell' ? 2.4 : kind === 'soft' ? 2 : 1.1;
+    const buffer = ctx.createBuffer(1, Math.floor(duration * rate), rate);
+    const samples = buffer.getChannelData(0);
+    const sine = (f,t) => Math.sin(2*Math.PI*f*t);
+    let filtered = 0;
+    for(let i=0; i<samples.length; i++){
+      const t = i/rate;
+      const envelope = Math.min(1,t/.045,(duration-t)/.14);
+      let value;
+      if(kind === 'bell'){
+        value = (.14*sine(390,t)+.08*sine(782,t)+.045*sine(1040,t))*Math.exp(-1.9*t);
+      }else if(kind === 'soft'){
+        filtered = .68*filtered + .32*(Math.random()*2-1);
+        value = .14*filtered;
+      }else{
+        value = .075*sine(730,t) + .008*sine(1460,t);
+      }
+      samples[i] = envelope*value;
+    }
+    source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(ctx.destination);
+    source.onended = ()=>{source = null;$('stop').hidden = true;$('soundState').textContent = 'Play again at any time.';};
+    source.start();
+    $('soundState').textContent = 'Playing · '+label;
+    $('stop').hidden = false;
+  }catch{
+    $('soundState').textContent = 'Sound is unavailable. You can use the description above.';
+  }
+}
+$('stop').onclick = () => {silence();$('cues').querySelector('button').focus();};
+function add(parent,tag,text){
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function button(parent,label,action){
+  const b = add(parent,'button',label);
+  b.onclick = action;
+  return b;
+}
+function notebook(){
+  $('entries').replaceChildren();
+  add($('entries'),'p','The Crown Inn · I can see the gate and the windows from here.');
+  for(let n=0; n<=current; n++) if(notes.has(n))add($('entries'),'p',notes.get(n));
+}
+function complete(note,feedback){
+  notes.set(current,note);
+  notebook();
+  $('feedback').textContent = feedback;
+  $('forward').textContent = current === scenes.length-1 ? 'Read my notes →' : 'Continue →';
+  $('forward').className = 'primary';
+  for(const b of $('activity').querySelectorAll('button'))b.disabled = true;
+  $('forward').focus({preventScroll:true});
+  $('forward').scrollIntoView({block:'nearest'});
+}
+function sequence(scene,box){
+  const chosen = [];
+  const line = add(box,'p','');
+  line.className = 'hint';
+  const options = add(box,'div','');
+  options.className = 'choices';
+  const buttons = [2,0,1].map(index => button(options,scene.order[index],()=>{
+    chosen.push(index);
+    update();
+    if(chosen.length === scene.order.length){
+      if(chosen.every((n,i)=>n===i))complete(scene.note,'That is the order I remember.');
+      else{
+        $('feedback').textContent = 'Look at the first flash and the long wait. Try once more.';
+        reset.focus();
+      }
+    }else buttons.find(b=>!b.disabled).focus();
+  }));
+  const reset = button(box,'Try again',()=>{
+    chosen.length = 0;
+    $('feedback').textContent = '';
+    update();
+    buttons[0].focus();
+  });
+  reset.className = 'link';
+  function update(){
+    line.setAttribute('aria-live','polite');
+    line.textContent = chosen.length ? chosen.map((n,i)=>(i+1)+'. '+scene.order[n]).join(' → ') : 'No events chosen yet.';
+    [2,0,1].forEach((n,i)=>buttons[i].disabled = chosen.includes(n));
+    reset.hidden = !chosen.length;
+  }
+  update();
+}
+function render(moveFocus=true){
+  silence();
+  const scene = scenes[current];
+  const end = !scene;
+  $('place').textContent = end ? 'End of the draft' : (current+1)+' / '+scenes.length+'  ·  '+scene.place;
+  $('title').textContent = end ? 'At the door' : scene.title;
+  $('time').textContent = scene?.time || 'Before dawn';
+  $('hands').style.display = scene?.hour ? '' : 'none';
+  $('emblem').style.display = scene?.hour ? 'none' : '';
+  $('hour').setAttribute('transform','rotate('+30*(scene?.hour||0)+')');
+  const bar = document.querySelector('.progress');
+  bar.replaceChildren();
+  scenes.forEach((s,i)=>add(bar,'i','').className = i<=current ? 'read' : '');
+  notebook();
+  $('back').hidden = current === 0;
+  $('feedback').textContent = '';
+  $('task').hidden = end;
+  $('notes').hidden = end;
+  const story = $('story'), box = $('activity'), cues = $('cues');
+  for(const el of [story,box,cues])el.replaceChildren();
+  $('forward').textContent = end ? 'Start again' : 'Continue →';
+  $('forward').className = 'primary';
+  if(end){
+    add(story,'p','What did I hear? What did I see? And what do I still need to find out?');
+    const page = add(story,'section','');
+    page.className = 'paper';
+    add(page,'strong','Watson’s notebook');
+    for(const entry of $('entries').children)add(page,'p',entry.textContent);
+    add(story,'p','This draft ends here. You can go back to check your notes.');
+  }else{
+    for(const text of scene.text){
+      if(Array.isArray(text)){
+        const quote = add(story,'blockquote','');
+        add(quote,'b',text[0]);
+        quote.append(text[1]);
+      }else add(story,'p',text);
+    }
+    if(scene.cues){
+      add(cues,'span','Sound sketches');
+      for(const [kind,label] of scene.cues)button(cues,'▷ '+label,()=>play(kind,label));
+    }
+    $('kind').textContent = scene.kind;
+    if(scene.info)add(box,'p',scene.info);
+    if(scene.question){
+      add(box,'p',scene.question).className = 'question';
+      $('forward').textContent = 'Skip activity →';
+      $('forward').className = 'link';
+      if(notes.has(current)){
+        $('forward').textContent = 'Continue →';
+        $('forward').className = 'primary';
+        add(box,'p','My note · '+notes.get(current)).className = 'hint';
+        button(box,'Try again',()=>{
+          notes.delete(current);
+          render();
+          box.querySelector('button').focus();
+        });
+      }else if(scene.order)sequence(scene,box);
+      else{
+        const list = add(box,'div','');
+        list.className = 'choices';
+        const options = scene.choices || scene.ideas.map(idea=>[idea,'Question added to my notebook.',true]);
+        options.forEach(([label,feedback,correct],i)=>{
+          const b = button(list,label,()=>{
+            if(correct)complete(scene.note || 'My question · '+label,feedback);
+            else $('feedback').textContent = feedback;
+          });
+          const marker = document.createElement('span');
+          marker.textContent = String.fromCharCode(65+i);
+          marker.setAttribute('aria-hidden','true');
+          b.prepend(marker);
+        });
+      }
+    }
+  }
+  if(moveFocus){
+    $('title').focus({preventScroll:true});
+    $('scene').scrollIntoView({block:'start'});
+  }
+}
+$('back').onclick = ()=>{
+  if(current === 0)return;
+  current--;
+  render();
+};
+$('forward').onclick = ()=>{
+  if(current === scenes.length){
+    current = 0;
+    notes.clear();
+    $('notes').open = !matchMedia('(max-width:770px)').matches;
+  }else{
+    if(!scenes[current].question)notes.set(current,scenes[current].note);
+    current++;
+  }
+  render();
+};
+$('notes').open = !matchMedia('(max-width:770px)').matches;
+render(false);
+</script>
+</body>
+</html>

@@ -31,15 +31,21 @@ export const chapterOne = Object.freeze({
     testimony: [
       { type: 'p', text: 'The visitor slowly lifts her veil. She looks exhausted. She tells you that her name is Helen Stoner and that she has come from Stoke Moran.' },
       { type: 'line', speaker: 'HELEN STONER', text: 'My sister died two years ago. I am afraid the same thing may happen to me.' },
+      { type: 'line', speaker: 'HELEN STONER', text: 'Last night, in Julia’s old room, I heard a low whistle. That is why I came to you this morning.' },
       { type: 'p', text: 'You and Holmes must understand the story before visiting her home.' }
     ],
     closing: [
       { type: 'p', text: 'Helen lowers her voice. Her hands are trembling again.' },
+      { type: 'line', speaker: 'HELEN STONER', text: 'On the night Julia died, I heard a low whistle. Then I heard a noise like metal falling.' },
       { type: 'line', speaker: 'HELEN STONER', text: 'Just before my sister died, she spoke of a speckled band. I still do not know what she meant.' },
       { type: 'p', text: 'Holmes grows silent. An old house. A strange night sound. A death without an explanation.' },
       { type: 'line', speaker: 'HOLMES', text: 'We must examine the facts at Stoke Moran, Watson. Until then, we must not pretend to know the answer.' },
       { type: 'p', text: 'The first case file is open. The mystery has only begun.' }
     ]
+  },
+  observationReplies: {
+    questions: 'Her voice confirms that something has frightened her. You listen carefully.',
+    ready: 'You stand beside Holmes and take a careful look at the stranger.'
   },
   openingChoices: [
     { id: 'questions', label: '“Who is she, Holmes? What has happened?”' },
@@ -62,6 +68,6 @@ export const chapterOne = Object.freeze({
     observations: 'Observation task. Train ticket + fresh mud allow a plausible travel inference; trembling alone does NOT establish a cause. Students should distinguish observable evidence from claims.',
     deduction: 'Ask learners to match each possible conclusion to the observations. Which details support a journey, and which details cannot tell us why Helen came? Invite them to explain their choice before submitting it.',
     testimony: 'A simplified conversation structure adds agency without changing the original plot. Encourage learners to form their own follow-up question using past simple before clicking an option.',
-    closing: 'Stop here for predictions. Collect at least two hypotheses, and ask pupils to distinguish evidence from unsupported suspicion. Chapter II will bring the investigation to Stoke Moran.'
+    closing: 'Stop here for predictions. Collect at least two hypotheses, and ask pupils to distinguish evidence from unsupported suspicion. Ask what Helen heard herself and what Julia told her. Holmes has another question for Helen in Chapter II.'
   }
 });

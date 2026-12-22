@@ -1,0 +1,106 @@
+/* Watson's field notes sit below the reading panel at the full available width. */
+.field-notes {
+  width: min(94%, 1460px);
+  margin: 0 auto;
+  padding: 1.5rem 0 2.5rem;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.field-heading, .field-tools {
+  display: flex;
+  gap: .75rem;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.field-heading { margin-bottom: 1rem }
+.field-heading p { max-width: 39ch; color: #c1d3cb; margin: 0 }
+.field-heading h2, .field-paper h3 {
+  font: normal clamp(1.7rem, 3vw, 2.7rem)/1.12 Georgia,serif;
+  margin: .4rem 0;
+}
+.field-grid { display: grid; grid-template-columns: minmax(0,1.93fr) minmax(330px,1fr); gap: 1.4rem; align-items: start }
+.field-scene, .field-paper { min-width: 0 }
+.field-notes button {
+  min-height: 44px;
+  padding: .65rem .9rem;
+  background: transparent;
+  color: inherit;
+  border: 1px solid #667971;
+  border-radius: 4px;
+  font: .94rem/1.35 Arial,sans-serif;
+  cursor: pointer;
+}
+.field-notes button:hover { background: #ffffff12 }
+.field-frame { position: relative; aspect-ratio: 3 / 2; overflow: hidden; box-shadow: 0 0 0 1px #9a8159; touch-action: manipulation }
+.field-frame img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
+.field-tools { margin-top: .8rem; gap: .4rem }
+.field-notes details { color: #d4dfd9; margin: .6rem 0 }
+.field-notes summary { min-height: 44px; padding: 10px 0; font: .95rem/1.5 Arial,sans-serif }
+.field-notes .field-frame button {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.field-frame button span {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  font-size: .93rem;
+  padding: 0 6px;
+  border-radius: 20px;
+  border: 1px solid var(--gold);
+  background: #112b29f2;
+  box-shadow: 0 1px 5px #0009;
+  color: #fff4dc;
+}
+.field-frame .field-pin:hover, .field-frame button:focus-visible {
+  outline: 3px solid #ffdb8d;
+  outline-offset: -3px;
+  background: #ffe09924;
+}
+.field-pin.filled span { color: #162e24; background: #f4d294 }
+.field-frame:has(.field-area), .field-frame .field-area { cursor: crosshair }
+.field-frame .field-area.hint { outline: 3px dashed #ffd992; outline-offset: -4px; background: #f3c0692b }
+.field-paper {
+  color: #172e29;
+  background: #f4ead2;
+  padding: clamp(18px,2vw,34px);
+  border-top: 5px solid #c99756;
+  box-shadow: 0 9px 18px #0003;
+}
+.field-paper .overline, .field-feedback { color: #72411f }
+.field-paper h3 { font-size: clamp(1.6rem,2.1vw,2rem); margin: .65rem 0 .8rem }
+.field-paper p { margin: 0 0 .8rem }
+.field-paper blockquote { margin: 0 0 1rem; border-left: 2px solid #b78a4f; padding-left: 13px; font-style: italic }
+.field-paper button { border-color: #9c9780; background: #fffcf084; width: 100% }
+.field-paper button:hover { background: #fffaf0; border-color: #172e29 }
+.field-paper button[aria-pressed=true], .field-paper .field-primary { background: #184138; color: #fff7e2; border-color: #184138 }
+.field-paper .field-primary:hover { background: #285b4c }
+.field-paper :focus-visible { outline-color: #ab4f0e }
+.field-actions { display: grid; gap: .5rem }
+.field-actions button:not(.field-primary) { text-align: left }
+.field-paper .field-feedback { margin: 1rem 0; border-top: 1px solid #b8ad90; padding-top: .7rem }
+.field-feedback.good { color: #155a39 }
+.field-hint { color: var(--gold) }
+.field-hint:empty, .field-feedback:empty { display: none }
+.field-record p { padding: .5rem 0; margin: 0; border-top: 1px solid #c4b799; font-size: 1rem }
+.field-record b { display: block; font: 600 .8rem Arial; color: #356052 }
+.field-paper .field-skip { margin-top: .8rem; border: 0; background: transparent; text-decoration: underline }
+.field-notes.is-large .field-grid { grid-template-columns: 1fr; max-width: 72rem; margin-inline: auto }
+.field-notes.is-large .field-paper { width: min(100%, 46rem); margin-inline: auto }
+@media (max-width: 930px) {
+  .field-notes .field-grid { grid-template-columns: minmax(0,1fr); gap: .8rem }
+  .field-notes { max-width: 700px }
+  .field-notes .field-tools button { padding: .4rem; font-size: .85rem }
+  .field-frame button span { font-size: .8rem; min-width: 28px; height: 29px; padding-inline: 3px }
+}
+@media (max-width: 400px) {
+  .field-frame .field-pin.filled span { font-size: .68rem }
+}

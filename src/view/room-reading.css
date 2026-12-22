@@ -1,0 +1,116 @@
+.reading-book {
+  --ink:#233d38;
+  --sepia:#79552d;
+  --rule:#8a693b66;
+  --leaf:#f6edd6;
+  width:min(940px,calc(100vw - 24px));
+  height:min(850px,93dvh);
+  max-height:93dvh;
+  padding:0;
+  overflow:hidden;
+  color:var(--ink);
+  background:#183531;
+  border:1px solid #c7a86c;
+  border-radius:8px;
+  box-shadow:0 12px 55px #000b,inset 0 0 0 4px #0002;
+  font:1.04rem/1.53 Georgia,serif;
+  overflow-wrap:anywhere;
+}
+.reading-book[open] {display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+.reading-book::backdrop {background:#061010cf;backdrop-filter:blur(4px)}
+.reading-book :is(p,h2,h3,blockquote) {margin:0 0 .65rem}
+.reading-book h2,.reading-book h3 {font-weight:400;line-height:1.18}
+.reading-book h2 {font-size:clamp(1.3rem,3vw,2rem);margin:0}
+.reading-book h3 {font-size:clamp(1.35rem,3vw,1.8rem)}
+.reading-book blockquote {font-size:1.16rem;font-style:italic;white-space:pre-wrap}
+.reading-book .ink-label {
+  font:600 .71rem/1.4 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--sepia);margin:0 0 .4rem
+}
+.reading-book .ink-head,.reading-book .ink-foot {
+  display:flex;align-items:center;justify-content:space-between;gap:.45rem;
+  padding:.85rem 1.4rem;color:#fff4d9
+}
+.ink-head .ink-label {color:#ebc482}
+.reading-book .ink-foot {font:.8rem/1.45 Arial,sans-serif;padding-block:.62rem}
+.reading-book .ink-warning {background:#692d23}
+.reading-book nav {display:flex;flex-wrap:wrap;gap:4px;padding:0 1.3rem}
+.reading-book button,.reading-book select {
+  min-height:44px;max-width:100%;margin:2px 4px 2px 0;padding:.48rem .73rem;border:1px solid #917447;
+  background:#fff8e6;color:var(--ink);border-radius:3px;font:600 .86rem/1.35 Arial,sans-serif
+}
+.reading-book button:hover {background:#ead2a4;color:#142d28}
+.reading-book :is(nav,.ink-head,.ink-foot) button {
+  background:transparent;color:#fff4d9;border:1px solid #bca678;margin:0
+}
+.reading-book nav button {border-radius:5px 5px 0 0;border-bottom:0}
+.reading-book nav [aria-pressed=true],.reading-book :is(nav,.ink-head,.ink-foot) button:hover {
+  background:var(--leaf);color:var(--ink)
+}
+.reading-book .ink-paper {
+  min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;
+  padding:clamp(16px,3vw,32px);background:linear-gradient(90deg,#ac825422,transparent 4%,transparent 96%,#ac825422),var(--leaf);
+  border-block:1px solid #b99c68;scroll-padding:1rem;
+}
+.reading-book .ink-paper:focus {outline:0}
+.reading-book .ink-spread {display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:2rem;align-items:start}
+.ink-spread>section {min-width:0}
+.ink-spread>section+section {border-left:1px solid var(--rule);padding-left:1.5rem}
+.ink-passage {padding:.78rem 0;border-bottom:1px solid var(--rule)}
+.reading-book .ink-help {font: .92rem/1.48 Arial,sans-serif;color:#46554c}
+.reading-book .ink-quote {
+  display:inline;text-align:left;background:transparent;border:0;border-bottom:1px dashed #7d531a;
+  padding:.25rem .22rem;color:#193e38;font:inherit;margin:0
+}
+.reading-book .ink-quote[aria-pressed=true] {background:#f6da8e;box-shadow:inset 0 -3px #8f4728}
+.reading-book .ink-kept::after {content:" ✓";font-weight:bold;color:#1b533b}
+.ink-passage .audio-playback-control {display:block;margin:.45rem 0 0;padding:.4rem .8rem;font-size:.81rem}
+.reading-book .ink-slip,.reading-book .ink-cutting {
+  padding:1.1rem;background:#fff9e9;border:1px solid var(--rule);box-shadow:1px 3px 7px #56230218;
+  margin:.6rem 0 1rem;position:relative
+}
+.reading-book .ink-slip {position:sticky;top:.3rem;border-top:4px double var(--sepia)}
+.reading-book .ink-slip .ink-help:not(:empty) {border-top:1px solid var(--rule);padding-top:.75rem;margin-top:.85rem}
+.ink-photo {margin:1.55rem .6rem .5rem;background:#fffdf4;padding:.6rem;box-shadow:0 2px 6px #37220a55;transform:rotate(-2deg)}
+.ink-photo img {width:100%;height:auto;max-height:24vh;object-fit:cover;display:block}
+.ink-photo figcaption {text-align:center;font-style:italic;color:#615033;margin-top:.4rem}
+.reading-book .ink-primary {background:#224941;color:#fff7e2;border-color:#224941}
+.reading-book label {display:block;font-weight:600;margin-bottom:.65rem}
+.reading-book :is(textarea,select) {display:block;width:100%;margin:.22rem 0;color:#183739}
+.reading-book textarea {
+  resize:vertical;min-height:3.7rem;border:1px solid #9a805a;border-radius:2px;padding:.3rem .6rem;
+  background:repeating-linear-gradient(#fffaea 0 calc(1.6em - 1px),#b1b898 calc(1.6em - 1px) 1.6em);
+  background-origin:content-box;font:italic 1.06rem/1.6 Georgia,serif
+}
+.reading-book summary {color:#54381e;font-weight:bold}
+.reading-book .ink-board {
+  background:repeating-linear-gradient(86deg,#38210e15 0 1px,transparent 1px 6px),#65452f;
+  border:5px double #b7945c;padding:1.25rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.7rem;margin:1rem 0
+}
+.ink-board .ink-cutting {margin:0;padding-top:1.55rem;box-shadow:1px 3px 5px #1f120777}
+.ink-board .ink-cutting:first-child {grid-column:1/-1;background:#faeaba}
+.ink-board .ink-cutting::before {
+  content:"";position:absolute;top:6px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;
+  box-shadow:0 1px 2px #321a12;background:radial-gradient(circle at 30% 30%,#f3d09a,#815225)
+}
+.ink-board .ink-linked::after {content:"";position:absolute;left:50%;bottom:100%;width:2px;height:1.75rem;background:#d58461}
+.reading-book .ink-paper :focus-visible {outline:3px solid #15565a;outline-offset:2px}
+html:has(.reading-book[open]) {overflow:hidden}
+.ch03-production .ink-entry {display:block;margin:.8rem 0;border-color:var(--gold);color:var(--paper);font:1.05rem Georgia,serif;padding:.8rem 1.15rem}
+@media(max-width:720px) {
+  .ink-photo {display:none}
+  .reading-book {width:calc(100vw - 10px);height:97dvh;max-height:97dvh;max-width:none}
+  .reading-book .ink-spread,.reading-book .ink-board {grid-template-columns:minmax(0,1fr);gap:1rem}
+  .reading-book .ink-board {padding:.65rem;gap:1.7rem}
+  .ink-spread>section+section {border:0;padding:0}
+  .reading-book .ink-slip {position:static}
+  .reading-book :is(.ink-head,.ink-foot) {padding:.5rem .75rem}
+  .reading-book nav {padding:0 .45rem;gap:2px}
+  .reading-book nav button {padding:.25rem .38rem;font-size:.8rem;flex:auto}
+  .reading-book .ink-paper {padding:1rem}
+}
+@media(max-height:500px) {
+  .reading-book .ink-head .ink-label {display:none}
+  .reading-book .ink-head {padding-block:0}
+  .reading-book .ink-slip {position:static}
+}

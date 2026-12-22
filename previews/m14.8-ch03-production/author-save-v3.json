@@ -1,0 +1,32 @@
+{
+  "format": "baker-street-save",
+  "version": 3,
+  "caseId": "case.speckled-band",
+  "activeChapterId": "ch02",
+  "teacherMode": true,
+  "chapters": {
+    "ch01": {
+      "sceneId": "ch01.closing",
+      "approach": "",
+      "clues": ["ticket", "mud", "fear", "family", "sister", "whistle", "lastwords"],
+      "interviews": ["family", "sister", "whistle"],
+      "answer": "correct",
+      "feedback": "",
+      "choices": {},
+      "completed": true
+    },
+    "ch02": {
+      "sceneId": "ch02.s06.journey-begins",
+      "approach": "",
+      "clues": ["helen-wrist-marks", "roylott-threat", "bent-poker", "marriage-income"],
+      "interviews": [],
+      "answer": null,
+      "feedback": "",
+      "choices": {
+        "answer.4": "ch02.s05.answer.motive-not-proof",
+        "ch02.s06.next-question": "ch02.s06.choice.what-can-we-see"
+      },
+      "completed": true
+    }
+  }
+}

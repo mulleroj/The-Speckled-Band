@@ -17,7 +17,7 @@ async function open(contextOptions={}) {
     if(url.pathname==='/'||url.pathname==='/index.html') return route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:fs.readFileSync(path.join(root,'index.html'),'utf8')});
     const file=path.resolve(root,`.${decodeURIComponent(url.pathname)}`);
     if(!file.startsWith(root+path.sep)||!fs.existsSync(file)) return route.fulfill({status:404,body:'Not found'});
-    const contentType=file.endsWith('.js')?'text/javascript; charset=utf-8':file.endsWith('.png')?'image/png':'application/octet-stream';
+    const contentType=file.endsWith('.js')?'text/javascript; charset=utf-8':file.endsWith('.json')?'application/json; charset=utf-8':file.endsWith('.png')?'image/png':'application/octet-stream';
     return route.fulfill({status:200,contentType,body:fs.readFileSync(file)});
   });
   const page=await context.newPage();
@@ -44,6 +44,52 @@ async function completeChapterTwo(page, responseName) {
   await page.getByRole('button',{name:/What can we observe for ourselves/}).click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('baker-street-save:v2:case.speckled-band')).chapters.ch02.completed),true);
 }
+
+test('Chapter II selected audio plays only on request and stops when the scene rerenders', async () => {
+  const {context,page}=await open();
+  try {
+    await page.addInitScript(()=>{
+      window.audioEvents=[];
+      window.Audio=class {
+        constructor(src){this.src=src;this.dataset={};this.paused=true;this.onended=null;this.onerror=null;this.onpause=null;window.audioEvents.push({event:'create',src});}
+        play(){this.paused=false;window.audioEvents.push({event:'play',src:this.src});return Promise.resolve();}
+        pause(){this.paused=true;window.audioEvents.push({event:'pause',src:this.src});}
+        removeAttribute(name){if(name==='src')this.src='';}
+        load(){window.audioEvents.push({event:'release',src:this.src});}
+      };
+    });
+    await page.reload();
+    const play=page.getByRole('button',{name:/Play audio:/}).first();
+    assert.ok(await play.count());
+    const initial=await page.evaluate(()=>window.audioEvents);
+    assert.deepEqual(initial,[],'audio does not autoplay');
+    await play.click();
+    const events=await page.evaluate(()=>window.audioEvents);
+    assert.ok(events.some(item=>item.event==='play'));
+    assert.match(events.find(item=>item.event==='create').src,/^\/assets\/audio\/case01\/ch02\/story\//);
+    const nextPlay=page.getByRole('button',{name:/Play audio:/}).nth(1);
+    await nextPlay.click();
+    const switched=await page.evaluate(()=>window.audioEvents);
+    assert.equal(switched.filter(item=>item.event==='play').length,2);
+    assert.ok(switched.filter(item=>item.event==='pause').length>=1,'starting another line stops the active one');
+    await page.getByRole('button',{name:/You may take your time/}).click();
+    const stopped=await page.evaluate(()=>window.audioEvents);
+    assert.ok(stopped.some(item=>item.event==='pause'),'rerender stops the active audio');
+    assert.ok(stopped.some(item=>item.event==='release'),'rerender releases the audio source');
+  } finally { await context.close(); }
+});
+
+test('Chapter II remains readable when browser audio playback is unavailable', async () => {
+  const {context,page}=await open();
+  try {
+    await page.addInitScript(()=>{window.Audio=class {constructor(src){this.src=src;this.dataset={};this.paused=true;}play(){return Promise.reject(new Error('audio unavailable'));}pause(){}removeAttribute(){}load(){}};});
+    await page.reload();
+    const firstText=await page.locator('#storyCopy > p').first().evaluate(node=>node.firstChild.textContent);
+    await page.getByRole('button',{name:/Play audio:/}).first().click();
+    assert.match(await page.getByRole('status').innerText(),/text remains available/i);
+    assert.equal(await page.locator('#storyCopy > p').first().evaluate(node=>node.firstChild.textContent),firstText);
+  } finally { await context.close(); }
+});
 
 test('complete Chapter II browser path: six scenes, retries, four clues, Case File, reload and responsive layout', async () => {
   const {context,page}=await open({viewport:{width:390,height:844},reducedMotion:'reduce'});
@@ -78,7 +124,15 @@ test('complete Chapter II browser path: six scenes, retries, four clues, Case Fi
     await page.getByRole('button',{name:/Continue/}).click();
     assert.match(await page.locator('#panelTitle').textContent(),/A Difficult Puzzle/);
     await page.getByRole('button',{name:/The whistle caused Julia/}).click();
+    const note=page.locator('#teacherNote');
+    assert.doesNotMatch(await note.textContent(),/C is the careful/);
+    await note.getByRole('button',{name:'Show teaching notes'}).click();
+    assert.match(await note.innerText(),/C is the careful/);
+    await note.getByRole('button',{name:'Hide teaching notes'}).click();
+    assert.doesNotMatch(await note.textContent(),/C is the careful/);
     await page.reload();
+    await page.locator('#panelTitle').waitFor();
+    assert.doesNotMatch(await note.textContent(),/C is the careful/);
     assert.match(await page.locator('#panelTitle').textContent(),/A Difficult Puzzle/);
     assert.equal(await page.locator('#badge').textContent(),'1');
     assert.match(await page.locator('#feedback').textContent(),/has not shown a cause/);
@@ -164,7 +218,7 @@ test('all six approved Chapter II illustrations use the shared stage at requeste
         else if(index===2){await page.getByRole('button',{name:/Say nothing/}).click();await page.getByRole('button',{name:/After Roylott leaves/}).click();}
         else if(index===3){await page.getByRole('button',{name:/Roylott bent the poker here/}).click();await page.getByRole('button',{name:/Wait for Holmes/}).click();}
         else if(index===4){await page.getByRole('button',{name:/A daughter’s marriage could reduce the income/}).click();await page.getByRole('button',{name:/Continue/}).click();}
-        if(index===5&&viewport.width===1440){const output=path.join(root,'artifacts','m06.3-visual-integration','s06-overlay-audit-1440x900.png');fs.mkdirSync(path.dirname(output),{recursive:true});await page.screenshot({path:output});}
+        if(index===5&&viewport.width===1440){const output=path.join(process.env.CASE_SCREENSHOTS || path.join(root,'artifacts','m06.3-visual-integration'),'s06-overlay-audit-1440x900.png');fs.mkdirSync(path.dirname(output),{recursive:true});await page.screenshot({path:output});}
       }
       assert.deepEqual(errors,[],'no uncaught browser errors');
     }finally{await context.close();}
@@ -185,6 +239,14 @@ test('Chapter II overlay typography and spacing match the Chapter I shared stage
         const selectors=['.scene-top','#stageIndex','.clock','.scene-heading','.scene-heading .eyebrow','#stageTitle','#stageSubtitle'];
         return selectors.map(selector=>{const node=document.querySelector(selector),style=getComputedStyle(node);return [selector,...['display','position','flexDirection','gap','fontFamily','fontSize','fontWeight','letterSpacing','lineHeight','marginTop','marginBottom','paddingTop','paddingRight','paddingBottom','paddingLeft','color','textShadow'].map(key=>style[key])];});
       });
+      if(viewport.width<=930){
+        // Chapter II already has the exact same title and scene number below its illustration.
+        for(const selector of ['#stageTitle','#stageIndex']){
+          const row=chapterOneStyle.find(([name])=>name===selector);
+          assert.notEqual(row[1],'none');
+          row[1]='none';
+        }
+      }
       assert.deepEqual(chapterTwoStyle,chapterOneStyle,`Chapter II stage overlay uses the same visual rules at ${viewport.width}px`);
     }finally{await context.close();}
   }
@@ -246,7 +308,7 @@ test('Chapter I to Chapter II preserves history and completes the full second ch
     await page.getByRole('button',{name:/Did Julia notice anything unusual/}).click();
     await page.getByRole('button',{name:/Tell us about Stoke Moran/}).click();
     await page.getByRole('button',{name:/What happened to your sister/}).click();
-    await page.getByRole('button',{name:/Listen to Julia’s last words/}).click();
+    await page.getByRole('button',{name:/What did Julia say\?/}).click();
     await page.getByRole('button',{name:/Review Watson’s Case File/}).click();
     await page.getByRole('tab',{name:'Evidence Board'}).click();
     assert.equal(await page.locator('#evidenceBoard [data-evidence-id]').count(),6);

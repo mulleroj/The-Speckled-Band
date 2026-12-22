@@ -71,7 +71,7 @@ test('Chapter III exports exactly six ordered scene contracts without registerin
   assert.deepEqual(expectedSceneIds.map(id => chapterThree.scenes[id].next), [...expectedSceneIds.slice(1), null]);
   assert.equal(chapterThree.entrySceneId, expectedSceneIds[0]);
   assert.equal(chapterThree.scenes[expectedSceneIds.at(-1)].completeChapter, true);
-  assert.equal(caseManifest.chapters.find(item => item.id === 'ch03').status, 'planned');
+  assert.equal(caseManifest.chapters.find(item => item.id === 'ch03').status, 'linked');
   assert.deepEqual(caseManifest.chapters.find(item => item.id === 'ch03').sceneIds, []);
   assert.ok(expectedSceneIds.every(id => !sceneRegistry[id] && !caseManifest.sceneIds.includes(id)));
 });
@@ -133,7 +133,8 @@ test('the seven evidence records and grant events match the approved evidence pl
     assert.ok(event.sourceBlockId.startsWith('ch03.'));
     assert.ok(!Object.hasOwn(event, 'hotspotId'));
     assert.ok(!Object.hasOwn(event, 'choiceId'));
-    assert.equal(evidenceRegistry[id], undefined, 'Chapter III records must remain outside the active evidence registry');
+    assert.equal(evidenceRegistry[id]?.description, evidence.description, 'production registry preserves neutral copy');
+    assert.equal(evidenceRegistry[id]?.revealWhen, event.id, 'production registry binds the locked source event');
   }
   assert.deepEqual(chapterThree.evidenceContracts['room-order-report'].sourceClassifications, ['helen-testimony']);
   assert.deepEqual(chapterThree.evidenceContracts['julia-room-shutters'].sourceClassifications, ['holmes-test']);
@@ -175,19 +176,27 @@ test('the six narrative illustrations and three investigation masters match thei
   assert.match(visualPlan, /no approved Leatherhead\/Surrey master/i);
 });
 
-test('Chapter III data has no runtime grants and leaves Chapters I–II, navigation, and save v3 unchanged', async () => {
+test('Chapter III uses the linked route and keeps its separate state contracts', async () => {
   const { chapterThree, caseManifest, sceneRegistry, evidenceRegistry, chapterOne, chapterTwo } = await modules();
   const registrySource = fs.readFileSync('src/content/scene-registry.js', 'utf8');
   const engineSource = fs.readFileSync('src/engine/state.js', 'utf8');
   const mainSource = fs.readFileSync('src/main.js', 'utf8');
   assert.doesNotMatch(registrySource, /ch03/);
-  assert.doesNotMatch(engineSource, /ch03/);
-  assert.doesNotMatch(mainSource, /ch03/);
+  assert.match(engineSource, /persistChapterThreeCheckpoint/);
+  assert.match(engineSource, /validateChapterThreeCheckpoint/);
+  assert.doesNotMatch(engineSource, /evidenceRegistry\s*\[[^\]]*ch03/);
+  const dispatcherSource = fs.readFileSync('src/engine/ch03-evidence.js', 'utf8');
+  const previewSource = fs.readFileSync('src/view/ch03-view.js', 'utf8');
+  assert.match(dispatcherSource, /acquireEvidence/);
+  assert.doesNotMatch(previewSource, /ch03-evidence|dispatchChapterThreeEvidence/);
+  assert.match(mainSource, /devProduction/);
+  assert.match(mainSource, /\['localhost','127\.0\.0\.1','\[::1\]'\]/);
+  assert.match(mainSource, /stored\.chapters\?\.ch02\?\.completed === true/);
   assert.deepEqual(Object.keys(chapterOne.scenes), ['ch01.entry', 'ch01.awakening', 'ch01.observations', 'ch01.deduction', 'ch01.testimony', 'ch01.closing']);
   assert.deepEqual(chapterTwo.sceneIds, ['ch02.s01.hidden-bruises', 'ch02.s02.difficult-puzzle', 'ch02.s03.unwelcome-visitor', 'ch02.s04.bent-poker', 'ch02.s05.price-of-marriage', 'ch02.s06.journey-begins']);
-  assert.equal(caseManifest.chapters.find(item => item.id === 'ch03').status, 'planned');
+  assert.equal(caseManifest.chapters.find(item => item.id === 'ch03').status, 'linked');
   assert.ok(Object.keys(sceneRegistry).every(id => !id.startsWith('ch03.')));
-  assert.ok(Object.values(evidenceRegistry).every(item => item.chapterId !== 'ch03'));
+  assert.deepEqual(Object.keys(evidenceRegistry).filter(id => evidenceRegistry[id].chapterId === 'ch03'), Object.keys(expectedEvidence));
   assert.deepEqual(Object.keys(chapterThree.evidenceContracts), Object.keys(expectedEvidence));
   assert.doesNotMatch(fs.readFileSync('src/content/ch03.js', 'utf8'), /acquireEvidence|persistGame|localStorage/);
   assert.equal(fs.readFileSync('src/engine/state.js', 'utf8').includes("version:3"), true);
@@ -200,7 +209,7 @@ test('the public state API cannot start Chapter III or change isolated progress'
 
   const started = startChapter('ch03', isolatedState.chapters);
 
-  assert.equal(started, null, 'planned Chapter III must not return an active game state');
+  assert.equal(started, null, 'linked Chapter III must not return an active game state');
   assert.deepEqual(isolatedState, beforeAttempt, 'a rejected start must leave the isolated state untouched');
   assert.equal(isolatedState.chapterId, 'ch01');
   assert.equal(isolatedState.sceneId, 'ch01.entry', 'the active scene must not move to Chapter III S01');

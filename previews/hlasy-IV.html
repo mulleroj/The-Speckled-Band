@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hlasové zkoušky · The Night Watch</title>
+<style>
+*{box-sizing:border-box}body{background:#102224;color:#f8ecd5;font:1rem/1.5 system-ui;max-width:62rem;margin:2rem auto;padding:0 1rem}
+h1,h2,blockquote{font-family:Georgia,serif;font-weight:400;margin:.3rem 0 1rem}h1{font-size:clamp(2rem,5vw,3rem)}
+small,summary,label,output{color:#eacd90}section{border-top:1px solid #806d4d;margin-top:1.75rem;padding-top:1rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
+article{background:#1b3335;padding:1rem;min-width:0}blockquote{font-size:1.18rem}
+audio,input{display:block;width:100%;margin:.8rem 0}code{overflow-wrap:anywhere}button,input::file-selector-button{border:0;background:#f2d69d;color:#193134;border-radius:4px;padding:.7rem;cursor:pointer;font:inherit;min-height:44px}
+button,input,summary{margin:.5rem 0}output{display:block;font-size:.92rem}details{margin:.8rem 0}summary{cursor:pointer}
+nav{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+nav span{font-size:.9rem;color:#cbd9d1}
+.take{display:flex;justify-content:space-between;align-items:center;gap:.45rem;flex-wrap:wrap;color:#eacd90}
+a{color:#eacd90;font-size:.9rem;text-underline-offset:.2rem}
+.take strong{color:#ffebc5}article{border-radius:5px}
+button.listen{width:100%;margin-bottom:0}
+button:focus-visible,select:focus-visible,audio:focus-visible,a:focus-visible{outline:3px solid #efcd87;outline-offset:3px}
+select{font:inherit;padding:.45rem;border:1px solid #907857;color:#f8ecd5;background:#162c2e;border-radius:4px;min-height:44px}
+.pick{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin-top:.85rem}
+#now{display:block;color:#ffdf92;min-height:1.55rem}
+@media(min-width:730px){.row{grid-template-columns:1fr 1.15fr}}
+</style>
+<main>
+<small>THE BAKER STREET CASES &nbsp; / &nbsp; KAPITOLA IV</small>
+<h1>Hlasové zkoušky</h1>
+<p>Porovnej původní hlasy z kapitoly III s dvojicemi A a B z kapitoly IV. Každou ukázku si můžeš pustit zvlášť nebo v sérii.</p>
+<p>ElevenLabs · Eleven v3 · 3 repliky · 6 nahrávek</p>
+<nav><button id="all">Přehrát všech šest</button><button id="stop">Zastavit</button>
+<span>Výběr se ukládá jen v tomto prohlížeči. Hra zůstává beze změny.</span></nav>
+<output id="now" aria-live="polite"></output>
+<p>Do hry byly vybrány varianty A · A · B. <a href="/?chapter=ch04&amp;devProduction=ch04&amp;rehearsal=1&amp;listen=confirmed">Poslechnout ve hře</a></p>
+<p><strong id="summary"></strong> &nbsp; <a href="/?chapter=ch04&amp;devProduction=ch04&amp;rehearsal=1&amp;listen=1">Přehrát výběr v první scéně IV →</a></p>
+</main>
+<script>
+const data=[
+  {
+    "audio_moment_id": "ch04.s01.narrator.01",
+    "chapter_id": "ch04",
+    "scene_id": "ch04.s01",
+    "pilot": true,
+    "source_speaker": "Narrator",
+    "voice_name": "Joshua",
+    "elevenlabs_voice_id": "XcewRAiLXNhG1QTvdTFl",
+    "model_id": "eleven_v3",
+    "source_text": "I stood at our upstairs window. Across the road, Dr Roylott was shouting at the boy who drove his carriage. The boy could hardly open the heavy gate.",
+    "tts_input_text": "I stood at our upstairs window. Across the road, Dr Roylott was shouting at the boy who drove his carriage. The boy could hardly open the heavy gate.",
+    "tts_input_character_count": 149,
+    "proposed_mp3_filename": "ch04.s01.narrator.01.mp3",
+    "reference": {
+      "audioMomentId": "ch03.s06.narration.crown",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s06.before-nightfall",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes and I found a bedroom and sitting room at the Crown. From an upper window we could see the gate and the occupied wing of Stoke Moran.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s06.narration.crown.mp3"
+    }
+  },
+  {
+    "audio_moment_id": "ch04.s01.holmes.03",
+    "chapter_id": "ch04",
+    "scene_id": "ch04.s01",
+    "pilot": true,
+    "source_speaker": "Holmes",
+    "voice_name": "James",
+    "elevenlabs_voice_id": "lUTamkMw7gOzZbFIwmq4",
+    "model_id": "eleven_v3",
+    "source_text": "“Watson, there is real danger tonight. I have doubts about taking you with me.”",
+    "tts_input_text": "Watson, there is real danger tonight. I have doubts about taking you with me.",
+    "tts_input_character_count": 77,
+    "proposed_mp3_filename": "ch04.s01.holmes.03.mp3",
+    "reference": {
+      "audioMomentId": "ch03.s06.holmes.advice",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s06.before-nightfall",
+      "speaker": "HOLMES",
+      "text": "“It is very important that you follow my advice. This matter is serious.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s06.holmes.advice.mp3"
+    }
+  },
+  {
+    "audio_moment_id": "ch04.s01.watson.04",
+    "chapter_id": "ch04",
+    "scene_id": "ch04.s01",
+    "pilot": true,
+    "source_speaker": "Watson",
+    "voice_name": "Joshua",
+    "elevenlabs_voice_id": "XcewRAiLXNhG1QTvdTFl",
+    "model_id": "eleven_v3",
+    "source_text": "“Can I help?”",
+    "tts_input_text": "Can I help?",
+    "tts_input_character_count": 11,
+    "proposed_mp3_filename": "ch04.s01.watson.04.mp3",
+    "reference": {
+      "audioMomentId": "ch03.s05.watson.lash-answer",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "WATSON",
+      "text": "“It is an ordinary lash. But I do not know why it is tied.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.watson.lash-answer.mp3"
+    }
+  }
+];
+let active;
+const queue=[];
+const clips=[];
+function updateSummary(){
+  const values=Array.from(document.querySelectorAll('.pick select'),select=>select.value);
+  const names=['Watson vypravěč','Holmes','Watson dialog'];
+  document.querySelector('#summary').textContent=values.map((v,i)=>names[i]+' '+v).join(' · ');
+}
+const now=document.querySelector('#now');
+function stop(){
+  queue.length=0;
+  if(active){active.pause();active.currentTime=0;}
+  active=null;
+  now.textContent='';
+}
+function next(){
+  const clip=queue.shift();
+  if(!clip){now.textContent='Konec poslechu';return;}
+  active=clip;
+  clip.currentTime=0;
+  clip.play().catch(()=>{if(active===clip){stop();now.textContent='Ukázku zkus přehrát ručně.';}});
+}
+function listen(items){
+  stop();
+  queue.push(...items);
+  next();
+}
+document.querySelector('#stop').onclick=stop;
+document.querySelector('#all').onclick=()=>listen(clips);
+function add(parent,tag,text=''){
+  const node=document.createElement(tag);
+  node.textContent=text;
+  parent.append(node);
+  return node;
+}
+function audio(parent,label){
+  const element=add(parent,'audio');
+  element.controls=true;
+  element.preload='none';
+  element.setAttribute('aria-label',label);
+  element.onplay=()=>{
+    if(active!==element){
+      queue.length=0;
+      if(active)active.pause();
+      active=element;
+    }
+    now.textContent=label;
+  };
+  element.onended=()=>{if(active===element)next();};
+  element.onerror=()=>{if(active===element){queue.length=0;now.textContent='Nahrávku se nepodařilo načíst.';}};
+  return element;
+}
+for(const [i,row] of data.entries()){
+  const section=add(document.querySelector('main'),'section');
+  const role=['Watson · vyprávění','Holmes','Watson · dialog'][i];
+  add(section,'h2',(i+1)+' · '+role+' / '+row.voice_name);
+  const group=add(section,'div');
+  group.className='row';
+  const ref=add(group,'article');
+  add(ref,'small','III · PŮVODNÍ NAHRÁVKA');
+  add(ref,'blockquote',row.reference.text).lang='en';
+  const reference=audio(ref,'III · '+role);
+  reference.src='..'+row.reference.audioPath;
+  const detail=add(ref,'details');
+  add(detail,'summary','ID hlasu pro ElevenLabs');
+  add(detail,'code',row.elevenlabs_voice_id);
+  const target=add(group,'article');
+  add(target,'small','IV · ZKOUŠKA · '+row.tts_input_character_count+' ZNAKŮ');
+  add(target,'blockquote',row.tts_input_text).lang='en';
+  const pair=[];
+  for(const variant of ['A','B']){
+    const head=add(target,'div');
+    head.className='take';
+    add(head,'strong','Varianta '+variant);
+    const link=add(head,'a','Stáhnout MP3');
+    const filename=row.audio_moment_id+'__'+variant+'.mp3';
+    link.href='../artifacts/m17-1-voice-pilot/'+filename;
+    link.download=filename;
+    const player=audio(target,'IV · '+role+' · '+variant);
+    player.src=link.href;
+    clips.push(player);
+    pair.push(player);
+  }
+  const listenAll=add(ref,'button','Přehrát III → A → B');
+  listenAll.className='listen';
+  listenAll.setAttribute('aria-label','Přehrát III, A a B · '+role);
+  listenAll.onclick=()=>listen([reference,...pair]);
+  const pick=add(target,'label','Můj výběr');
+  pick.className='pick';
+  const select=add(pick,'select');
+  const key='m17-pilot-'+row.audio_moment_id;
+  for(const text of ['Nerozhodnuto','A','B','Ani jedna'])add(select,'option',text);
+  try{
+    const choice=localStorage.getItem(key);
+    if(choice)select.value=choice;
+  }catch{}
+  updateSummary();
+  select.onchange=()=>{
+    updateSummary();
+    try{localStorage.setItem(key,select.value);}
+    catch{now.textContent='Volba zůstane jen na této stránce. Ve scéně se neprojeví.';}
+  };
+  const more=add(target,'details');
+  add(more,'summary','Text a vlastní srovnávací soubor');
+  const copy=add(more,'button','Kopírovat text');
+  const info=add(more,'output');
+  copy.onclick=async()=>{
+    try{await navigator.clipboard.writeText(row.tts_input_text);info.textContent='Text zkopírován.';}
+    catch{info.textContent='Označ a zkopíruj anglickou větu výše.';}
+  };
+  add(more,'p',row.proposed_mp3_filename).style.overflowWrap='anywhere';
+  const input=add(add(more,'label','Poslechnout místní zkoušku'),'input');
+  input.type='file';input.accept='audio/*';
+  const local=audio(more,'Vlastní soubor · '+role);
+  local.hidden=true;
+  input.onchange=()=>{
+    if(!input.files.length)return;
+    local.pause();
+    if(local.src)URL.revokeObjectURL(local.src);
+    local.src=URL.createObjectURL(input.files[0]);
+    local.hidden=false;
+  };
+}
+</script>
+</html>

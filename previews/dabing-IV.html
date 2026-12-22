@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dabing IV · The Night Watch</title>
+<link rel="stylesheet" href="./dabing.css">
+<main>
+<header>
+<small>THE BAKER STREET CASES &nbsp; / &nbsp; DABING IV</small>
+<h1 lang="en">The Night Watch</h1>
+<p>Vyber ze dvou verzí u 27 replik. Při poslechu zazní tvoje volby, u nerozhodnutých moje doporučení. Volba X repliku přeskočí. V úvodu uslyšíš i tři už vybrané hlasy.</p>
+<a href="/?chapter=ch04&amp;devProduction=ch04&amp;rehearsal=1&amp;listen=review">Vyzkoušet místní volby ve hře ↗</a>
+<p><a href="/?chapter=ch04&amp;devProduction=ch04&amp;rehearsal=1&amp;listen=confirmed">Otevřít schválenou verzi ve hře ↗</a></p>
+</header>
+<p id="notice" role="alert"></p>
+<div id="workspace" hidden>
+<nav class="row" aria-label="Výběr scény">
+<select id="scene" aria-label="Scéna"></select>
+<button id="next">Další bez volby ↓</button>
+<span id="progress" role="status"></span>
+</nav>
+<progress id="meter" aria-label="Vybrané repliky" value="0" max="27"></progress>
+<div class="row">
+<button id="confirmed" class="primary" hidden>▶ Schválená kapitola</button>
+<button id="listen">▶ Scéna</button>
+<button id="all">▶ Celý náhled</button>
+<button id="stop" disabled>Zastavit</button>
+</div>
+<div id="status" role="status"></div>
+<section id="cards" aria-label="Repliky"></section>
+<div class="row between">
+<button id="prev">← Zpět</button>
+<button id="forward">Další scéna →</button>
+<a href="#share">Kód výběru ↓</a>
+</div>
+<aside id="share">
+<h2>Tvůj výběr</h2>
+<p>Volby zůstávají v tomto prohlížeči. Pomlčka znamená, že ještě váháš. Až budeš hotová, zkopíruj kód a pošli mi ho do chatu.</p>
+<div class="row">
+<input id="code" readonly aria-label="Kód výběru">
+<button class="primary" id="copy">Kopírovat kód</button>
+</div>
+<p id="copyStatus" role="status"></p>
+<button id="fill">Doplnit doporučení do prázdných voleb</button>
+</aside>
+</div>
+</main>
+<script type="module" src="./dabing-IV.js"></script>
+</html>

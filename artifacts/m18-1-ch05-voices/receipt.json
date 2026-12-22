@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-21T16:13:30.880Z",
+  "flow_id": "13rSuBXfQyuQpXtJN8q8",
+  "credits": 1980.8019,
+  "counterBefore": 2334,
+  "counterAfter": 4302,
+  "batches": [
+    8,
+    12,
+    12,
+    14
+  ],
+  "failed": 0,
+  "paidRetries": 0
+}

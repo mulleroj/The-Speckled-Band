@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Poslech kapitoly II · The Baker Street Cases</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:62rem;background:#101c1d;color:#f6f0dc;font:1rem/1.5 system-ui,sans-serif;padding:1rem}
+h1,h2,blockquote{font-family:Georgia,serif;font-weight:400}
+h1,h2,strong{color:#eac486}
+h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15}
+header{margin:2rem 0} header p{max-width:66ch}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem;background:#101c1df7;position:sticky;top:0;padding:.75rem 0;border-block:1px solid #596454;z-index:1}
+article{background:#1b2c2d;border:1px solid #40514d;margin:1rem 0;padding:1.1rem;scroll-margin-top:9rem}
+article.done{border-left:4px solid #b8d6a8}
+blockquote{font-size:1.22rem;margin:1rem 0;padding-left:1rem;border-left:2px solid #d7ae6b}
+audio{width:100%;display:block}
+label{display:grid;gap:.25rem;font-size:.88rem;color:#ddd5be}
+div{display:grid;grid-template-columns:1fr 2fr;gap:1rem;margin-top:1rem}
+select,input,button{min-width:0;max-width:100%;padding:.7rem;font:inherit;color:inherit;background:#101c1d;border:1px solid #92a398;border-radius:4px}
+button{color:#11211f;background:#e6c084;font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid #f4cd83;outline-offset:3px}
+@media(max-width:620px){div{grid-template-columns:1fr}nav{position:static}}
+</style>
+<header><strong>THE BAKER STREET CASES &nbsp; / &nbsp; 01</strong>
+<h1>Poslech kapitoly II</h1>
+<p>U těchto 35 nahrávek už je vybraná varianta. Při poslechu porovnejte text, hlas postavy, výslovnost a tempo. Případnou chybu upřesněte v poznámce. Větvené odpovědi se v jedné hře nemusí ozvat všechny.</p>
+<p>Před zavřením stránky stáhněte výsledky. Formulář nic neodesílá, nemění stav nahrávek v projektu a po obnovení stránky se vyprázdní.</p></header>
+<nav><strong id="progress" role="status"></strong><button id="next">Další nezkontrolovaná</button><button id="export">Stáhnout výsledky JSON</button></nav>
+<main></main>
+<script>
+const items = [
+  {
+    "id": "ch02.s01.narration.s01Opening.01",
+    "hash": "a2179d4ea8dfaa066c184006b77d8f8bfcc6328bb93837ff03c8bccd2dfec0d7",
+    "text": "The fire had burned low. Miss Stoner sat very still, one gloved hand resting on the chair. Holmes watched her with the quiet attention he gave to a difficult detail. As she moved, the lace at her wrist slipped back.",
+    "speaker": "Watson (narrator)",
+    "path": "assets/audio/case01/ch02/story/ch02.s01.narration.s01Opening.01.mp3",
+    "scene": "Scene 1 · The Hidden Bruises"
+  },
+  {
+    "id": "ch02.s01.holmes.02",
+    "hash": "caecd3c42a6fb0da29d83becd7aa7b10aedd0c410db3e37753ef56a860fcdff0",
+    "text": "Miss Stoner, may I ask you one more question?",
+    "speaker": "HOLMES",
+    "path": "assets/audio/case01/ch02/story/ch02.s01.holmes.02.mp3",
+    "scene": "Scene 1 · The Hidden Bruises"
+  },
+  {
+    "id": "ch02.s01.helen.03",
+    "hash": "03b57d4d6d6c708d5f8fd6bd7c01f7f9f130a42f18656d347ad22dc06688eed6",
+    "text": "Yes, Mr Holmes.",
+    "speaker": "HELEN",
+    "path": "assets/audio/case01/ch02/story/ch02.s01.helen.03.mp3",
+    "scene": "Scene 1 · The Hidden Bruises"
+  },
+  {
+    "id": "ch02.s01.holmes.04",
+    "hash": "1841cc8233de00cfa9e0df6bad6416954471b7cfef29fc04d2bd8681e7135f08",
+    "text": "May I see your wrist?",
+    "speaker": "HOLMES",
+    "path": "assets/audio/case01/ch02/story/ch02.s01.holmes.04.mp3",
+    "scene": "Scene 1 · The Hidden Bruises"
+  },
+  {
+    "id": "ch02.s01.narration.s01Opening.05",
+    "hash": "ff79c3ad5191cedccb1aff0f8c69563a1fb772c61477751801aa207fbc28ba19",
+    "text": "Helen looked at him for a moment. Then she turned her hand. Five dark marks showed against her skin. Holmes did not touch her.",
+    "speaker": "Watson (narrator)",
+    "path": "assets/audio/case01/ch02/story/ch02.s01.narration.s01Opening.05.mp3",
+    "scene": "Scene 1 · The Hidden Bruises"
+  },
+  {
+    "id": "ch02.s01.holmes.06",
+    "hash": "e20e4b8bf2cbdbcaa78295bf5dea824f57d43f0838fe78411dfe77d096a74f9c",
+    "text": "Five marks. They look like the marks of a hand.",
+    "speaker": "HOLMES",
+    "path": "assets/audio/case01/ch02/story/ch02.s01.holmes.06.mp3",
+    "scene": "Scene 1 · The Hidden Bruises"
+  },
+  {
+    "id": "ch02.s01.helen.07",
+    "hash": "10c0ec60f66e4db7d5c8c7d23d6c1a86014391ef0803b181faa2ed42d6560190",
+    "text": "My stepfather has a hard grip. Perhaps he does not know his own strength.",
+    "speaker": "HELEN",
+    "path": "assets/audio/case01/ch02/story/ch02.s01.helen.07.mp3",
+    "scene": "Scene 1 · The Hidden Bruises"
+  },
+  {
+    "id": "ch02.s01.narration.s01Opening.08",
+    "hash": "b16987ec73ffaca88da216b71d7c53ca463da9321115f9ec10d0edd8d23f5c74",
+    "text": "She drew her sleeve back into place. Her voice was quiet, but she did not look away.",
+    "speaker": "Watson (narrator)",
+    "path": "assets/audio/case01/ch02/story/ch02.s01.narration.s01Opening.08.mp3",
+    "scene": "Scene 1 · The Hidden Bruises"
+  },
+  {
+    "id": "ch02.s01.holmes.09",
+    "hash": "500b0721601a0489bda94549f01d708151babd9fa261185ed935268329015dd6",
+    "text": "You need not explain more than you wish.",
+    "speaker": "HOLMES",
+    "path": "assets/audio/case01/ch02/story/ch02.s01.holmes.09.mp3",
+    "scene": "Scene 1 · The Hidden Bruises"
+  },
+  {
+    "id": "ch02.s01.narration.s01Opening.10",
+    "hash": "a767d306f724e396310cf171c6335729585fe63e11deb233b60bc9ca09caba5d",
+    "text": "Holmes let the silence stand for a few seconds. Then he turned back to the matter of the house.",
+    "speaker": "Watson (narrator)",
+    "path": "assets/audio/case01/ch02/story/ch02.s01.narration.s01Opening.10.mp3",
+    "scene": "Scene 1 · The Hidden Bruises"
+  },
+  {
+    "id": "ch02.s01.helen.11",
+    "hash": "dfd46eb5bc7cf85829ecfdd6e4fa7e6f4d4727448093e60e9850b34b0920d5c2",
+    "text": "Perhaps the dates matter. Julia was to marry shortly before she died. I am to marry this spring.",
+    "speaker": "HELEN",
+    "path": "assets/audio/case01/ch02/story/ch02.s01.helen.11.mp3",
+    "scene": "Scene 1 · The Hidden Bruises"
+  },
+  {
+    "id": "ch02.s01.holmes.01",
+    "hash": "f8b926dd0058368af7277d9428e80f89213021eaf4f9c332b47199a9a805b6e3",
+    "text": "Could we see the rooms at Stoke Moran today, while Dr Roylott is away?",
+    "speaker": "HOLMES",
+    "path": "assets/audio/case01/ch02/story/ch02.s01.holmes.01.mp3",
+    "scene": "Scene 1 · The Hidden Bruises"
+  },
+  {
+    "id": "ch02.s01.helen.02",
+    "hash": "89e783f313e5792bf018dd0e1004fb3662ddfd1b1bcae6b73feba729d56c4280",
+    "text": "He said he had business in town. He should be away most of the day. I can meet you at home.",
+    "speaker": "HELEN",
+    "path": "assets/audio/case01/ch02/story/ch02.s01.helen.02.mp3",
+    "scene": "Scene 1 · The Hidden Bruises"
+  },
+  {
+    "id": "ch02.s01.holmes.03",
+    "hash": "3484c35e5d3f07ba5773e936d721946e22de5c1ec9cb7ee82f4d840f134c6e22",
+    "text": "Then Watson and I shall come this afternoon.",
+    "speaker": "HOLMES",
+    "path": "assets/audio/case01/ch02/story/ch02.s01.holmes.03.mp3",
+    "scene": "Scene 1 · The Hidden Bruises"
+  },
+  {
+    "id": "ch02.s01.narration.s01AfterChoice.04",
+    "hash": "e5ae58ab9de1232491733a61181089ff484698cfe861e5ec8de162fdfdfe78d7",
+    "text": "As Helen gathered her veil, I opened my notebook. I paused over the empty page, searching for the right words.",
+    "speaker": "Watson (narrator)",
+    "path": "assets/audio/case01/ch02/story/ch02.s01.narration.s01AfterChoice.04.mp3",
+    "scene": "Scene 1 · The Hidden Bruises"
+  },
+  {
+    "id": "ch02.s01.narration.s01Exit.01",
+    "hash": "1e0adc25f273fe8cda37e34a2dad02342f3b029e069b17ff9671323835234e3a",
+    "text": "Helen covered her face with her veil when she was ready to go. The door closed behind her. Holmes and I were left with a promise to meet—and a house we had not yet seen.",
+    "speaker": "Watson (narrator)",
+    "path": "assets/audio/case01/ch02/story/ch02.s01.narration.s01Exit.01.mp3",
+    "scene": "Scene 1 · The Hidden Bruises"
+  },
+  {
+    "id": "ch02.s02.narration.s02Opening.01",
+    "hash": "238e55681590cf0c50ad0b63c2203b8dff555d2f04919d2172544d5fb8253cb7",
+    "text": "For a little while Holmes said nothing. He stood by the window, looking down at the street. I thought of the low whistle and the strange words Helen had repeated. The marks on her wrist gave me another question, but not an answer.",
+    "speaker": "Watson (narrator)",
+    "path": "assets/audio/case01/ch02/story/ch02.s02.narration.s02Opening.01.mp3",
+    "scene": "Scene 2 · A Difficult Puzzle"
+  },
+  {
+    "id": "ch02.s02.holmes.02",
+    "hash": "7bc3fb89821f5396d72efb93defff089fbb3adc43d93aff2914fcfac9b59fdfc",
+    "text": "What do you make of Helen’s story, Watson?",
+    "speaker": "HOLMES",
+    "path": "assets/audio/case01/ch02/story/ch02.s02.holmes.02.mp3",
+    "scene": "Scene 2 · A Difficult Puzzle"
+  },
+  {
+    "id": "ch02.s02.holmes.01",
+    "hash": "4b6af614139f328a1dc3e451878e401b489604a9d4f9a53b72a45af39dad8dba",
+    "text": "And what of the marks we have just seen?",
+    "speaker": "HOLMES",
+    "path": "assets/audio/case01/ch02/story/ch02.s02.holmes.01.mp3",
+    "scene": "Scene 2 · A Difficult Puzzle"
+  },
+  {
+    "id": "ch02.s02.watson.02",
+    "hash": "73e3b564715bf06101f07066a0c91c86064de549814428e33f3bf25d85eb5cac",
+    "text": "They show that force was used on Helen’s wrist. They do not show what happened in Julia’s room.",
+    "speaker": "WATSON",
+    "path": "assets/audio/case01/ch02/story/ch02.s02.watson.02.mp3",
+    "scene": "Scene 2 · A Difficult Puzzle"
+  },
+  {
+    "id": "ch02.s02.holmes.03",
+    "hash": "3660af28aa721f9f2c81bbba4b92068f4301c1394ed08b07d98b29dfeff6da7f",
+    "text": "A cautious answer, Watson. Let us see whether the house is more helpful than its owner.",
+    "speaker": "HOLMES",
+    "path": "assets/audio/case01/ch02/story/ch02.s02.holmes.03.mp3",
+    "scene": "Scene 2 · A Difficult Puzzle"
+  },
+  {
+    "id": "ch02.s02.narration.s02AfterAttempt.04",
+    "hash": "9d38e4dd138176362a0ad26f1d6a2a78c27dd6ec35668f1bdea569f3f3b8cf76",
+    "text": "Holmes turned from the window. A faint smile crossed his face, then was gone.",
+    "speaker": "Watson (narrator)",
+    "path": "assets/audio/case01/ch02/story/ch02.s02.narration.s02AfterAttempt.04.mp3",
+    "scene": "Scene 2 · A Difficult Puzzle"
+  },
+  {
+    "id": "ch02.s02.holmes.05",
+    "hash": "f6375b7501df9920f999a7679ff62b326058f85818fd2ce442889f2ab1a53a31",
+    "text": "Helen says Roylott is in town today. We should make use of the time.",
+    "speaker": "HOLMES",
+    "path": "assets/audio/case01/ch02/story/ch02.s02.holmes.05.mp3",
+    "scene": "Scene 2 · A Difficult Puzzle"
+  },
+  {
+    "id": "ch02.s03.narration.s03Opening.01",
+    "hash": "fb657d2933a17dca50b40c59197419073f679a77f50996fa5a332a88de6a0f9c",
+    "text": "The door flew open. A huge man filled the doorway, a riding crop swinging from one hand. He looked first at Holmes, then at me. The room seemed smaller with him in it.",
+    "speaker": "Watson (narrator)",
+    "path": "assets/audio/case01/ch02/story/ch02.s03.narration.s03Opening.01.mp3",
+    "scene": "Scene 3 · The Unwelcome Visitor"
+  },
+  {
+    "id": "ch02.s03.roylott.02",
+    "hash": "96f3a5101eee8bbb081d4e2034c0efb5a4d5b02ea841cb81fc41c98b97ab8d15",
+    "text": "Which of you is Holmes?",
+    "speaker": "ROYLOTT",
+    "path": "assets/audio/case01/ch02/story/ch02.s03.roylott.02.mp3",
+    "scene": "Scene 3 · The Unwelcome Visitor"
+  },
+  {
+    "id": "ch02.s03.holmes.03",
+    "hash": "db7e734bcfa72b33035ad191ad0633a3a647720d97b7666de868c8ef1efcb34f",
+    "text": "I am. And you are?",
+    "speaker": "HOLMES",
+    "path": "assets/audio/case01/ch02/story/ch02.s03.holmes.03.mp3",
+    "scene": "Scene 3 · The Unwelcome Visitor"
+  },
+  {
+    "id": "ch02.s03.narration.s03Opening.05",
+    "hash": "592a95252ccf4c50a9caa5e2934e65eeaab5d790af62a0b8ac0dcb310a0c0de9",
+    "text": "Holmes did not rise. His eyes moved once to Roylott’s hands and then back to his face.",
+    "speaker": "Watson (narrator)",
+    "path": "assets/audio/case01/ch02/story/ch02.s03.narration.s03Opening.05.mp3",
+    "scene": "Scene 3 · The Unwelcome Visitor"
+  },
+  {
+    "id": "ch02.s03.holmes.06",
+    "hash": "21c0774ea88cfe249ea6e0efabf25bcba88997fa76fabb3fe3d4c6c1b509f577",
+    "text": "It is a little cold for April, is it not?",
+    "speaker": "HOLMES",
+    "path": "assets/audio/case01/ch02/story/ch02.s03.holmes.06.mp3",
+    "scene": "Scene 3 · The Unwelcome Visitor"
+  },
+  {
+    "id": "ch02.s03.narration.s03Opening.08",
+    "hash": "bcbd147abf8ad2be163d9ff5962e0358619ed2f324e539951ddf48b957b55dc1",
+    "text": "Roylott steps forward and seizes the steel poker by the fire.",
+    "speaker": "Watson (narrator)",
+    "path": "assets/audio/case01/ch02/story/ch02.s03.narration.s03Opening.08.mp3",
+    "scene": "Scene 3 · The Unwelcome Visitor"
+  },
+  {
+    "id": "ch02.s03.roylott.01",
+    "hash": "8a174adc00da32deaf418027ad75191dd13084010b392cf7928899556967e43a",
+    "text": "See what I can do! Keep out of my grip!",
+    "speaker": "ROYLOTT",
+    "path": "assets/audio/case01/ch02/story/ch02.s03.roylott.01.mp3",
+    "scene": "Scene 3 · The Unwelcome Visitor"
+  },
+  {
+    "id": "ch02.s03.narration.s03AfterChoice.02",
+    "hash": "77c8836218927351dfd1b41dc88498e8b70dc697417d7ce72c0f02a2de91a0dc",
+    "text": "He bent the iron with both hands and flung it down. Then he turned and strode from the room. The door shook after him.",
+    "speaker": "Watson (narrator)",
+    "path": "assets/audio/case01/ch02/story/ch02.s03.narration.s03AfterChoice.02.mp3",
+    "scene": "Scene 3 · The Unwelcome Visitor"
+  },
+  {
+    "id": "ch02.s04.holmes.01",
+    "hash": "d5b8cae6b20a9bff168efd17d7eb6b188ac0fe80c0881f32907f5ec98ee00433",
+    "text": "A powerful grip, Watson. It is a warning, and a rude one.",
+    "speaker": "HOLMES",
+    "path": "assets/audio/case01/ch02/story/ch02.s04.holmes.01.mp3",
+    "scene": "Scene 4 · The Bent Poker"
+  },
+  {
+    "id": "ch02.s04.holmes.02",
+    "hash": "8300d33787f2317eb7c64817eaa176e865b341f158a602b4ddd843a5e080e185",
+    "text": "No. We saw what he did here. We did not see what happened to Julia.",
+    "speaker": "HOLMES",
+    "path": "assets/audio/case01/ch02/story/ch02.s04.holmes.02.mp3",
+    "scene": "Scene 4 · The Bent Poker"
+  },
+  {
+    "id": "ch02.s04.holmes.03",
+    "hash": "9d7a0a4b82e780485e50fd568e4db40ebfbf1d43a640faf18f2c2d25d25f1fe4",
+    "text": "A neat demonstration, if one has no better argument.",
+    "speaker": "HOLMES",
+    "path": "assets/audio/case01/ch02/story/ch02.s04.holmes.03.mp3",
+    "scene": "Scene 4 · The Bent Poker"
+  },
+  {
+    "id": "ch02.s04.holmes.05",
+    "hash": "7382c4229eea0ca909b68b6581251ca0461f337e967881a035a28da41c180321",
+    "text": "I only hope our little client will not suffer for coming to us. Roylott has followed her.",
+    "speaker": "HOLMES",
+    "path": "assets/audio/case01/ch02/story/ch02.s04.holmes.05.mp3",
+    "scene": "Scene 4 · The Bent Poker"
+  }
+];
+const root = document.querySelector('main');
+function add(parent,tag,text) {
+  const element=document.createElement(tag);
+  if(text) element.textContent=text;
+  parent.append(element);
+  return element;
+}
+let active;
+const records=items.map((item,i)=>{
+  if(item.scene!==items[i-1]?.scene) add(root,'h2',item.scene).lang='en';
+  const card=add(root,'article');
+  add(card,'strong',String(i+1).padStart(2,'0')+' · '+item.speaker);
+  add(card,'blockquote',item.text).lang='en';
+  const audio=add(card,'audio');
+  audio.controls=true;
+  audio.preload='none';
+  audio.src='../../'+item.path;
+  audio.setAttribute('aria-label','Replika '+(i+1)+' · '+item.speaker);
+  audio.onplay=()=>{ if(active && active!==audio) active.pause(); active=audio; };
+  const fields=add(card,'div');
+  const select=add(add(fields,'label','Výsledek '+(i+1)),'select');
+  for(const name of ['Bez hodnocení','V pořádku','Vyžaduje opravu','Nelze ověřit']) add(select,'option',name);
+  const note=add(add(fields,'label','Poznámka '+(i+1)),'input');
+  select.onchange=update;
+  return {item,card,select,note,audio};
+});
+function update(){
+  const done=records.filter(r=>r.card.classList.toggle('done',r.select.selectedIndex!==0)).length;
+  document.querySelector('#progress').textContent='Vyplněno '+done+' / '+records.length;
+}
+update();
+document.querySelector('#next').onclick=()=>{
+  const record=records.find(r=>!r.select.selectedIndex);
+  if(record){record.audio.focus(); record.card.scrollIntoView({block:'center'});}
+};
+document.querySelector('#export').onclick=()=>{
+  const results=records.map(({item,select,note})=>({audioMomentId:item.id,sha256:item.hash,result:select.value,note:note.value}));
+  const url=URL.createObjectURL(new Blob([JSON.stringify({chapter:'ch02',results},null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=url; link.download='kapitola-II-poslech.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+</script>
+</html>

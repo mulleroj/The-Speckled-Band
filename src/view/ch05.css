@@ -1,0 +1,9 @@
+@import './ch04.css';
+.final-case .night-task label {display:block;margin:1.2rem 0;color:var(--paper)}
+.final-case select {width:100%;min-height:46px;color:var(--white);background:var(--panel);border:1px solid var(--gold);padding:.6rem;font:1rem/1.5 Georgia,serif;white-space:normal;display:block;margin-top:.4rem;border-radius:4px}
+.final-case .night-task ol {padding-left:1.4rem}
+.final-case .night-task ol li {padding-left:.2rem;margin:.5rem 0}
+.final-case .night-task ol li::marker {color:var(--gold)}
+.final-case button:disabled {opacity:.55;cursor:default}
+.final-case .night-task label .instruction {display:block}
+.final-case .night-task .night-note {margin:1rem 0}

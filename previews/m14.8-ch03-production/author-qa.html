@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Chapter III — Author integration QA</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.55 system-ui, sans-serif; background: #102d2a; color: #f5efdf; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: clamp(1rem, 4vw, 2.5rem); }
+    main { max-width: 960px; margin: auto; }
+    h1, h2 { color: #f5df9c; font-weight: 500; }
+    .notice, fieldset { border: 1px solid #bc9a52; border-radius: .35rem; padding: 1rem; }
+    .notice { color: #f5df9c; }
+    fieldset { margin: 1rem 0; }
+    legend { padding: 0 .45rem; color: #f5df9c; font-weight: 700; }
+    label { display: block; margin: .75rem 0 .25rem; font-weight: 600; }
+    select, input, textarea, button { width: 100%; font: inherit; }
+    select, input, textarea { padding: .65rem; border: 1px solid #d1c49f; border-radius: .25rem; color: #fff; background: #173d38; }
+    textarea { min-height: 5rem; resize: vertical; }
+    button { width: auto; display: inline-block; margin: .5rem .5rem .5rem 0; padding: .7rem 1rem; border: 1px solid #bc9a52; border-radius: .25rem; color: #fff; background: #173d38; cursor: pointer; }
+    :focus-visible { outline: 3px solid #f5df9c; outline-offset: 3px; }
+    .small { font-size: .92rem; color: #d8d2c2; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+    @media (max-width: 600px) { body { padding: 1rem; } .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Chapter III — Author integration QA</h1>
+    <p class="notice"><strong>Private local test only.</strong> The launcher opens a dedicated browser profile and seeds a synthetic completed Chapter II save there. The profile cannot read or change your regular game saves. The game and checklist run only on this computer. Chapter III remains planned and is not enabled for players.</p>
+    <p>In the game tab, work through S01–S06 in order. Use the real Play audio controls beside lines. Try a reload partway through S03, S04, and S05, inspect the Case File, and use Restart Chapter III once. A reload should restore the test profile’s progress and evidence. Restart should clear only Chapter III. Export these notes before closing the test browser.</p>
+    <p class="small">This form does not save notes in browser storage and does not send them anywhere. Select “Not reviewed” when a check was not actually completed. Use the problem field to identify the scene, control, line, and approximate moment.</p>
+    <p>Try both replies to Helen in S02 on separate runs. Check that you can hear Watson and Helen after your choice. In S03, match the rooms to the windows after the shutter test. In S04, follow both clues and check Helen’s account. In S05, sort four notes after the last object. Try a hint, a reload, Teacher Mode, the text description and the wider view. In S06, change your question and reload after finishing.</p>
+    <form id="qa-form">
+      <fieldset>
+        <legend>Test details</legend>
+        <div class="grid">
+          <div><label for="author">Author name or initials (optional)</label><input id="author" name="author" autocomplete="name"></div>
+          <div><label for="date">Date</label><input id="date" name="date" type="date" required></div>
+        </div>
+        <label for="overall">Overall impression and decision notes</label><textarea id="overall" name="overall"></textarea>
+      </fieldset>
+      <div id="scenes"></div>
+      <fieldset>
+        <legend>Whole-chapter integration</legend>
+        <div id="whole-checks"></div>
+        <label for="whole-problems">Other problems, with scene and approximate location</label><textarea id="whole-problems" name="wholeProblems"></textarea>
+      </fieldset>
+      <fieldset>
+        <legend>Manual screen reader checklist</legend>
+        <p>Use a screen reader you normally use (for example NVDA with Firefox/Chrome or Narrator with Edge). These checks require a person listening to the screen reader. Do not mark them complete from the automated test results.</p>
+        <div id="screenreader-checks"></div>
+        <label for="screenreader-notes">Screen reader, browser, operating system, and issues</label><textarea id="screenreader-notes" name="screenreaderNotes"></textarea>
+      </fieldset>
+      <button type="submit">Download QA notes as JSON</button>
+      <button type="reset">Clear this checklist</button>
+      <p id="export-status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script>
+    const scenes = [
+      ['S01', 'Arrival at Leatherhead'], ['S02', 'The Old Manor'], ['S03', 'The Three Windows'],
+      ['S04', 'Unusual Details'], ['S05', "Roylott's Room"], ['S06', 'Before Nightfall']
+    ];
+    const statuses = ['Not reviewed', 'Looks right', 'Needs attention', 'Could not check'];
+    const sceneChecks = [
+      ['voice', 'Voice matches the intended speaker'], ['pairing', 'Audio matches the displayed line'],
+      ['pacing', 'Narration pace feels natural'], ['dialogue', 'Dialogue follows naturally'],
+      ['illustration', 'Approved illustration looks right'], ['activity', 'Scene activity works and is understandable'],
+      ['restore', 'Progress saves and restores after reload'], ['evidence', 'Evidence and Case File display are correct'],
+      ['controls', 'Controls are understandable and operable']
+    ];
+    const wholeChecks = [
+      ['order', 'Scene order and transitions S01–S06'], ['casefile', 'Case File history for Chapters I, II, and III'],
+      ['grant', 'Evidence appears after its story event and only once after reload'], ['restart', 'Restart confirmation, Chapter III reset, and preserved Chapter I/II history'],
+      ['keyboard', 'Keyboard operation and focus after scene change/restart'], ['touch', 'Touch operation on a narrow/mobile screen'],
+      ['audio-stop', 'Previous audio stops on scene change'], ['fallback', 'Text and progression remain available if audio cannot play'],
+      ['ending', 'Chapter III ends before the night watch; no Chapter IV opens']
+    ];
+    const screenreaderChecks = [
+      ['landmarks', 'Identify page title, header, main content, and scene sections'],
+      ['title-focus', 'Hear the new scene heading after each scene change and restart'],
+      ['image-alt', 'Hear useful illustration descriptions without repeated or misleading text'],
+      ['story-order', 'Hear speakers and story paragraphs in the correct reading order'],
+      ['controls', 'Hear meaningful names and states for buttons, links, and audio controls'],
+      ['activity', 'Hear activity instructions, feedback, retry, skip, and continuation'],
+      ['investigation', 'Use the investigation image and equivalent accessible object list'],
+      ['board', 'Read each evidence title, label, source scene, provenance, and history'],
+      ['status', 'Hear save/audio status and confirmation/error feedback']
+    ];
+    function addSelect(container, id, label, choices, namePrefix) {
+      const fieldId = `${namePrefix}-${id}`;
+      const labelNode = document.createElement('label'); labelNode.htmlFor = fieldId; labelNode.textContent = label;
+      const select = document.createElement('select'); select.id = fieldId; select.name = fieldId;
+      for (const choice of choices) { const option = document.createElement('option'); option.textContent = choice; option.value = choice; select.append(option); }
+      container.append(labelNode, select);
+    }
+    const sceneContainer = document.querySelector('#scenes');
+    for (const [id, title] of scenes) {
+      const fieldset = document.createElement('fieldset');
+      const legend = document.createElement('legend'); legend.textContent = `${id} — ${title}`; fieldset.append(legend);
+      const grid = document.createElement('div'); grid.className = 'grid';
+      for (const [key, label] of sceneChecks) addSelect(grid, key, label, statuses, id.toLowerCase());
+      fieldset.append(grid);
+      const label = document.createElement('label'); label.htmlFor = `${id.toLowerCase()}-problems`; label.textContent = 'Problems to fix / exact line or moment';
+      const notes = document.createElement('textarea'); notes.id = label.htmlFor; notes.name = label.htmlFor;
+      fieldset.append(label, notes); sceneContainer.append(fieldset);
+    }
+    const wholeContainer = document.querySelector('#whole-checks');
+    for (const [id, label] of wholeChecks) addSelect(wholeContainer, id, label, statuses, 'whole');
+    const screenreaderContainer = document.querySelector('#screenreader-checks');
+    for (const [id, label] of screenreaderChecks) addSelect(screenreaderContainer, id, label, statuses, 'screenreader');
+    document.querySelector('#date').value = new Date().toISOString().slice(0, 10);
+    document.querySelector('#qa-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const values = new FormData(event.currentTarget);
+      const result = { title: 'Chapter III author integration QA', exportedAt: new Date().toISOString(), author: values.get('author') || '', date: values.get('date') || '', overall: values.get('overall') || '', scenes: [], wholeChapter: {}, screenReader: {} };
+      result.scenes = scenes.map(([id, title]) => {
+        const prefix = id.toLowerCase();
+        return { id, title, checks: Object.fromEntries(sceneChecks.map(([key]) => [key, values.get(`${prefix}-${key}`)])), problems: values.get(`${prefix}-problems`) || '' };
+      });
+      result.wholeChapter = { checks: Object.fromEntries(wholeChecks.map(([key]) => [key, values.get(`whole-${key}`)])), problems: values.get('wholeProblems') || '' };
+      result.screenReader = { checks: Object.fromEntries(screenreaderChecks.map(([key]) => [key, values.get(`screenreader-${key}`)])), notes: values.get('screenreaderNotes') || '' };
+      const blob = new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a'); link.href = url; link.download = `chapter-iii-author-qa-${result.date || 'notes'}.json`; link.click(); URL.revokeObjectURL(url);
+      document.querySelector('#export-status').textContent = 'JSON downloaded to your computer. The checklist does not upload or store your notes.';
+    });
+    document.querySelector('#qa-form').addEventListener('reset', () => setTimeout(() => { document.querySelector('#date').value = new Date().toISOString().slice(0, 10); }, 0));
+  </script>
+</body>
+</html>

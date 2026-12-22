@@ -1,0 +1,47 @@
+{
+  "chapterId": "ch04",
+  "items": [
+    {
+      "audioMomentId": "ch04.s01.narrator.01",
+      "selectionStatus": "AUTHOR_CONFIRMED",
+      "approvedText": "I stood at our upstairs window. Across the road, Dr Roylott was shouting at the boy who drove his carriage. The boy could hardly open the heavy gate.",
+      "voice": "Joshua",
+      "voiceId": "XcewRAiLXNhG1QTvdTFl",
+      "model": "eleven_v3",
+      "variant": "A",
+      "generationId": "XUGGSPX6eIDZSxsDHyht",
+      "sourcePath": "artifacts/m17-1-voice-pilot/ch04.s01.narrator.01__A.mp3",
+      "sourceSha256": "3d52a8323ad231ceba53477bb3468516e09f03125c5ecf229d14156a6b68b6e5",
+      "runtimePath": "/assets/audio/case01/ch04/story/ch04.s01.narrator.01.mp3",
+      "runtimeSha256": "3d52a8323ad231ceba53477bb3468516e09f03125c5ecf229d14156a6b68b6e5"
+    },
+    {
+      "audioMomentId": "ch04.s01.holmes.03",
+      "selectionStatus": "AUTHOR_CONFIRMED",
+      "approvedText": "“Watson, there is real danger tonight. I have doubts about taking you with me.”",
+      "voice": "James",
+      "voiceId": "lUTamkMw7gOzZbFIwmq4",
+      "model": "eleven_v3",
+      "variant": "A",
+      "generationId": "1llXbRmZUlH6Mq6rm9C4",
+      "sourcePath": "artifacts/m17-1-voice-pilot/ch04.s01.holmes.03__A.mp3",
+      "sourceSha256": "fb28cc9aba846eae1c443347187cf53d37c038a063b5c6fa8dfbd5950fdc41b1",
+      "runtimePath": "/assets/audio/case01/ch04/story/ch04.s01.holmes.03.mp3",
+      "runtimeSha256": "fb28cc9aba846eae1c443347187cf53d37c038a063b5c6fa8dfbd5950fdc41b1"
+    },
+    {
+      "audioMomentId": "ch04.s01.watson.04",
+      "selectionStatus": "AUTHOR_CONFIRMED",
+      "approvedText": "“Can I help?”",
+      "voice": "Joshua",
+      "voiceId": "XcewRAiLXNhG1QTvdTFl",
+      "model": "eleven_v3",
+      "variant": "B",
+      "generationId": "UhJBpCtGOLEqFO9WHFKs",
+      "sourcePath": "artifacts/m17-1-voice-pilot/ch04.s01.watson.04__B.mp3",
+      "sourceSha256": "1b435b514d9e214613b1ed47e4f69bf08e4a9b90c189d56a5defe49d40547418",
+      "runtimePath": "/assets/audio/case01/ch04/story/ch04.s01.watson.04.mp3",
+      "runtimeSha256": "1b435b514d9e214613b1ed47e4f69bf08e4a9b90c189d56a5defe49d40547418"
+    }
+  ]
+}

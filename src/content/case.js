@@ -4,9 +4,9 @@ export const caseManifest = Object.freeze({
   chapters: [
     { id: 'ch01', order: 1, title: 'An Early Visitor', status: 'ready', entrySceneId: 'ch01.entry', sceneIds: ['ch01.entry','ch01.awakening','ch01.observations','ch01.deduction','ch01.testimony','ch01.closing'], seedEvidenceIds: [], entryFacts: [] },
     { id: 'ch02', order: 2, title: 'The Man from Stoke Moran', status: 'ready', entrySceneId: 'ch02.s01.hidden-bruises', sceneIds: ['ch02.s01.hidden-bruises','ch02.s02.difficult-puzzle','ch02.s03.unwelcome-visitor','ch02.s04.bent-poker','ch02.s05.price-of-marriage','ch02.s06.journey-begins'], seedEvidenceIds: [], entryFacts: [] },
-    { id: 'ch03', order: 3, title: 'The House of Secrets', status: 'planned', entrySceneId: null, sceneIds: [], seedEvidenceIds: [], entryFacts: [] },
-    { id: 'ch04', order: 4, title: 'The Night Watch', status: 'planned', entrySceneId: null, sceneIds: [], seedEvidenceIds: [], entryFacts: [] },
-    { id: 'ch05', order: 5, title: 'The Final Deduction', status: 'planned', entrySceneId: null, sceneIds: [], seedEvidenceIds: [], entryFacts: [] }
+    { id: 'ch03', order: 3, title: 'The House of Secrets', status: 'linked', entrySceneId: null, sceneIds: [], seedEvidenceIds: [], entryFacts: [] },
+    { id: 'ch04', order: 4, title: 'The Night Watch', status: 'linked', entrySceneId: null, sceneIds: [], seedEvidenceIds: [], entryFacts: [] },
+    { id: 'ch05', order: 5, title: 'The Final Deduction', status: 'linked', entrySceneId: null, sceneIds: [], seedEvidenceIds: [], entryFacts: [] }
   ],
   sceneIds: ['ch01.entry', 'ch01.awakening', 'ch01.observations', 'ch01.deduction', 'ch01.testimony', 'ch01.closing', 'ch02.s01.hidden-bruises','ch02.s02.difficult-puzzle','ch02.s03.unwelcome-visitor','ch02.s04.bent-poker','ch02.s05.price-of-marriage','ch02.s06.journey-begins'],
   media: {

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Developer preview — Chapter III, S01–S06</title>
+  <link rel="stylesheet" href="../../src/view/investigation-room.css">
+  <style>
+    :root { color-scheme: dark; font-family: Georgia, serif; background: #102d2a; color: #f5efdf; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: clamp(1rem, 4vw, 3rem); }
+    main { max-width: 1040px; margin: auto; }
+    .notice { padding: .85rem 1rem; border: 1px solid #bc9a52; color: #f5df9c; font: 600 1rem/1.5 system-ui, sans-serif; }
+    .notice a { color: #fff2c7; text-decoration-thickness: .12em; text-underline-offset: .18em; }
+    h1 { color: #f5df9c; }
+    .scene-art { display: block; width: 100%; max-height: 62vh; object-fit: contain; background: #183b37; }
+    .story-copy { max-width: 70ch; margin: 1.5rem auto; font-size: 1.15rem; line-height: 1.7; }
+    .preview-records { max-width: 70ch; margin: 1.5rem auto; padding: .85rem 1rem; border: 1px solid #bc9a52; line-height: 1.6; }
+    .preview-records h2 { margin-top: 0; color: #f5df9c; font: 600 1rem/1.4 system-ui, sans-serif; }
+    .preview-records ul { padding-left: 1.3rem; }
+    .preview-records li + li { margin-top: .5rem; }
+    .story-line { padding-left: 1rem; border-left: 2px solid #bc9a52; }
+    .speaker { color: #f5df9c; }
+    .audio-playback-control, button { margin: .5rem .4rem .5rem 0; padding: .65rem .9rem; border: 1px solid #bc9a52; border-radius: .25rem; color: #f5efdf; background: #173d38; font: 600 1rem system-ui, sans-serif; cursor: pointer; }
+    button:focus-visible, [tabindex="-1"]:focus-visible { outline: 3px solid #f5df9c; outline-offset: 3px; }
+    .is-highlighted { outline: 2px solid #bc9a52; outline-offset: .5rem; }
+    button:disabled { opacity: .65; cursor: default; }
+    @media (max-width: 600px) { body { padding: 1rem; } .scene-art { max-height: none; } .story-copy { font-size: 1.05rem; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="notice">Developer preview only. This page does not unlock Chapter III or save progress. S03–S06 notes are temporary preview records. <a href="author-playtest.html" target="_blank" rel="noopener">Open the author playtest checklist</a>.</p>
+    <div id="s01" aria-live="off"></div>
+  </main>
+  <script type="module">
+    import { mountChapterThreeS01 } from '../../src/view/ch03-view.js';
+    mountChapterThreeS01(document.querySelector('#s01'));
+  </script>
+</body>
+</html>

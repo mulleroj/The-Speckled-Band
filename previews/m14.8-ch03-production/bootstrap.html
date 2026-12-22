@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Preparing private Chapter III author QA</title>
+  <style>
+    body { max-width: 48rem; margin: 3rem auto; padding: 0 1rem; color: #f5efdf; background: #102d2a; font: 1rem/1.6 system-ui, sans-serif; }
+    h1 { color: #f5df9c; font-weight: 500; }
+    #status { padding: 1rem; border: 1px solid #bc9a52; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Preparing the private Chapter III author test</h1>
+    <p id="status" role="status" aria-live="polite">Checking the local test profile…</p>
+  </main>
+  <script type="module">
+    const status = document.querySelector('#status');
+    const allowedHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+    if (!allowedHost) {
+      status.textContent = 'This author test is available only from this computer’s local server.';
+      throw new Error('M14.8 author QA bootstrap requires loopback.');
+    }
+    const saveKey = 'baker-street-save:v2:case.speckled-band';
+    if (localStorage.getItem(saveKey)) {
+      status.textContent = 'This isolated browser profile already has test progress. Use Restart Chapter III in the game, or close this profile and start a new author test.';
+    } else {
+      const response = await fetch('./author-save-v3.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error('The local completed-Chapter-II test fixture could not be loaded.');
+      const fixture = await response.json();
+      if (fixture.format !== 'baker-street-save' || fixture.version !== 3 || fixture.caseId !== 'case.speckled-band'
+        || fixture.chapters?.ch02?.completed !== true) throw new Error('The local Chapter II fixture is invalid.');
+      localStorage.setItem(saveKey, JSON.stringify(fixture));
+      status.textContent = 'A synthetic completed Chapter II test save is ready in this isolated profile. Opening the internal Chapter III route…';
+      location.replace('/?chapter=ch03&devProduction=ch03');
+    }
+  </script>
+</body>
+</html>

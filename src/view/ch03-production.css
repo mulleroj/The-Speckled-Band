@@ -1,0 +1,17 @@
+@import './ch03-field-notes.css';
+
+/* The illustrated spread, reading panel and dialogue use the opening's rules. */
+.ch03-production { flex:1; min-width:0 }
+.ch03-production .mini-btn { min-height:44px }
+.ch03-production a.mini-btn { display:inline-flex; align-items:center; text-decoration:none }
+.ch03-production .story-actions { display:flex; flex-direction:column; gap:10px }
+.ch03-production .story-actions p { margin:0 }
+.ch03-production .story-actions:empty, .ch03-production [hidden] { display:none }
+.ch03-production details, .ch03-production .save-notice { margin:1.2rem 0 }
+.ch03-production details { border-block:1px solid var(--line); padding:.8rem 0 }
+.ch03-production summary { color:var(--gold); cursor:pointer; padding:.45rem 0 }
+.ch03-production :focus-visible { outline:3px solid #f5d18b; outline-offset:3px }
+.ch03-production .expand-room { display: none }
+@media (min-width: 931px) {
+  .ch03-production .expand-room:not([hidden]) { display: block; margin: 0 0 .75rem }
+}

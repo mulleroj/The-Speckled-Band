@@ -1,0 +1,1264 @@
+{
+  "format": "speckled-band-runtime-audio-manifest",
+  "formatVersion": 1,
+  "generatedAt": "2026-12-21T16:27:32.887Z",
+  "audioMomentCount": 157,
+  "items": [
+    {
+      "audioMomentId": "ch03.s01.holmes.question",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s01.arrival-leatherhead",
+      "speaker": "HOLMES",
+      "text": "“Stoke Moran?”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s01.holmes.question.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s05.watson.03",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s05.price-of-marriage",
+      "speaker": "WATSON",
+      "text": "What did you find?",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s05.watson.03.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.narration.safe",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes tapped the large iron safe.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.narration.safe.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s01.holmes.02",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s01.hidden-bruises",
+      "speaker": "HOLMES",
+      "text": "Miss Stoner, may I ask you one more question?",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s01.holmes.02.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s01.holmes.04",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s01.hidden-bruises",
+      "speaker": "HOLMES",
+      "text": "May I see your wrist?",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s01.holmes.04.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s01.holmes.06",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s01.hidden-bruises",
+      "speaker": "HOLMES",
+      "text": "Five marks. They look like the marks of a hand.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s01.holmes.06.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s01.holmes.09",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s01.hidden-bruises",
+      "speaker": "HOLMES",
+      "text": "You need not explain more than you wish.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s01.holmes.09.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s01.holmes.01",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s01.hidden-bruises",
+      "speaker": "HOLMES",
+      "text": "Could we see the rooms at Stoke Moran today, while Dr Roylott is away?",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s01.holmes.01.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s01.holmes.03",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s01.hidden-bruises",
+      "speaker": "HOLMES",
+      "text": "Then Watson and I shall come this afternoon.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s01.holmes.03.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s02.holmes.02",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s02.difficult-puzzle",
+      "speaker": "HOLMES",
+      "text": "What do you make of Helen’s story, Watson?",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s02.holmes.02.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s02.holmes.01",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s02.difficult-puzzle",
+      "speaker": "HOLMES",
+      "text": "And what of the marks we have just seen?",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s02.holmes.01.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s02.holmes.03",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s02.difficult-puzzle",
+      "speaker": "HOLMES",
+      "text": "A cautious answer, Watson. Let us see whether the house is more helpful than its owner.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s02.holmes.03.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s02.holmes.05",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s02.difficult-puzzle",
+      "speaker": "HOLMES",
+      "text": "Helen says Roylott is in town today. We should make use of the time.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s02.holmes.05.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s03.holmes.03",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s03.unwelcome-visitor",
+      "speaker": "HOLMES",
+      "text": "I am. And you are?",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s03.holmes.03.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s03.holmes.06",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s03.unwelcome-visitor",
+      "speaker": "HOLMES",
+      "text": "It is a little cold for April, is it not?",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s03.holmes.06.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s04.holmes.01",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s04.bent-poker",
+      "speaker": "HOLMES",
+      "text": "A powerful grip, Watson. It is a warning, and a rude one.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s04.holmes.01.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s04.holmes.02",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s04.bent-poker",
+      "speaker": "HOLMES",
+      "text": "No. We saw what he did here. We did not see what happened to Julia.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s04.holmes.02.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s04.holmes.03",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s04.bent-poker",
+      "speaker": "HOLMES",
+      "text": "A neat demonstration, if one has no better argument.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s04.holmes.03.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s04.holmes.05",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s04.bent-poker",
+      "speaker": "HOLMES",
+      "text": "I only hope our little client will not suffer for coming to us. Roylott has followed her.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s04.holmes.05.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s05.holmes.02",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s05.price-of-marriage",
+      "speaker": "HOLMES",
+      "text": "I have seen the will of Helen’s mother. I checked the present value of the investments.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s05.holmes.02.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s05.holmes.04",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s05.price-of-marriage",
+      "speaker": "HOLMES",
+      "text": "The income is now about seven hundred and fifty pounds a year. If a daughter marries, she may receive two hundred and fifty pounds a year.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s05.holmes.04.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s05.holmes.01",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s05.price-of-marriage",
+      "speaker": "HOLMES",
+      "text": "Exactly. Either marriage would reduce what he controls. That gives him a strong motive to stand in the way. It does not prove that he caused Julia’s death.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s05.holmes.01.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s05.holmes.03",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s05.price-of-marriage",
+      "speaker": "HOLMES",
+      "text": "Precisely. We must see the house.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s05.holmes.03.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s06.holmes.02",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s06.journey-begins",
+      "speaker": "HOLMES",
+      "text": "We have Helen’s account, Roylott’s warning, and the figures from the will. We still do not know what caused Julia’s death.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s06.holmes.02.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s06.holmes.04",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s06.journey-begins",
+      "speaker": "HOLMES",
+      "text": "Just so. Waterloo, Watson. We have no time to lose.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s06.holmes.04.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s02.holmes.report-threat",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s02.old-manor",
+      "speaker": "HOLMES",
+      "text": "“We met the doctor this morning. He knew you had visited us. He threatened us before he left.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s02.holmes.report-threat.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s02.holmes.safety",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s02.old-manor",
+      "speaker": "HOLMES",
+      "text": "“You must lock yourself in your room when he returns tonight. If he is violent, Watson and I will help you leave for your aunt's at Harrow. Now, we must make good use of our time. Will you show us the rooms?”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s02.holmes.safety.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s02.holmes.repairs",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s02.old-manor",
+      "speaker": "HOLMES",
+      "text": "“There seems little need for repairs at that end wall.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s02.holmes.repairs.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s03.holmes.map",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s03.three-windows",
+      "speaker": "HOLMES",
+      "text": "“This outer window belongs to the room where you used to sleep. The middle one is your sister's. The one nearest the main house belongs to Dr Roylott?”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s03.holmes.map.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s03.holmes.close-shutters",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s03.three-windows",
+      "speaker": "HOLMES",
+      "text": "“Miss Stoner, would you go into your room and close the shutters?”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s03.holmes.close-shutters.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s03.holmes.shutter-result",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s03.three-windows",
+      "speaker": "HOLMES",
+      "text": "“I cannot force them. There is no gap for a knife. These hinges are solid iron, fixed firmly in the stone.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s03.holmes.shutter-result.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s03.holmes.corridor-question",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s03.three-windows",
+      "speaker": "HOLMES",
+      "text": "“The corridor runs along the other side. Are there windows in it?”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s03.holmes.corridor-question.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s04.holmes.rope-question",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s04.unusual-details",
+      "speaker": "HOLMES",
+      "text": "“Where does this bell rope lead?”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s04.holmes.rope-question.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s04.holmes.ventilator-date-question",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s04.unusual-details",
+      "speaker": "HOLMES",
+      "text": "“And the small opening?”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s04.holmes.ventilator-date-question.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s04.holmes.no-wire",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s04.unusual-details",
+      "speaker": "HOLMES",
+      "text": "“It is not attached to any wire. See? It is fixed to a hook just above this opening.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s04.holmes.no-wire.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s04.holmes.identifies-opening",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s04.unusual-details",
+      "speaker": "HOLMES",
+      "text": "“This small ventilator opens into another room. It is a curious place for one.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s04.holmes.identifies-opening.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.holmes.safe-question",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "HOLMES",
+      "text": "“What is kept in here?”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.holmes.safe-question.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.holmes.safe-followup",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "HOLMES",
+      "text": "“You have seen inside, then?”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.holmes.safe-followup.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.holmes.cat-in-safe",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "HOLMES",
+      "text": "“There is no cat in it, for example?”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.holmes.cat-in-safe.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.holmes.milk-notice",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "HOLMES",
+      "text": "“Well, look at this.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.holmes.milk-notice.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.holmes.chair-intro",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "HOLMES",
+      "text": "“There is one point I wish to settle.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.holmes.chair-intro.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.holmes.chair-result",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "HOLMES",
+      "text": "“Thank you. That is quite settled.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.holmes.chair-result.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.holmes.notice-lash",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "HOLMES",
+      "text": "“Hello! Here is something interesting.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.holmes.notice-lash.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.holmes.ask-lash",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "HOLMES",
+      "text": "“What do you make of that, Watson?”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.holmes.ask-lash.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.holmes.leave",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "HOLMES",
+      "text": "“I think I have seen enough, Miss Stoner. With your permission, let us walk out upon the lawn.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.holmes.leave.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s06.holmes.advice",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s06.before-nightfall",
+      "speaker": "HOLMES",
+      "text": "“It is very important that you follow my advice. This matter is serious.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s06.holmes.advice.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s06.holmes.crown-question",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s06.before-nightfall",
+      "speaker": "HOLMES",
+      "text": "“Is that the Crown Inn?”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s06.holmes.crown-question.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s06.holmes.window-visible-question",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s06.before-nightfall",
+      "speaker": "HOLMES",
+      "text": "“Can you see your windows from there?”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s06.holmes.window-visible-question.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s06.holmes.plan",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s06.before-nightfall",
+      "speaker": "HOLMES",
+      "text": "“When Dr Roylott returns, stay in your room and say you have a headache. When you hear him go to his room for the night, open your shutters, lift the hasp, and put your lamp in the middle window. We shall see it from the Crown. Then take what you need and move quietly to the room you used to occupy. You can stay there for one night.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s06.holmes.plan.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s06.holmes.watch-plan",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s06.before-nightfall",
+      "speaker": "HOLMES",
+      "text": "“Watson and I shall spend the night in your present room. We shall investigate the noise that has disturbed you.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s06.holmes.watch-plan.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s06.holmes.withhold",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s06.before-nightfall",
+      "speaker": "HOLMES",
+      "text": "“I would rather have clearer proof before I speak.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s06.holmes.withhold.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s02.watson.03",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s02.difficult-puzzle",
+      "speaker": "WATSON",
+      "text": "Julia heard a low whistle. Before she died, she spoke of a speckled band. Helen does not know what either means.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s02.watson.03.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s02.watson.02",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s02.difficult-puzzle",
+      "speaker": "WATSON",
+      "text": "They show that force was used on Helen’s wrist. They do not show what happened in Julia’s room.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s02.watson.02.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s04.watson.04",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s04.bent-poker",
+      "speaker": "WATSON",
+      "text": "He followed Helen here. Should she go back alone?",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s04.watson.04.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s05.watson.02",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s05.price-of-marriage",
+      "speaker": "WATSON",
+      "text": "The figures explain why he might oppose a marriage. They do not tell us how Julia died.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s05.watson.02.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s06.watson.03",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s06.journey-begins",
+      "speaker": "WATSON",
+      "text": "Then we must look at the rooms before we decide what the facts mean.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s06.watson.03.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s02.choice-group.helen-response.listen.watson",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s02.old-manor",
+      "speaker": "Watson",
+      "text": "“We will listen, Miss Stoner. Tell us if you feel unsafe.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s02.choice-group.helen-response.listen.watson.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s02.choice-group.helen-response.stay-near.watson",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s02.old-manor",
+      "speaker": "Watson",
+      "text": "“We shall stay with you while we are here.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s02.choice-group.helen-response.stay-near.watson.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s04.watson.no-bell",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s04.unusual-details",
+      "speaker": "WATSON",
+      "text": "“No bell rang.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s04.watson.no-bell.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.watson.lash-answer",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "WATSON",
+      "text": "“It is an ordinary lash. But I do not know why it is tied.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.watson.lash-answer.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s01.narration.s01Opening.01",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s01.hidden-bruises",
+      "speaker": "Watson (narrator)",
+      "text": "The fire had burned low. Miss Stoner sat very still, one gloved hand resting on the chair. Holmes watched her with the quiet attention he gave to a difficult detail. As she moved, the lace at her wrist slipped back.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s01.narration.s01Opening.01.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s01.narration.s01Opening.05",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s01.hidden-bruises",
+      "speaker": "Watson (narrator)",
+      "text": "Helen looked at him for a moment. Then she turned her hand. Five dark marks showed against her skin. Holmes did not touch her.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s01.narration.s01Opening.05.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s01.narration.s01Opening.08",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s01.hidden-bruises",
+      "speaker": "Watson (narrator)",
+      "text": "She drew her sleeve back into place. Her voice was quiet, but she did not look away.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s01.narration.s01Opening.08.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s01.narration.s01Opening.10",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s01.hidden-bruises",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes let the silence stand for a few seconds. Then he turned back to the matter of the house.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s01.narration.s01Opening.10.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s01.narration.s01AfterChoice.04",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s01.hidden-bruises",
+      "speaker": "Watson (narrator)",
+      "text": "As Helen gathered her veil, I opened my notebook. I paused over the empty page, searching for the right words.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s01.narration.s01AfterChoice.04.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s01.narration.s01Exit.01",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s01.hidden-bruises",
+      "speaker": "Watson (narrator)",
+      "text": "Helen covered her face with her veil when she was ready to go. The door closed behind her. Holmes and I were left with a promise to meet—and a house we had not yet seen.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s01.narration.s01Exit.01.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s02.narration.s02Opening.01",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s02.difficult-puzzle",
+      "speaker": "Watson (narrator)",
+      "text": "For a little while Holmes said nothing. He stood by the window, looking down at the street. I thought of the low whistle and the strange words Helen had repeated. The marks on her wrist gave me another question, but not an answer.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s02.narration.s02Opening.01.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s02.narration.s02AfterAttempt.04",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s02.difficult-puzzle",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes turned from the window. A faint smile crossed his face, then was gone.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s02.narration.s02AfterAttempt.04.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s03.narration.s03Opening.01",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s03.unwelcome-visitor",
+      "speaker": "Watson (narrator)",
+      "text": "The door flew open. A huge man filled the doorway, a riding crop swinging from one hand. He looked first at Holmes, then at me. The room seemed smaller with him in it.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s03.narration.s03Opening.01.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s03.narration.s03Opening.05",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s03.unwelcome-visitor",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes did not rise. His eyes moved once to Roylott’s hands and then back to his face.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s03.narration.s03Opening.05.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s03.narration.s03Opening.08",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s03.unwelcome-visitor",
+      "speaker": "Watson (narrator)",
+      "text": "Roylott steps forward and seizes the steel poker by the fire.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s03.narration.s03Opening.08.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s03.narration.s03AfterChoice.02",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s03.unwelcome-visitor",
+      "speaker": "Watson (narrator)",
+      "text": "He bent the iron with both hands and flung it down. Then he turned and strode from the room. The door shook after him.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s03.narration.s03AfterChoice.02.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s04.narration.s04Opening.01",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s04.bent-poker",
+      "speaker": "Watson (narrator)",
+      "text": "The silence after his departure felt almost as heavy as his voice. Holmes picked up the poker and worked it straight. Metal scraped against metal. I watched his hands, then looked at the door.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s04.narration.s04Opening.01.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s04.narration.s04AfterAttempt.06",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s04.bent-poker",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes asked me to wait while he checked the legal record. I heard the clock mark the minutes after the door had closed behind him.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s04.narration.s04AfterAttempt.06.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s05.narration.s05Opening.01",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s05.price-of-marriage",
+      "speaker": "Watson (narrator)",
+      "text": "When Holmes returned, he carried a sheet of blue paper covered with figures. The wait had been long, but his eyes were bright with the pleasure of a question answered.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s05.narration.s05Opening.01.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s06.narration.s06Opening.01",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s06.journey-begins",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes folded the paper and put it away. The morning’s questions had taken shape, but none had yet become an answer. Outside, the street below was busy with carts and voices.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s06.narration.s06Opening.01.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s06.narration.s06Departure.01",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s06.journey-begins",
+      "speaker": "Watson (narrator)",
+      "text": "At Waterloo, Holmes bought our tickets for Leatherhead. We found our seats. A whistle sounded, and the train began to move. Soon the streets of London slipped behind us. I looked at the notes in my case file. We had many questions still to answer. Stoke Moran lay ahead.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s06.narration.s06Departure.01.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s01.narration.arrival",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s01.arrival-leatherhead",
+      "speaker": "Watson (narrator)",
+      "text": "The train slowed at Leatherhead. Holmes and I stepped down into the bright spring air. At the station inn, we hired a trap, a small horse-drawn carriage. We drove through quiet Surrey lanes. The wet earth smelled fresh. Holmes sat silent, deep in thought.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s01.narration.arrival.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s01.narration.house",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s01.arrival-leatherhead",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes tapped my shoulder and pointed across the fields. A park rose gently towards a group of trees. Between the branches I saw the gray roof and gables of an old house.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s01.narration.house.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s01.narration.path",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s01.arrival-leatherhead",
+      "speaker": "Watson (narrator)",
+      "text": "The driver pointed to a stile. Holmes paid him, and the carriage turned back towards Leatherhead. We crossed the stile on foot.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s01.narration.path.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s02.narration.meet",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s02.old-manor",
+      "speaker": "Watson (narrator)",
+      "text": "Helen hurried to meet us. She seemed glad to see us.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s02.narration.meet.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s02.narration.exterior",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s02.old-manor",
+      "speaker": "Watson (narrator)",
+      "text": "We followed Helen along the lawn. Gray stone rose into a high middle part and two curved wings. One wing was broken and empty. The occupied right-hand block looked newer. Scaffolding stood against an end wall.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s02.narration.exterior.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s03.narration.windows",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s03.three-windows",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes walked slowly along the lawn and studied the windows. Helen showed him the three rooms.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s03.narration.windows.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s03.narration.shutter-test",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s03.three-windows",
+      "speaker": "Watson (narrator)",
+      "text": "Helen went into the middle room and closed its shutters. The window itself remained open. From outside, Holmes examined the closed shutters through the open window. He tried to force them. He checked whether a knife could pass through a gap and lift the bar. Then he examined the hinges with his lens.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s03.narration.shutter-test.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s03.narration.entry",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s03.three-windows",
+      "speaker": "Watson (narrator)",
+      "text": "A small side door led into the whitewashed corridor. Three bedroom doors opened onto it. Holmes passed the third room without entering. He went to the middle one, where Helen now slept.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s03.narration.entry.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s04.narration.room",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s04.unusual-details",
+      "speaker": "Watson (narrator)",
+      "text": "The middle room was small, with a low ceiling and a wide fireplace. A narrow bed stood in one corner. Beside it hung a thick bell rope, its tassel lying on the pillow. A small opening sat high in the wall above the rope.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s04.narration.room.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s04.narration.rope-test",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s04.unusual-details",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes took the rope and pulled it firmly.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s04.narration.rope-test.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s04.narration.question",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s04.unusual-details",
+      "speaker": "Watson (narrator)",
+      "text": "I looked again at the rope and the little opening. I could record what Helen said and what Holmes had tested. I still did not know why they had been put there.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s04.narration.question.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.narration.enter",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "Watson (narrator)",
+      "text": "Dr Roylott's room was larger than Helen's, but plainly furnished. Holmes walked around, looking carefully at each thing.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.narration.enter.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.narration.milk",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes lifted a small saucer of milk from the top of the safe.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.narration.milk.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.narration.chair",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes crouched before a plain wooden chair and examined its seat with great care.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.narration.chair.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.narration.chair-limit",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes put away his lens. He did not tell me what he had found.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.narration.chair-limit.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.narration.lash",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "Watson (narrator)",
+      "text": "A small dog-lash hung from the corner of the bed. Its end was curled and tied into a loop of whip-cord.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.narration.lash.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s06.narration.lawn",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s06.before-nightfall",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes, Helen and I walked several times along the lawn. Holmes was silent. At last he turned to Helen.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s06.narration.lawn.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s06.narration.crown",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s06.before-nightfall",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes and I found a bedroom and sitting room at the Crown. From an upper window we could see the gate and the occupied wing of Stoke Moran.",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s06.narration.crown.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s01.helen.03",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s01.hidden-bruises",
+      "speaker": "HELEN",
+      "text": "Yes, Mr Holmes.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s01.helen.03.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s01.helen.07",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s01.hidden-bruises",
+      "speaker": "HELEN",
+      "text": "My stepfather has a hard grip. Perhaps he does not know his own strength.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s01.helen.07.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s01.helen.11",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s01.hidden-bruises",
+      "speaker": "HELEN",
+      "text": "Perhaps the dates matter. Julia was to marry shortly before she died. I am to marry this spring.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s01.helen.11.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s01.helen.02",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s01.hidden-bruises",
+      "speaker": "HELEN",
+      "text": "He said he had business in town. He should be away most of the day. I can meet you at home.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s01.helen.02.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s02.helen.welcome",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s02.old-manor",
+      "speaker": "HELEN",
+      "text": "“I have been waiting for you. Dr Roylott has gone to town. He is unlikely to return before evening.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s02.helen.welcome.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s02.helen.realizes",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s02.old-manor",
+      "speaker": "HELEN",
+      "text": "“Then he followed me. He is so cunning that I never know when I am safe from him. What will he say when he returns?”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s02.helen.realizes.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s02.choice-group.helen-response.listen.helen-reply",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s02.old-manor",
+      "speaker": "Helen",
+      "text": "“Thank you, Dr Watson. I will.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s02.choice-group.helen-response.listen.helen-reply.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s02.choice-group.helen-response.stay-near.helen-reply",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s02.old-manor",
+      "speaker": "Helen",
+      "text": "“That is kind of you. I am ready to show you the house.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s02.choice-group.helen-response.stay-near.helen-reply.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s02.helen.repairs",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s02.old-manor",
+      "speaker": "HELEN",
+      "text": "“There was none, I believe. I think it was an excuse to move me from my room.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s02.helen.repairs.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s03.helen.map",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s03.three-windows",
+      "speaker": "HELEN",
+      "text": "“Exactly. I sleep in the middle room now.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s03.helen.map.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s03.helen.corridor",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s03.three-windows",
+      "speaker": "HELEN",
+      "text": "“Yes, but they are very small. No one could pass through them.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s03.helen.corridor.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s04.helen.rope-belief",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s04.unusual-details",
+      "speaker": "HELEN",
+      "text": "“I thought it went to the housekeeper's room. It was put in about two years ago. I never heard Julia use it; we looked after ourselves.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s04.helen.rope-belief.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s04.helen.ventilator-date",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s04.unusual-details",
+      "speaker": "HELEN",
+      "text": "“That was put in about the same time, about two years ago. There were several changes then.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s04.helen.ventilator-date.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.helen.safe-report",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "HELEN",
+      "text": "“My stepfather's business papers.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.helen.safe-report.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.helen.safe-memory",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "HELEN",
+      "text": "“Only once, years ago. It was full of papers.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.helen.safe-memory.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.helen.cat-in-safe",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "HELEN",
+      "text": "“No. What a strange idea!”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.helen.cat-in-safe.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s05.helen.animals",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s05.roylott-room",
+      "speaker": "HELEN",
+      "text": "“No, we don't keep a cat. But Dr Roylott has a cheetah and a baboon.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s05.helen.animals.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s06.helen.agrees",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s06.before-nightfall",
+      "speaker": "HELEN",
+      "text": "“I will do so.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s06.helen.agrees.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s06.helen.crown",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s06.before-nightfall",
+      "speaker": "HELEN",
+      "text": "“Yes, it is.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s06.helen.crown.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s06.helen.window-visible",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s06.before-nightfall",
+      "speaker": "HELEN",
+      "text": "“Certainly.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s06.helen.window-visible.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s06.helen.move",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s06.before-nightfall",
+      "speaker": "HELEN",
+      "text": "“Yes. I can manage there for one night.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s06.helen.move.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s06.helen.ask-cause",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s06.before-nightfall",
+      "speaker": "HELEN",
+      "text": "“You have already made up your mind, Mr Holmes. Please tell me what caused Julia's death.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s06.helen.ask-cause.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s03.roylott.02",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s03.unwelcome-visitor",
+      "speaker": "ROYLOTT",
+      "text": "Which of you is Holmes?",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s03.roylott.02.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s03.roylott.04",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s03.unwelcome-visitor",
+      "speaker": "ROYLOTT",
+      "text": "Dr Grimesby Roylott. My stepdaughter has been here. I followed her. What has she told you?",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s03.roylott.04.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s03.roylott.07",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s03.unwelcome-visitor",
+      "speaker": "ROYLOTT",
+      "text": "Do not mock me. Keep out of my affairs. I am a dangerous man to cross.",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s03.roylott.07.mp3"
+    },
+    {
+      "audioMomentId": "ch02.s03.roylott.01",
+      "chapterId": "ch02",
+      "sceneId": "ch02.s03.unwelcome-visitor",
+      "speaker": "ROYLOTT",
+      "text": "See what I can do! Keep out of my grip!",
+      "audioPath": "/assets/audio/case01/ch02/story/ch02.s03.roylott.01.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s01.driver.confirm",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s01.arrival-leatherhead",
+      "speaker": "DRIVER",
+      "text": "“Yes, sir. That is the house of Dr Grimesby Roylott.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s01.driver.confirm.mp3"
+    },
+    {
+      "audioMomentId": "ch03.s01.driver.path",
+      "chapterId": "ch03",
+      "sceneId": "ch03.s01.arrival-leatherhead",
+      "speaker": "DRIVER",
+      "text": "“The footpath over the fields is shorter.”",
+      "audioPath": "/assets/audio/case01/ch03/story/ch03.s01.driver.path.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s01.narrator.01",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s01",
+      "speaker": "Watson (narrator)",
+      "text": "I stood at our upstairs window. Across the road, Dr Roylott was shouting at the boy who drove his carriage. The boy could hardly open the heavy gate.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s01.narrator.01.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s01.narrator.02",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s01",
+      "speaker": "Watson (narrator)",
+      "text": "The carriage went on. A few minutes later, a light came on among the trees. It was in the sitting room.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s01.narrator.02.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s01.holmes.03",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s01",
+      "speaker": "HOLMES",
+      "text": "“Watson, there is real danger tonight. I have doubts about taking you with me.”",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s01.holmes.03.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s01.watson.04",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s01",
+      "speaker": "WATSON",
+      "text": "“Can I help?”",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s01.watson.04.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s01.holmes.05",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s01",
+      "speaker": "HOLMES",
+      "text": "“You can.”",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s01.holmes.05.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s02.holmes.01",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s02",
+      "speaker": "HOLMES",
+      "text": "“Helen told me that Julia could smell the doctor’s cigar in her room. So I expected to find a small opening between the rooms.”",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s02.holmes.01.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s02.watson.02",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s02",
+      "speaker": "WATSON",
+      "text": "“And we found one. But why put a bell rope beside it?”",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s02.watson.02.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s02.holmes.03",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s02",
+      "speaker": "HOLMES",
+      "text": "“Did you notice the bed? It was fixed to the floor. Julia could never move it away from the rope and the opening.”",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s02.holmes.03.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s02.narrator.04",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s02",
+      "speaker": "Watson (narrator)",
+      "text": "I tried to picture the room again.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s02.narrator.04.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s03.narrator.01",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s03",
+      "speaker": "Watson (narrator)",
+      "text": "At about nine the lights went out. At eleven a bright light appeared in the middle window.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s03.narrator.01.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s03.holmes.02",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s03",
+      "speaker": "HOLMES",
+      "text": "“That is our signal.”",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s03.holmes.02.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s03.narrator.03",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s03",
+      "speaker": "Watson (narrator)",
+      "text": "We crossed the road and went through a gap in the park wall. On the lawn, something rushed out of the bushes. I nearly cried out. Holmes took my wrist.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s03.narrator.03.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s03.holmes.04",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s03",
+      "speaker": "HOLMES",
+      "text": "“The baboon!”",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s03.holmes.04.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s03.narrator.05",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s03",
+      "speaker": "Watson (narrator)",
+      "text": "We took off our shoes and climbed through the open window. Holmes closed the shutters and put the lamp on the table.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s03.narrator.05.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s03.narrator.06",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s03",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes sat on the edge of the bed with his cane. He had some matches and a short candle. I sat in a chair and put my revolver on the corner of the table.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s03.narrator.06.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s04.holmes.01",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s04",
+      "speaker": "HOLMES",
+      "text": "“Stay awake. Make no sound. They could see a light through the opening.”",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s04.holmes.01.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s04.narrator.02",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s04",
+      "speaker": "Watson (narrator)",
+      "text": "He put out the lamp. I could not even see the bed.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s04.narrator.02.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s04.narrator.03",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s04",
+      "speaker": "Watson (narrator)",
+      "text": "A bird called outside. Later I heard a noise like a cat near the window. Far away, the church clock rang every fifteen minutes.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s04.narrator.03.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s04.narrator.04",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s04",
+      "speaker": "Watson (narrator)",
+      "text": "Midnight. One. Two. Three. I sat with my eyes open in the dark.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s04.narrator.04.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s05.narrator.01",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s05",
+      "speaker": "Watson (narrator)",
+      "text": "For a second, I saw light at the small opening. Then it was dark again. I could smell burning oil and hot metal. Something moved softly in the next room.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s05.narrator.01.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s05.narrator.02",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s05",
+      "speaker": "Watson (narrator)",
+      "text": "For half an hour I heard nothing more. The smell grew stronger.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s05.narrator.02.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s05.narrator.03",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s05",
+      "speaker": "Watson (narrator)",
+      "text": "Then came a very soft, steady sound. It was like steam coming out of a kettle.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s05.narrator.03.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s06.narrator.01",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s06",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes sprang up. As he struck a match, I heard a low, clear whistle. He hit at the bell rope with his cane again and again.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s06.narrator.01.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s06.holmes.02",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s06",
+      "speaker": "HOLMES",
+      "text": "“Did you see it, Watson?”",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s06.holmes.02.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s06.narrator.03",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s06",
+      "speaker": "Watson (narrator)",
+      "text": "The sudden light hurt my eyes. I could see Holmes and his cane, but I could not see what he was hitting.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s06.narrator.03.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s06.narrator.04",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s06",
+      "speaker": "Watson (narrator)",
+      "text": "He stopped. He was watching the small opening. Then a terrible cry came from the next room. After that, silence.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s06.narrator.04.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s07.narrator.01",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s07",
+      "speaker": "Watson (narrator)",
+      "text": "Holmes lit the lamp. I took my revolver and followed him into the corridor.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s07.narrator.01.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s07.narrator.02",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s07",
+      "speaker": "Watson (narrator)",
+      "text": "He knocked twice on Dr Roylott’s door.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s07.narrator.02.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s07.narrator.03",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s07",
+      "speaker": "Watson (narrator)",
+      "text": "No one answered.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s07.narrator.03.mp3"
+    },
+    {
+      "audioMomentId": "ch04.s07.narrator.04",
+      "chapterId": "ch04",
+      "sceneId": "ch04.s07",
+      "speaker": "Watson (narrator)",
+      "text": "I had a question. I did not yet have proof.",
+      "audioPath": "/assets/audio/case01/ch04/story/ch04.s07.narrator.04.mp3"
+    },
+    {
+      "audioMomentId": "ch05.s01.narrator.01",
+      "chapterId": "ch05",
+      "sceneId": "ch05.s01",
+      "speaker": "Watson (narrator)",
+      "text": "No answer. Holmes put his hand on the door handle.",
+      "audioPath": "/assets/audio/case01/ch05/story/ch05.s01.narrator.01.mp3"
+    },
+    {
+      "audioMomentId": "ch05.s01.narrator.02",
+      "chapterId": "ch05",
+      "sceneId": "ch05.s01",
+      "speaker": "Watson (narrator)",
+      "text": "In that moment, the sounds of the night came back to me. I tried to put them in order.",
+      "audioPath": "/assets/audio/case01/ch05/story/ch05.s01.narrator.02.mp3"
+    },
+    {
+      "audioMomentId": "ch05.s02.narrator.01",
+      "chapterId": "ch05",
+      "sceneId": "ch05.s02",
+      "speaker": "Watson (narrator)",
+      "text": "Julia had tried to tell Helen something. We had her last words, but what did they mean?",
+      "audioPath": "/assets/audio/case01/ch05/story/ch05.s02.narrator.01.mp3"
+    },
+    {
+      "audioMomentId": "ch05.s02.narrator.02",
+      "chapterId": "ch05",
+      "sceneId": "ch05.s02",
+      "speaker": "Watson (narrator)",
+      "text": "I wanted to be sure of one thing. Which parts of my story could I prove?",
+      "audioPath": "/assets/audio/case01/ch05/story/ch05.s02.narrator.02.mp3"
+    }
+  ]
+}

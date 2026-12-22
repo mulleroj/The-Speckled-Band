@@ -11,7 +11,7 @@ function createWorkingLink(state) {
   return state.activityState?.[EVIDENCE_CONNECTION_ACTIVITY_ID]?.links?.find(link => link.id === EVIDENCE_CONNECTION_ID) || null;
 }
 
-export function renderEvidenceConnections(container, state, { surface = 'scene', onSave = () => {}, onRemove = () => {}, onContinue = () => {} } = {}) {
+export function renderEvidenceConnections(container, state, { surface = 'scene', readOnly = false, onSave = () => {}, onRemove = () => {}, onContinue = () => {} } = {}) {
   const existing = createWorkingLink(state);
   const acquiredIds = surface === 'board'
     ? new Set(state.chapterId === 'ch02' ? state.chapters?.ch01?.clues || [] : state.clues || [])
@@ -98,6 +98,14 @@ export function renderEvidenceConnections(container, state, { surface = 'scene',
     actions.append(continueButton);
     section.append(actions);
   } else if (existing && visibleEvidenceIds.length === evidenceIds.length) {
+    if (readOnly) {
+      const note = document.createElement('p');
+      note.className = 'board-intro';
+      note.textContent = 'Saved in Chapter I. Return there to change this link.';
+      section.append(note);
+      container.append(section);
+      return section;
+    }
     const removeButton = document.createElement('button');
     removeButton.type = 'button';
     removeButton.className = 'mini-btn connection-remove';

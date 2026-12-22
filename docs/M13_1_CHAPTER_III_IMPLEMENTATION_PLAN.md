@@ -1,0 +1,137 @@
+# M13.1 – Implementační plán Chapter III
+
+**Projekt:** The Speckled Band  
+**Datum:** 2026-10-24  
+**Typ výstupu:** implementační plán; v tomto milníku nebyl implementován runtime.
+
+## 1. Výchozí ověřený stav a hranice podkladů
+
+- M12.4 uvádí automatizované přehrání 53/53 audio momentů Chapter II a regresi 84/84. Zdejší cíl je plánování Chapter III; testy nebyly znovu spouštěny.
+- `src/content/ch03.js` obsahuje šest uspořádaných scénických kontraktů, pět aktivit, jednu skupinu podpůrných Watsonových odpovědí, volitelný pohled v S01, sedm evidence kontraktů a 70 záznamů audio provenience. Jde o obsahová data, nikoli aktivní scénovou implementaci.
+- `caseManifest` stále označuje Chapter III `planned` s prázdným `entrySceneId` a `sceneIds`; `sceneRegistry` připojuje pouze Chapter I/II; `main.js` mountuje pouze jejich views. `startChapter` přijímá jen `ready` kapitoly a serializátor/migrace save v3 validují jen `ch01`/`ch02`.
+- Audit M12.3 mapuje audio 70/70 na data `ch03.js`; to samo o sobě nezajišťuje runtime spouštěč. Zachovat výběry i statusy provenience beze změny, zejména 35 `AUTHOR_REVIEW_SELECTION_ONLY`.
+- `SCRIPT_DRAFT.md`, `SCENE_MAP.md`, `EVIDENCE_PLAN.md` a `SOURCE_FIDELITY.md` jsou označeny `AUTHOR APPROVED – SCRIPT LOCKED`. `INTERACTION_DESIGN.md` je `DRAFT – AWAITING AUTHOR REVIEW`; jeho návrhy nesmějí přepsat uzamčenou strukturu ani se stát novými povinnými úlohami bez dalšího schválení.
+- Všech šest scénických ilustrací má samostatný `AUTHOR APPROVED – VISUAL LOCK`. Pro S03, S04 a S05 existují také odlišné schválené prázdné architektonické/interiérové mastery. Scénická ilustrace, location master a interakční hotspoty nejsou zaměnitelné.
+- M10.1 (S04), M10.2 (S03) a M10.3 (S05) jsou `AUTHOR APPROVED – UX PROTOTYPE LOCKED`. Každý lock výslovně omezuje schválení na izolovaný prototyp: nepovoluje produkční navigaci, save, Case File ani evidence granty. S03 prototyp nenahrazuje uzamčenou aktivitu `ch03.activity.map-windows`; S04/S05 prototypy nepřidávají nové povinné aktivity.
+- `src/view/investigation-room.js` je existující sdílený renderer; Chapter II má osvědčený vzor `render()` → story bloky/volby/aktivita → idempotentní `acquireEvidence()` → `transitionToScene()` a klikací `attachAudioControl()`. Jeho použití musí respektovat konkrétní M10 UX locky.
+- Počáteční pracovní strom obsahoval rozsáhlé změny a necommitované audio/visual WIP z předchozích milníků. Tento plán je dokumentační a nepředpokládá jeho úklid ani přepis.
+
+## 2. Pravidla společná pro všech šest scén
+
+1. Zdrojem hráčského textu a ID zůstává `SCRIPT_DRAFT.md` plus odpovídající data v `src/content/ch03.js`. Zachovat přesný text, pořadí, mluvčí, scény, choice/activity/evidence/event IDs. Nepřepisovat ani „vylepšovat“ dialogy.
+2. Volitelná interakce, odpověď, hotspot ani poslech samy o sobě nedokládají fakt. Každý ze sedmi důkazů vznikne pouze u svého `after-story-event` zdroje; `acquireEvidence()` zajistí idempotenci.
+3. Vždy ponechat čitelný text. Audio se spouští pouze po výslovném kliknutí přes existující `attachAudioControl`; nepřidávat autoplay ani povinnost poslouchat. Runtime výběr ID vychází z existujícího manifestu, bez přemapování variant či povýšení provenience.
+4. Zachovat posloupnost pozorovat → zaznamenat → usuzovat → ověřit, rozlišení Watsonova pozorování, Helenina svědectví a Holmesova testu. Nedávat předčasně do DOM/ARIA budoucí objekty nebo odpovědi. Žádná scéna neukazuje ani nevysvětluje příčinu Juliiny smrti.
+5. Všechny činnosti musí být dosažitelné tlačítkem, klávesnicí i dotykem; obraz má rovnocenný textový/akční seznam. Vynechání úlohy nesmí vynechat už vyprávěné podklady ani jejich zdrojové eventy.
+6. Nezměnit ověřené chování Chapter I/II. Testovat samostatně obsahový kontrakt, izolované preview a až později integrační vrstvu.
+
+## 3. Implementační specifikace scén
+
+### S01 — Arrival at Leatherhead
+
+- **Účel:** přenést Watsona a Holmese z londýnské cesty do Leatherhead a přirozeně ustavit dům a pěší přístup. Scéna končí příchodem k Heleně, ne vyšetřováním.
+- **Vstup / výstup:** vstupní scéna kapitoly, bez seed evidence a bez vstupních faktů. Výstup po řádném zobrazení příjezdu, otázky „Stoke Moran?“, potvrzení řidiče a cesty přes stile; navazuje S02. Přechod mimo kapitolu je pouze obsahový výstup v izolovaném preview až do integrace.
+- **Schválený text/dialogy:** `ch03.s01.narration.arrival`, `ch03.s01.narration.house`, Holmes `ch03.s01.holmes.question`, Driver `ch03.s01.driver.confirm`, `ch03.s01.driver.path`, Watson `ch03.s01.narration.path`. Jediná volitelná akce `ch03.s01.action.look-across-fields` odhalí shodný blok `narration.house`; není to otázka, větev ani evidence grant.
+- **Aktivita / evidence:** žádná z pěti aktivit, žádná evidence. Optional look je opakovatelný/neškodný a nesmí text nechtěně zdvojit ani měnit state postupu.
+- **Audio Moment ID (6):** `ch03.s01.narration.arrival`, `ch03.s01.narration.house`, `ch03.s01.holmes.question`, `ch03.s01.driver.confirm`, `ch03.s01.narration.path`, `ch03.s01.driver.path`.
+- **Vizuál:** schválená ilustrace `assets/visual/variants/scenes/stoke-moran/scene.case01.ch03-s01.arrival-leatherhead__v01__approved.png`. Nepřidávat novou generaci ani ilustraci jako nové lokace.
+- **Testy:** přesné pořadí/bloky a stabilní ID; look action ukazuje již definovaný obsah bez grantů/duplicit; bez autoplay; každé ze 6 tlačítek míří na své ID; vypnuté/odmítnuté audio ponechá příběh čitelný; ovládání funguje klávesnicí a na mobilu; scénu nelze omylem přeskočit nebo zaměnit s S02.
+
+### S02 — The Old Manor
+
+- **Účel:** shledání s Helenou, bezpečnostní plán a vnější pohled na Stoke Moran; úloha učí označit zdroj sdělení.
+- **Vstup / výstup:** z S01 po cestě přes pole. S02 končí po exteriéru a uzavření aktivity `observe-report`; obě přijatelné odpovědi pokračují do S03, chybný „proved“ výrok umožní retry nebo skip.
+- **Schválený text/dialogy:** `ch03.s02.narration.meet`, `ch03.s02.helen.welcome`, `ch03.s02.holmes.report-threat`, `ch03.s02.helen.realizes`, `ch03.s02.holmes.safety`; choice group `ch03.s02.choice-group.helen-response` se dvěma platnými ID `ch03.s02.choice.listen` / `stay-near` (Watsonova podpůrná odpověď + konkrétní Helenina odpověď); pak `narration.exterior`, `holmes.repairs`, `helen.repairs`. Uzamčený text zdůrazňuje, že Helenina obava o opravách je její názor, nikoli dokázaný plán.
+- **Aktivita:** `ch03.activity.observe-report`, prompt `ch03.s02.prompt.source`. Přijmout `ch03.s02.source.scaffold` i `source.helen-belief`; `source.proved` dává přesnou jemnou korekci a retry. Skip zachová plné vyprávění. Watsonovy odpovědi před tímto úkolem nejsou skórované.
+- **Evidence:** žádná; nepřevádět Helenino vysvětlení ani venkovní popis na novou kartu.
+- **Audio Moment ID (12):** `ch03.s02.narration.meet`, `ch03.s02.helen.welcome`, `ch03.s02.holmes.report-threat`, `ch03.s02.helen.realizes`, `ch03.s02.holmes.safety`, `ch03.s02.choice-group.helen-response.listen.watson`, `ch03.s02.choice-group.helen-response.listen.helen-reply`, `ch03.s02.choice-group.helen-response.stay-near.watson`, `ch03.s02.choice-group.helen-response.stay-near.helen-reply`, `ch03.s02.narration.exterior`, `ch03.s02.holmes.repairs`, `ch03.s02.helen.repairs`.
+- **Vizuál:** `assets/visual/variants/scenes/stoke-moran/scene.case01.ch03-s02.old-manor__v01__approved.png`. Pro kontinuitu použít také schválené S03 pohledy pouze jako autoritativní reference; nenahrazovat jimi S02 obraz.
+- **Testy:** obě podpůrné volby vedou stejným směrem; validní volby úlohy pokračují; chybná odpověď retry; skip zachová celý text; audio varianty Watson/Helen se zobrazí jen po příslušné volbě a odpovídají vybraným ID; žádná evidence; žádný spoiler při přímém reloadu.
+
+### S03 — The Three Windows
+
+- **Účel:** popsat správnou orientaci domu, oddělit přímý pohled od Helenina potvrzení a ověřit jen konkrétní shutter test; vstoupit do prostřední místnosti, nikoli do Heleniny bývalé místnosti.
+- **Vstup / výstup:** po S02. Před přechodem do S04 musí být přehratelný/zobrazený kompletní shutter test, aktivita `map-windows` buď přijata nebo přeskočena a příslušný zdrojový recap v případě skipu. Nevázat pokračování na přesné kliknutí na obrázek.
+- **Schválený text/dialogy:** `ch03.s03.narration.windows`, `holmes.map`, `helen.map`, `holmes.close-shutters`, `narration.shutter-test`, `holmes.shutter-result`, `holmes.corridor-question`, `helen.corridor`, `narration.entry`. Místnostní pořadí od hlavního bloku: Roylott → Julia (prostřední, nyní Helenina) → Helenina bývalá místnost. Tu Holmes odmítne prohledat.
+- **Aktivita:** `ch03.activity.map-windows`, prompt `ch03.s03.prompt.room-order`; správná odpověď `ch03.s03.order.roylott-julia-helen`, dvě konkrétní chybné volby retry, neomezené opakování/skip. S03 M10.2 prototyp je samostatně schválená UX explorace s pozičními názvy levé/prostřední/pravé okno; nepřisuzovat jména osob podle hotspotu a nenahrazovat jím tuto skriptovou aktivitu.
+- **Evidence / přesné eventy:** `bedroom-windows` po `ch03.s03.event.windows` / `ch03.s03.narration.windows` (Watsonova přímá observace); `room-order-report` po `ch03.s03.event.room-order` / `helen.map` (Helenino svědectví); `julia-room-shutters` po `ch03.s03.event.shutter-test` / `holmes.shutter-result` (Holmesův konkrétní test). Zápis je nezávislý na odpovědi či hotspotu, idempotentní; karta nesmí tvrdit, že všechny cesty byly nemožné.
+- **Audio Moment ID (9):** `ch03.s03.narration.windows`, `ch03.s03.holmes.map`, `ch03.s03.helen.map`, `ch03.s03.holmes.close-shutters`, `ch03.s03.narration.shutter-test`, `ch03.s03.holmes.shutter-result`, `ch03.s03.holmes.corridor-question`, `ch03.s03.helen.corridor`, `ch03.s03.narration.entry`.
+- **Vizuál:** schválená ilustrace `assets/visual/variants/scenes/stoke-moran/scene.case01.ch03-s03.three-windows__v01__approved.png`; samostatný master `assets/visual/masters/locations/stoke-moran/loc.case.speckled-band.stoke-moran.occupied-wing-facade.master__v01__approved.png` a UX prototyp M10.2. Master je geometrická reference, ne náhrada příběhové ilustrace. Zachovat tři lawn-facing okna a společnou chodbu na opačné straně.
+- **Testy:** geometrie/poziční jména, focus/klávesnice/dotyk a alternativní seznam dle M10.2; skrytí pozorování do správné chvíle; správná klasifikace tří karet, grant po eventu a deduplikace; oba chybné pokusy, správná volba a skip; žádný přístup k Helenině bývalé místnosti; přesný audio event/path; scroll/responsive/reduced motion.
+
+### S04 — Unusual Details
+
+- **Účel:** zachytit detaily prostřední ložnice, připisovat Heleně její přesvědčení/datum a Holmesovi závěr konkrétního testu; nezjišťovat pozdější řešení.
+- **Vstup / výstup:** z S03 po vstupu do prostřední (bývalé Juliiny) místnosti. Odchod následuje po dokončení zdrojových větví a aktivitě `rope-provenance` přijaté/skip; S05 je Roylottův pokoj.
+- **Schválený text/dialogy:** `ch03.s04.narration.room`, `holmes.rope-question`, `helen.rope-belief`, `holmes.ventilator-date-question`, `helen.ventilator-date`, pak `narration.rope-test`, `watson.no-bell`, `holmes.no-wire`, `holmes.identifies-opening`, `narration.question`. Helenino „thought“ a přibližné „two years“ zůstává svědectvím, nikoli výsledkem Watsonovy inspekce.
+- **Aktivita:** `ch03.activity.rope-provenance`, prompt `ch03.s04.prompt.rope-source`; správná volba `ch03.s04.rope.helen-belief`; observation/verified volby dostanou danou korekci a retry; skip ponechá stejný příběh i události.
+- **Evidence:** `julia-room-bell-rope` po `ch03.s04.event.rope-test` / `holmes.no-wire`; `julia-room-ventilator` po `ch03.s04.event.identify-opening` / `holmes.identifies-opening`. Obojí oddělit jako dva zdrojové eventy; Helenin názor a datum nekopírovat na Watsonovu kartu.
+- **Audio Moment ID (10):** `ch03.s04.narration.room`, `ch03.s04.holmes.rope-question`, `ch03.s04.helen.rope-belief`, `ch03.s04.holmes.ventilator-date-question`, `ch03.s04.helen.ventilator-date`, `ch03.s04.narration.rope-test`, `ch03.s04.watson.no-bell`, `ch03.s04.holmes.no-wire`, `ch03.s04.holmes.identifies-opening`, `ch03.s04.narration.question`.
+- **Vizuál:** schválená ilustrace `assets/visual/variants/scenes/stoke-moran/scene.case01.ch03-s04.unusual-details__v01__approved.png`; oddělený master `assets/visual/masters/locations/stoke-moran/loc.case.speckled-band.stoke-moran.julias-bedroom-interior.master__v01__approved.png`; M10.1 zamčený prototyp. Nezobrazit ani nepojmenovat připevnění postele ani spojení lana/otvoru jako příčinu. M10.1 otázky jsou prototypový UX copy; nepřidávat jimi novou povinnou aktivitu nad uzamčenou rope-provenance.
+- **Testy:** mluvené zdroje a časové tvrzení zůstanou Heleně; pozorování vs. test; skip/retry; dva eventy grantnou po zdrojových blocích a jen jednou; M10.1 keyboard/focus/mobile/reduced motion, bez evidence/save zápisu z hotspotu; nedochází k předčasnému vysvětlení otvoru/lana; 10 ID/audio paths.
+
+### S05 — Roylott's Room
+
+- **Účel:** v původním pořadí vyprávět safe, svědectví o papírech/zvířatech, mléko, Holmesovu zkoušku židle a neutrálně popsanou smyčku na bičíku. Watson nezná výsledek Holmesovy židle a nikdo nezná účel předmětů.
+- **Vstup / výstup:** z prostřední ložnice. Story body musí proběhnout v pořadí z `SCRIPT_DRAFT`/M10.3 phases: safe → contextual saucer → chair (výsledek Watsonovi neprozrazen) → lash → úloha → Holmesova žádost odejít na lawn. Potom S06.
+- **Schválený text/dialogy:** `narration.enter`, `narration.safe`, `holmes.safe-question`, `helen.safe-report`, `holmes.safe-followup`, `helen.safe-memory`, `holmes.cat-in-safe`, `helen.cat-in-safe`, `holmes.milk-notice`, `narration.milk`, `helen.animals`, `holmes.chair-intro`, `narration.chair`, `holmes.chair-result`, `narration.chair-limit`, `holmes.notice-lash`, `narration.lash`, `holmes.ask-lash`, `watson.lash-answer`, `holmes.leave`. Zachovat safe zavřený; Heleniny vzpomínky/zpráva o zvířatech jsou citovaná svědectví. M10.3 čtyřfázový prototyp smí řídit dostupnost explorace, nikoli přepisovat story pořadí nebo odkrývat pozdější objekty předčasně.
+- **Aktivita:** `ch03.activity.record-objects`, prompt `ch03.s05.prompt.objects`, po lash-answer. Přijmout pouze neutrální `ch03.s05.objects.neutral`; zvířecí a „solution“ volba dávají konkrétní retry; skip zachová oba zdrojové eventy.
+- **Evidence:** `roylott-room-milk-saucer` po `ch03.s05.event.milk` / `narration.milk` (pouze přímé pozorování sauceru); `roylott-room-looped-lash` po `ch03.s05.event.lash` / `narration.lash` (neutrální tvar/umístění). Ani klik, answer ani skip nesmí měnit grant timing; zvířata, safe contents, výsledek židle a účel smyčky nejsou nové karty.
+- **Audio Moment ID (20):** `ch03.s05.narration.enter`, `ch03.s05.narration.safe`, `ch03.s05.holmes.safe-question`, `ch03.s05.helen.safe-report`, `ch03.s05.holmes.safe-followup`, `ch03.s05.helen.safe-memory`, `ch03.s05.holmes.cat-in-safe`, `ch03.s05.helen.cat-in-safe`, `ch03.s05.holmes.milk-notice`, `ch03.s05.narration.milk`, `ch03.s05.helen.animals`, `ch03.s05.holmes.chair-intro`, `ch03.s05.narration.chair`, `ch03.s05.holmes.chair-result`, `ch03.s05.narration.chair-limit`, `ch03.s05.holmes.notice-lash`, `ch03.s05.narration.lash`, `ch03.s05.holmes.ask-lash`, `ch03.s05.watson.lash-answer`, `ch03.s05.holmes.leave`.
+- **Vizuál:** schválená příběhová ilustrace `assets/visual/variants/scenes/stoke-moran/scene.case01.ch03-s05.roylott-room__v01__approved.png`; oddělený master `assets/visual/masters/locations/stoke-moran/loc.case.speckled-band.stoke-moran.roylotts-bedroom-interior.master__v01__approved.png`; samostatný UX prototype M10.3. Rozlišit narativní obrázek a interaktivní master. M10.3 master/fáze mají safe, contextual milk, plain chair, lash; saucer nemá vlastní drobný hotspot. Zkontrolovat zobrazený crop i image alt tak, aby interakční fáze neprozrazovaly pozdější objekt přes DOM/ARIA; samotný statický schválený obrázek ale zůstává dle visual locku.
+- **Testy:** všechny čtyři M10.3 fáze ve správném pořadí, dostupnost pouze aktuálního detailu, safe se nikdy neotevře, milk jako contextual action, židle neodhalí Holmesův výsledek, lash bez účelu; granty timing/idempotence a skip; přesné pořadí/ID a všech 20 audio paths; obrazový crop, textový seznam, touch target, keyboard/focus, mobil a reduced motion.
+
+### S06 — Before Nightfall
+
+- **Účel:** uzavřít kapitolu denným bezpečnostním plánem z lawn/Crown, zachovat nejistotu o Juliině smrti a skončit před večerním přesunem či noční hlídkou.
+- **Vstup / výstup:** z S05 ven na lawn. Po vysvětlení plánu a rozhovoru u Crown přejde do závěrečné aktivity `question-to-carry`; jakákoli platná/revidovaná otázka nebo skip uzavře Chapter III. Neotevírá Chapter IV ani noční scénu.
+- **Schválený text/dialogy:** `ch03.s06.narration.lawn`, `holmes.advice`, `helen.agrees`, `holmes.crown-question`, `helen.crown`, `holmes.window-visible-question`, `helen.window-visible`, `holmes.plan`, `helen.move`, `holmes.watch-plan`, `helen.ask-cause`, `holmes.withhold`, `narration.crown`. Vyslovit celý lamp/shutters/hasp/move/watch plán beze změny a bez zobrazení jeho noční realizace.
+- **Aktivita:** `ch03.activity.question-to-carry`, prompt `ch03.s06.prompt.question`. Tři choices `ch03.s06.question.signal`, `.rooms`, `.unknown` jsou všechny validní, skóre ani evidence nevytváří, lze je revidovat nebo přeskočit.
+- **Evidence:** žádná; plán není nová Case File skutečnost.
+- **Audio Moment ID (13):** `ch03.s06.narration.lawn`, `ch03.s06.holmes.advice`, `ch03.s06.helen.agrees`, `ch03.s06.holmes.crown-question`, `ch03.s06.helen.crown`, `ch03.s06.holmes.window-visible-question`, `ch03.s06.helen.window-visible`, `ch03.s06.holmes.plan`, `ch03.s06.helen.move`, `ch03.s06.holmes.watch-plan`, `ch03.s06.helen.ask-cause`, `ch03.s06.holmes.withhold`, `ch03.s06.narration.crown`. Odpovědi k volitelné závěrečné aktivitě zůstávají textové, protože jim audio mapování nepřiděluje další momenty.
+- **Vizuál:** schválená denní ilustrace `assets/visual/variants/scenes/stoke-moran/scene.case01.ch03-s06.before-nightfall__v01__approved.png`; záběr nesmí změnit den na noc, ukázat rozsvícenou lampu ani přesun Heleny.
+- **Testy:** přesná délka plánu a jeho textové audio; všechny tři otázky lze měnit bez score/evidence; skip; žádná příčina/řešení; chapter complete až na konci; žádná noční scéna, transfer ani implicitní start Chapter IV.
+
+## 4. Minimální technický návrh
+
+### Co znovu použít
+
+- Beze změny použít datové kontrakty `chapterThree`, existující JSON audio manifest a `attachAudioControl()` / `stopSceneAudio()`.
+- Pro běžné story/choice/activity rendering navázat na přístup `src/view/ch02-view.js`: malé render funkce, sémantické buttony, žádné generické autoplay.
+- Pro investigativní UI S03–S05 znovu použít `mountInvestigationRoom()` a M10.1–M10.3 lockované varianty/preview; modul již poskytuje oddělení hotspotů a textového seznamu, zaměnitelnou odpověď a alternativní ovládání. Nepřipojovat z preview jejich lokální fáze přímo do save/Case File; produkční story orchestrátor rozhoduje, kdy fázi zpřístupnit.
+- Pro důkazy rozšířit existující `evidenceRegistry`/`acquireEvidence()` a Case File/Evidence Board místo dalšího úložiště. U eventů využít stabilní `sourceBlockId`/`evidenceEventId`; grant je až po narativním zdrojovém bloku a opakované vykreslení jej nesmí duplikovat.
+- U navigace/state držet šest ID v `chapterThree.sceneIds`; skákat pouze sekvenčně, odpovědi nikdy nestanoví alternativní canon.
+
+### Rozhodnutí před napojením do aplikace
+
+Aktuální save v3 serializuje explicitní allowlist; chapter history v migraci omezuje na `ch01/ch02`. Chapter III obsahuje stable choice/event IDs, revise/skip a transient stavy investigací. Před produkční integrací vypracovat malý save decision: které volby a dosažené eventy musejí přežít reload, jak se validují proti stable IDs a jak zachovat dosavadní historie/Teacher Mode. Nepřidávat neurčené `activityState` do v3 snapshotu a nespoléhat, že stávající validator uloží libovolné choice keys. Pokud v3 nerozšířitelný bez porušení kompatibility, navrhnout explicitní migration/version gate; implementovat ji až po samostatném odsouhlasení. U event-driven evidence případně ukládat completed event IDs atomicky se stejným grantem, aby reload mezi zobrazením repliky a kartou nedal kartu dvakrát ani ji neztratil.
+
+### Izolace před aktivací
+
+Počáteční vertical slice a postupné scény se staví v lokálním harnessu/previews, nikoli přes `main.js`, chapter menu, `caseManifest.status` nebo produkční state router. Všechny preview testy budou nad content/view a lokálním memory state; nesmějí zapisovat do reálného save, evidence registry nebo exportovat runtime assets. Teprve po všech šesti scénách, save rozhodnutí a celé QA samostatná integrační brána propojí engine, evidence, Case File, menu a runtime. Status zůstává `planned` a vstup hráče blokovaný až do výslovné autorizace aktivačního kroku. Izolované preview není důkaz aktivované nebo persistence-ready kapitoly.
+
+## 5. Rozdělení implementace do ověřitelných etap
+
+| Etapa | Rozsah a výstupní soubory (návrh) | Závislosti | Akceptace / testy | Podmínka pokračování |
+|---|---|---|---|---|
+| **1 — S01 vertikální řez** | `src/view/ch03-view.js` pouze pro mount/render S01; `previews/m13.1-ch03-s01/index.html`; `tests/ch03-s01.test.cjs`. Použít `chapterThree.story.s01Opening/s01Arrival`, volitelný look, 6 audio controls a schválený S01 PNG. Harness není linkovaný do main app/menu; state pouze v paměti, bez save/event grantů. | Schválená S01 copy/art, runtime audio manifest, existující server/Playwright fixture. | Render testy pro přesné pořadí/IDs, action reveal, audio path/no autoplay/denied audio, keyboard/touch/viewport, zero save writes/evidence, žádný link do produkční Chapter III. | S01 projde review (copy lock, a11y, crop, všechny 6 audio IDs). Testy Chapter I/II zelené. Jinak se další scene nepřidává. |
+| **2 — S02 a textové aktivity** | Rozšířit `ch03-view.js` + preview; `tests/ch03-s02.test.cjs`. Implementovat obě Watsonovy odpovědi, exteriér a `observe-report` s 2 accepted / 1 retry / skip. 12 audio momentů. | Etapa 1 hotová; zamčené S02 copy/art; návrh M08 interaction design jen jako draft, bez převzetí neschválených UX prvků. | Obě volby bez větvení kánonu; retry/skip a text; audio choice variant, žádný grant; accessible status/focus. | S02, její všechny varianty a save-neutrální preview projdou cílenými testy. |
+| **3 — S03, 3 okna a zdrojové důkazy** | Rozšířit chapter preview; reuse `investigation-room.js`; `tests/ch03-s03.test.cjs`; přidat do preview testovací evidence projection (nikoli produkční registry). Implementovat M10.2 positional exploration a samostatnou `map-windows` aktivitu. 9 audio. | Etapa 2; M10.2 prototype lock + approved scene/master; evidence event contract v `ch03.js`. | 3 eventy vážou na narativní bloky, idempotentní i při skip/hotspot opakování; odpovědi jen testují room-order testimony; žádné přiřazení osob přes hotspot, žádná bývalá místnost; M10.2 focus/viewport tests. | Všechny 3 evidence statusy/copy i 9 audios ověřeny; žádný evidence grant z volby/hotspotu. |
+| **4 — S04, middle room** | Přidat S04 do harnessu; reuse M10.1/shared renderer; `tests/ch03-s04.test.cjs`. Implementovat rope-provenance a 2 evidence eventy. 10 audio. | Etapa 3; schválená S04 art + Julia's Room master; M10.1 UX lock. | Helenino přesvědčení/datum zůstává testimony, observation a Holmes test se oddělují; grants až po naraci; retry/skip; bez fixed-bed spoileru či extra mandatory question. | Copy, dvě eventy, hotspot/text list a všech 10 audios PASS. |
+| **5 — S05, staged Roylott room** | Přidat S05; znovu použít pouze zamčené M10.3 presentation/detail phases řízené story progress; `tests/ch03-s05.test.cjs`. Implementovat source grants pro saucer/lash a uzamčenou record-objects aktivitu. 20 audio. | Etapa 4; approved narrative art + distinct Roylott-room master + M10.3 lock. | Přísné pořadí phase; targety pozdějších objektů nejsou dříve v DOM/ARIA; safe zůstává zavřený; neodhalit chair result/animal/účel; grants nezávislé na odpovědi a idempotentní; 20 audio paths; mobile/a11y. | Projde full staged object průchod i retry/skip s nulovým spoilerem či duplicitou karet. |
+| **6 — S06 a uzavření preview** | Přidat lawn/Crown, activity `question-to-carry` a preview ending; `tests/ch03-s06.test.cjs`; aktualizovat pouze Chapter III preview/plan dokumentaci podle skutečných chyb. 13 audio. | Etapa 5; approved S06 art/copy; žádná Chapter IV runtime závislost. | Tři otázky all-valid/revisable, skip, žádná evidence, přesně končí před noční hlídkou; 13 audios; bez odkazu do budoucí kapitoly. | Kompletní izolovaný 6-scénový průchod, všech 70 ID/path a 7 důkazních eventů podle source; full 84+ regresní sada beze změny ch01/ch02. |
+| **7 — Integrační návrh a read-only go/no-go** | Samostatně rozhodnout save verzi/validaci, event idempotenci, hráčskou dostupnost a integration allowlist. Teprve po schválení scope připravit implementační diff pro `src/content/case.js`, `scene-registry.js`, `engine/state.js`, `main.js`, chapter menu, `evidence.js`, Case File/Evidence Board a skutečné runtime tests. Bez player unlock v této etapě. | Všech šest preview etap PASS; M13 save/persistence design decision; žádný nevyřešený story/UX review. | Ověřit migraci starých save včetně v3, ch01/ch02 round trip, corrupted input, Chapter III valid states, deep-link/menu gating, Evidence/Board filtraci, 70 audios, plný scénář, regresní/mobile/a11y a žádný runtime 404. | Teprve kompletní integrační QA dovolí požádat o oddělené schválení statusu `ready`/aktivace. Bez něj nechat veřejnou kapitolu `planned` a start zamítnutý. |
+
+**Přesné files výše jsou navržené allowlisty pro budoucí etapy, nikoli změny tohoto M13.1.** Pokud se při etapě ukáže nutnost změnit uzamčený text, nové aktivity, asset, schema širší než chapter-local validace nebo Evidence Board s novým store, zastavit se na design review místo rozšiřování scope.
+
+## 6. Akceptační brány napříč etapami
+
+- Audio celkem: **6 + 12 + 9 + 10 + 20 + 13 = 70** momentů, po jedné unikátní vazbě na přidělený obsahový blok/choice reply podle M12.3 audit. Kontrola zachová existující evidence statusy a přesné runtime paths; nové audio se negeneruje.
+- Evidence celkem přesně **7**: 3 v S03, 2 v S04, 2 v S05. Volby, kliknutí/hotspot, skóre ani poslech nesmějí být grant triggerem.
+- Aktivita celkem přesně **5**, plus jediný optional look v S01 a dvě nehodnocené podpůrné Watsonovy odpovědi v S02. Nezavádět bývalé check-list úlohy z návrhů ani změněný počet.
+- Před přechodem do integrační etapy: všech 6 scene preview průchodů, validní/chybné/skip/revise cesty, status a textové zdroje karet, zamítnuté audio, scene transitions, refresh/reset, preview evidence list, klávesnice, screen reader status, touch/mobile, reduced motion; žádné změny aktivních ch01/ch02 snapshots.
+- Před skutečným `ready`: migration decision + test matrix, produkční URL/audio HTTP behavior a velikost, kompletní regresní testy a author/release approval. Obsahové a vizuální locky samy o sobě nejsou souhlas s Chapter III aktivací.
+
+## 7. Změny tohoto milníku
+
+Vytvořen pouze tento plán: `docs/M13_1_CHAPTER_III_IMPLEMENTATION_PLAN.md`. Nebyl změněn žádný scénář, runtime kód, audio, vizuál, save, menu, manifest ani test. Nebyla aktivována Chapter III a existující Git WIP zůstal zachován.

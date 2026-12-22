@@ -9,3 +9,31 @@ coverage/
 npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Local snapshots, production work files and disposable QA output.
+/backups/
+/artifacts/*
+# Story audio, review variants and test fixtures used by the book.
+!/artifacts/audio-runtime/
+!/artifacts/m17-1-voice-pilot/
+!/artifacts/m17-3-ch04-voices/
+!/artifacts/m18-1-ch05-voices/
+!/artifacts/m19-ch01-voices/
+/artifacts/*/*
+!/artifacts/audio-runtime/M12_3_AUDIO_PROVENANCE_AUDIT.json
+!/artifacts/audio-runtime/M17_2_CH04_SELECTION.json
+!/artifacts/audio-runtime/M17_5_CH04_SELECTION.json
+!/artifacts/audio-runtime/M18_2_CH05_SELECTION.json
+!/artifacts/m*-*voice*/*.mp3
+!/artifacts/m*-*voice*/manifest.json
+!/artifacts/m17-8-effects/
+!/artifacts/m17-8-effects/soft-v1.wav
+!/artifacts/m17-8-effects/old-whistle.wav
+!/artifacts/m17-8-effects/old-knocks.wav
+
+# Local credentials and keys.
+.npmrc
+*.pem
+*.p12
+*.pfx
+*.key

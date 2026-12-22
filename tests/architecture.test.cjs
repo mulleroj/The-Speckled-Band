@@ -9,11 +9,11 @@ async function modules() {
   return { caseManifest, chapterOne, evidenceRegistry, ...chapterTwoModule, ...engine };
 }
 
-test('Chapter I and II data contracts are complete; future chapters contain no scenes', async () => {
+test('Chapter I and II data contracts are complete and linked chapters use separate scenes', async () => {
   const { caseManifest, chapterOne, validateContent } = await modules();
   assert.equal(validateContent(), true);
   assert.deepEqual(caseManifest.chapters.map(chapter => chapter.order), [1,2,3,4,5]);
-  assert.ok(caseManifest.chapters.filter(chapter => chapter.status === 'planned').every(chapter => chapter.entrySceneId === null && chapter.sceneIds.length === 0 && chapter.seedEvidenceIds.length === 0 && chapter.entryFacts.length === 0));
+  assert.ok(caseManifest.chapters.filter(chapter => chapter.status === 'linked').every(chapter => chapter.entrySceneId === null && chapter.sceneIds.length === 0 && chapter.seedEvidenceIds.length === 0 && chapter.entryFacts.length === 0));
   assert.ok(caseManifest.chapters.every(chapter => Array.isArray(chapter.seedEvidenceIds) && Array.isArray(chapter.entryFacts)));
   assert.equal(Object.keys(chapterOne.scenes).length, caseManifest.chapters[0].sceneIds.length);
   assert.equal(caseManifest.chapters.find(chapter => chapter.id === 'ch02').status, 'ready');

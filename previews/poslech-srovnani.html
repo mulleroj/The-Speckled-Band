@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srovnávací poslech · The Speckled Band</title>
+<style>
+*{box-sizing:border-box}body{margin:2rem auto;padding:0 1rem;max-width:48rem;color:#efe9d8;background:#102123;font:1rem/1.5 system-ui}
+h1,h2,blockquote{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(2rem,6vw,3rem);margin:.3rem 0}
+h2{margin-bottom:0}a,small,output{color:#efd095}section{border-top:1px solid #736746;margin:1.6rem 0}
+button,a{display:inline-block;padding:.8rem}button{background:#eed4a0;border:none;border-radius:4px;color:#102123;font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,audio:focus-visible{outline:3px solid white;outline-offset:3px}
+article{margin:.85rem 0;padding:1rem;background:#1a3032;border-left:3px solid transparent}
+article.playing{border-color:#f5c675}blockquote{margin:.6rem 0 1rem;font-size:1.2rem}audio{width:100%;display:block}
+header{position:sticky;top:0;background:#102123;padding:.6rem 0;z-index:1}output{margin-left:1rem}
+</style>
+<main>
+<small>THE BAKER STREET CASES &nbsp; / &nbsp; 01</small>
+<h1>Srovnávací poslech</h1>
+<p>Začni Watsonem 15–17. Sleduj, jestli vypravěč zní jako stejná osoba. Čísla odpovídají <a style="padding:0" href="m14.8-ch03-production/poslech-II.html">poslechovému listu kapitoly II</a>. Tady se hodnocení neukládá.</p>
+<header><button id="stop">Zastavit</button><output id="now" aria-live="polite"></output></header>
+</main>
+<script>
+const groups = [
+  [
+    "Watson · II / 15–17",
+    "Nejvýraznější rozdíl slyším při přechodu z 15 na 16. Sedmnáctka otevírá další scénu.",
+    [
+      [
+        "II · 15 · Watson (narrator)",
+        "assets/audio/case01/ch02/story/ch02.s01.narration.s01AfterChoice.04.mp3",
+        "As Helen gathered her veil, I opened my notebook. I paused over the empty page, searching for the right words."
+      ],
+      [
+        "II · 16 · Watson (narrator)",
+        "assets/audio/case01/ch02/story/ch02.s01.narration.s01Exit.01.mp3",
+        "Helen covered her face with her veil when she was ready to go. The door closed behind her. Holmes and I were left with a promise to meet—and a house we had not yet seen."
+      ],
+      [
+        "II · 17 · Watson (narrator)",
+        "assets/audio/case01/ch02/story/ch02.s02.narration.s02Opening.01.mp3",
+        "For a little while Holmes said nothing. He stood by the window, looking down at the street. I thought of the low whistle and the strange words Helen had repeated. The marks on her wrist gave me another question, but not an answer."
+      ]
+    ]
+  ],
+  [
+    "Watson · II / 5 a 10",
+    "Porovnej přízvuk a rytmus řeči.",
+    [
+      [
+        "II · 5 · Watson (narrator)",
+        "assets/audio/case01/ch02/story/ch02.s01.narration.s01Opening.05.mp3",
+        "Helen looked at him for a moment. Then she turned her hand. Five dark marks showed against her skin. Holmes did not touch her."
+      ],
+      [
+        "II · 10 · Watson (narrator)",
+        "assets/audio/case01/ch02/story/ch02.s01.narration.s01Opening.10.mp3",
+        "Holmes let the silence stand for a few seconds. Then he turned back to the matter of the house."
+      ]
+    ]
+  ],
+  [
+    "Holmes · II / 34–35",
+    "Poslední věta zní tišeji. Zkus, zda je dobře slyšet při stejné hlasitosti.",
+    [
+      [
+        "II · 34 · HOLMES",
+        "assets/audio/case01/ch02/story/ch02.s04.holmes.03.mp3",
+        "A neat demonstration, if one has no better argument."
+      ],
+      [
+        "II · 35 · HOLMES",
+        "assets/audio/case01/ch02/story/ch02.s04.holmes.05.mp3",
+        "I only hope our little client will not suffer for coming to us. Roylott has followed her."
+      ]
+    ]
+  ],
+  [
+    "Helen · III / U hostince",
+    "Krátká odpověď „Yes, it is.“ má nejnižší průměrnou úroveň v celé sadě.",
+    [
+      [
+        "III · Helen · 1",
+        "assets/audio/case01/ch03/story/ch03.s06.helen.agrees.mp3",
+        "“I will do so.”"
+      ],
+      [
+        "III · Helen · 2",
+        "assets/audio/case01/ch03/story/ch03.s06.helen.crown.mp3",
+        "“Yes, it is.”"
+      ],
+      [
+        "III · Helen · 3",
+        "assets/audio/case01/ch03/story/ch03.s06.helen.window-visible.mp3",
+        "“Certainly.”"
+      ]
+    ]
+  ]
+];
+const main = document.querySelector('main');
+const statusLine = document.querySelector('#now');
+let active = null;
+let queue = [];
+function stop(){
+  queue = [];
+  if(active){active.pause(); active.currentTime = 0;}
+  active = null;
+  statusLine.textContent = '';
+}
+document.querySelector('#stop').onclick = stop;
+function next(){
+  const clip = queue.shift();
+  if(!clip){statusLine.textContent = 'Konec ukázky';return;}
+  active = clip;
+  clip.play().catch(() => {
+    if(active === clip){stop();statusLine.textContent = 'Spusť repliku ručně.';}
+  });
+}
+function add(parent,tag,text){
+  const el = document.createElement(tag);
+  if(text)el.textContent = text;
+  parent.append(el);
+  return el;
+}
+for(const [title,description,items] of groups){
+  const group = add(main,'section');
+  add(group,'h2',title);
+  add(group,'p',description);
+  const start = add(group,'button','Přehrát za sebou');
+  start.setAttribute('aria-label','Přehrát za sebou · '+title);
+  const clips = items.map(([name,file,text])=>{
+    const row = add(group,'article');
+    add(row,'small',name);
+    add(row,'blockquote',text).lang = 'en';
+    const clip = add(row,'audio');
+    clip.preload = 'none';
+    clip.controls = true;
+    clip.src = '../'+file;
+    clip.setAttribute('aria-label',name);
+    clip.onplay = ()=>{
+      if(active !== clip){stop();active = clip;}
+      statusLine.textContent = name;
+      row.classList.add('playing');
+    };
+    clip.onpause = ()=>{
+      row.classList.remove('playing');
+      if(active === clip && !clip.ended)statusLine.textContent = 'Pauza';
+    };
+    clip.onended = ()=>{if(active === clip)next();};
+    return clip;
+  });
+  start.onclick = ()=>{stop();queue = clips.slice();next();};
+}
+</script>
+</html>

@@ -1,0 +1,38 @@
+✔ 12 source fragments match the canonical B1 blocks, including the recorded interview (580.1486ms)
+✔ A later stored page cannot create earlier clues, unlock text or replace malformed data (8.5147ms)
+✔ I · incorrect attribution can be corrected, all three clips play, timeline uses event time (5159.9827ms)
+✔ II · direct entry, no invented history, support, editable link, teacher key and narrow board (2092.2378ms)
+✔ III · signalled letter stays sealed before IV/3 and is restored at the correct window (2019.1021ms)
+✔ IV · silent route, two citations, working question and restart keep original history independent (1166.7703ms)
+✔ IV and V · move timeline entries using buttons and dragging without changing the order rules (1473.5529ms)
+✔ V · draft survives reload, submit freezes the report and the explanation stays gated (2348.262ms)
+✔ Chapter II selected audio plays only on request and stops when the scene rerenders (3304.0641ms)
+✔ Chapter II remains readable when browser audio playback is unavailable (1220.19ms)
+✔ complete Chapter II browser path: six scenes, retries, four clues, Case File, reload and responsive layout (3399.2932ms)
+✔ Chapter II overlay typography and spacing match the Chapter I shared stage (1907.0183ms)
+✔ alternate Watson responses and challenge retries remain available in browser (1222.2245ms)
+✔ Chapter I can open Chapter II and Chapter III remains inactive (1434.1192ms)
+✔ Chapter I to Chapter II preserves history and completes the full second chapter (3580.9718ms)
+✔ blocked browser storage keeps Chapter II playable and shows a save warning (897.0023ms)
+✔ Chapter V cannot reach an explanation through an incomplete saved account (523.4455ms)
+✔ Both speech queues and the Chapter V script match the working copy (29.162ms)
+✔ IV → V rehearsal, saved timeline, no early answer, editing and B1 reflection (4335.6219ms)
+✔ V works without media or storage and keeps a silent transcript (1067.9561ms)
+✔ IV listening preview uses only explicit local choices and leaves the saved game alone (1843.9642ms)
+✔ IV confirmed playback follows all seven scenes without using local review choices (1173.409ms)
+✔ IV review separates suggestions from choices and skips rejected lines only in rehearsal (1632.9966ms)
+✔ V voice choices stay separate, preserve saves and wait for the account before the ending (2390.4194ms)
+✔ V gallery shows the last three illustrations only on request (755.6906ms)
+✔ V confirmed audio and illustrations follow the five scenes and leave progress alone (1581.6349ms)
+✔ Future voice buttons require a matching moment ID and exact text, playback stops on navigation (757.0518ms)
+✔ I has both alternative observations, complete A/B pairs and a traceable account before V (736.1022ms)
+✔ I review keeps B and X on reload and plays B without touching progress (2555.947ms)
+✔ Ordinary menu gates III, restores old linked saves and keeps answers after rereading (2577.8031ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33305.0165

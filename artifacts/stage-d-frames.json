@@ -1,0 +1,142 @@
+[
+  {
+    "channel": "msedge",
+    "order": "open",
+    "action": "open",
+    "dom": 10,
+    "elapsed": 1307
+  },
+  {
+    "channel": "msedge",
+    "order": "open",
+    "action": "control",
+    "dom": 0,
+    "elapsed": 78
+  },
+  {
+    "channel": "msedge",
+    "order": "open",
+    "action": "open",
+    "dom": 8,
+    "elapsed": 32
+  },
+  {
+    "channel": "msedge",
+    "order": "open",
+    "action": "open",
+    "dom": 7,
+    "elapsed": 25
+  },
+  {
+    "channel": "msedge",
+    "order": "open",
+    "action": "open",
+    "dom": 6,
+    "elapsed": 29
+  },
+  {
+    "channel": "msedge",
+    "order": "control",
+    "action": "control",
+    "dom": 0,
+    "elapsed": 119
+  },
+  {
+    "channel": "msedge",
+    "order": "control",
+    "action": "open",
+    "dom": 7,
+    "elapsed": 98
+  },
+  {
+    "channel": "msedge",
+    "order": "control",
+    "action": "open",
+    "dom": 7,
+    "elapsed": 21
+  },
+  {
+    "channel": "msedge",
+    "order": "control",
+    "action": "open",
+    "dom": 6,
+    "elapsed": 27
+  },
+  {
+    "channel": "msedge",
+    "order": "control",
+    "action": "open",
+    "dom": 6,
+    "elapsed": 29
+  },
+  {
+    "channel": "chrome",
+    "order": "open",
+    "action": "open",
+    "dom": 9,
+    "elapsed": 1122
+  },
+  {
+    "channel": "chrome",
+    "order": "open",
+    "action": "control",
+    "dom": 0,
+    "elapsed": 92
+  },
+  {
+    "channel": "chrome",
+    "order": "open",
+    "action": "open",
+    "dom": 6,
+    "elapsed": 31
+  },
+  {
+    "channel": "chrome",
+    "order": "open",
+    "action": "open",
+    "dom": 7,
+    "elapsed": 22
+  },
+  {
+    "channel": "chrome",
+    "order": "open",
+    "action": "open",
+    "dom": 6,
+    "elapsed": 25
+  },
+  {
+    "channel": "chrome",
+    "order": "control",
+    "action": "control",
+    "dom": 0,
+    "elapsed": 1138
+  },
+  {
+    "channel": "chrome",
+    "order": "control",
+    "action": "open",
+    "dom": 10,
+    "elapsed": 69
+  },
+  {
+    "channel": "chrome",
+    "order": "control",
+    "action": "open",
+    "dom": 7,
+    "elapsed": 132
+  },
+  {
+    "channel": "chrome",
+    "order": "control",
+    "action": "open",
+    "dom": 7,
+    "elapsed": 27
+  },
+  {
+    "channel": "chrome",
+    "order": "control",
+    "action": "open",
+    "dom": 7,
+    "elapsed": 32
+  }
+]

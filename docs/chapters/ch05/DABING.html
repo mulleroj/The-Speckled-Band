@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Final Deduction · Dabingový scénář</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:62rem;background:#fbf6e9;color:#203433;font:1rem/1.5 system-ui}
+main,header{padding:1.5rem}header{background:#173537;color:#f9ecd4}small{letter-spacing:.14em;color:#e3bd7c}
+h1,h2,blockquote{font-family:Georgia,serif;font-weight:400;margin:0}h1{font-size:clamp(2rem,6vw,4rem)}
+h2{font-size:1.8rem;border-bottom:2px solid #b3935f;padding:.5rem 0}article{display:grid;grid-template-columns:12rem 1fr;gap:1rem;border-bottom:1px solid #cbbea3;padding:1rem 0;break-inside:avoid}
+blockquote{font-size:1.25rem}code{display:block;color:#625b4b;font-size:.81rem}article p{margin:.5rem 0 0;color:#435750;font-size:.95rem}
+nav{display:flex;flex-wrap:wrap;gap:.45rem}button,select{background:#ffefd0;color:#172f30;padding:.7rem;font:inherit;border:1px solid #a87d45;border-radius:4px;cursor:pointer}
+[hidden]{display:none}section{margin-bottom:2rem}
+@media(max-width:680px){article{display:block}blockquote{margin-top:.7rem}}
+@media print{body,header{background:white;color:black}header,main{padding:0}small{color:black}nav{display:none}h1{font-size:2rem}h2{font-size:1.4rem;break-after:avoid}article{grid-template-columns:10rem 1fr;padding:.55rem 0}blockquote{font-size:12pt}article p,header p{font-size:10pt}section+section{break-before:page}}
+</style>
+<header>
+<small>THE BAKER STREET CASES &nbsp; / &nbsp; V</small>
+<h1 lang="en">The Final Deduction</h1>
+<p>Pracovní scénář pro dva hlasy · <span id="count"></span></p>
+<p>Watson vypráví i mluví stejným hlasem. V dialogu reaguje živěji. Holmes mluví úsporně a tiše. Čti pouze anglické věty. Zachovej srozumitelnost pro úroveň B1. Efekty se přehrávají zvlášť.</p>
+<nav><select aria-label="Výběr role"><option value="">Všechny role</option><option value="both">Watson celkem</option><option value="Narrator">Watson vypravěč</option><option value="Watson">Watson dialog</option><option value="Holmes">Holmes</option></select>
+<button id="print">Tisk / PDF</button><button id="export">Stáhnout výběr CSV</button></nav>
+</header>
+<main></main>
+<script>
+const script = [
+  {
+    "title": "01 · Before we go in",
+    "lines": [
+      {
+        "id": "ch05.s01.narrator.01",
+        "speaker": "Narrator",
+        "text": "No answer. Holmes put his hand on the door handle.",
+        "direction": "Tlumeně. Po první větě se krátce odmlč."
+      },
+      {
+        "id": "ch05.s01.narrator.02",
+        "speaker": "Narrator",
+        "text": "In that moment, the sounds of the night came back to me. I tried to put them in order.",
+        "direction": "Watson se v myšlenkách vrací k hlídce. Udrž stejné tempo jako v závěru IV."
+      }
+    ]
+  },
+  {
+    "title": "02 · My account",
+    "lines": [
+      {
+        "id": "ch05.s02.narrator.01",
+        "speaker": "Narrator",
+        "text": "Julia had tried to tell Helen something. We had her last words, but what did they mean?",
+        "direction": "Vzpomeň si na Julii. Otázku nech otevřenou."
+      },
+      {
+        "id": "ch05.s02.narrator.02",
+        "speaker": "Narrator",
+        "text": "I wanted to be sure of one thing. Which parts of my story could I prove?",
+        "direction": "Zřetelně odděl vzpomínku od otázky po důkazu."
+      }
+    ]
+  },
+  {
+    "title": "03 · Beyond the door",
+    "lines": [
+      {
+        "id": "ch05.s03.narrator.01",
+        "speaker": "Narrator",
+        "text": "Holmes opened the door. I followed him. A lamp lit up the iron safe. Its door was partly open.",
+        "direction": "Po vstupu do místnosti nejprve klidně popiš osvětlení."
+      },
+      {
+        "id": "ch05.s03.narrator.02",
+        "speaker": "Narrator",
+        "text": "Dr Roylott sat still in his chair. The lash lay across his knees. Around his head I saw a yellow band with small brown spots.",
+        "direction": "Pozoruj jednotlivé detaily. Neprozrazuj řešení zabarvením hlasu."
+      },
+      {
+        "id": "ch05.s03.holmes.03",
+        "speaker": "Holmes",
+        "text": "“Watson, look at that band.”",
+        "direction": "Tichá výzva, téměř šeptem."
+      },
+      {
+        "id": "ch05.s03.narrator.04",
+        "speaker": "Narrator",
+        "text": "I took one step. The band moved. A snake lifted its head.",
+        "direction": "Každou krátkou větu nech doznít. Zrychli až s pohybem."
+      },
+      {
+        "id": "ch05.s03.holmes.05",
+        "speaker": "Holmes",
+        "text": "“A swamp adder! It has bitten him. Dr Roylott is dead.”",
+        "direction": "Krátké překvapení, potom věcně a vážně."
+      },
+      {
+        "id": "ch05.s03.narrator.06",
+        "speaker": "Narrator",
+        "text": "Holmes used the loop on the lash to put the snake back in the safe. He closed the door of the safe.",
+        "direction": "Důraz na konec nebezpečí. Bez triumfu."
+      }
+    ]
+  },
+  {
+    "title": "04 · On the way back",
+    "lines": [
+      {
+        "id": "ch05.s04.narrator.01",
+        "speaker": "Narrator",
+        "text": "We told Helen what had happened. In the morning we took her to her aunt in Harrow. On our way back, Holmes explained the case.",
+        "direction": "Přechod k dennímu světlu. Zpomal a mluv s ohledem na Helen."
+      },
+      {
+        "id": "ch05.s04.holmes.02",
+        "speaker": "Holmes",
+        "text": "“At first I thought Julia meant a group of people. I was wrong to suspect the people outside just because they were there.”",
+        "direction": "Přiznání omylu. Bez karikatury nebo přízvuku navíc."
+      },
+      {
+        "id": "ch05.s04.watson.03",
+        "speaker": "Watson",
+        "text": "“What made you change your mind?”",
+        "direction": "Zvědavě a přímo."
+      },
+      {
+        "id": "ch05.s04.holmes.04",
+        "speaker": "Holmes",
+        "text": "“The opening led to Roylott’s room. The rope did not ring a bell. And the bed could not move. The rope gave the snake a way down to the bed.”",
+        "direction": "Postupně propoj otvor, šňůru a postel. Po každé větě dej posluchači čas."
+      },
+      {
+        "id": "ch05.s04.watson.05",
+        "speaker": "Watson",
+        "text": "“Then Julia saw its marks. That was the band she meant.”",
+        "direction": "Watsonovi právě došel smysl Juliiných slov."
+      },
+      {
+        "id": "ch05.s04.holmes.06",
+        "speaker": "Holmes",
+        "text": "“Yes. Roylott used the snake to kill Julia. He tried to do the same to Helen. He wanted to keep the money he would lose if they married.”",
+        "direction": "Pojmenuj pachatele a motiv bez teatrálnosti."
+      },
+      {
+        "id": "ch05.s04.holmes.07",
+        "speaker": "Holmes",
+        "text": "“The chair showed signs that he often stood on it. From there he could reach the opening. I think he used the whistle to call the snake back. Perhaps the milk was part of his plan.”",
+        "direction": "Odliš pozorování židle od domněnek o hvízdnutí a mléce."
+      },
+      {
+        "id": "ch05.s04.watson.08",
+        "speaker": "Watson",
+        "text": "“And the sound of metal that Helen heard?”",
+        "direction": "Polož krátkou doplňující otázku."
+      },
+      {
+        "id": "ch05.s04.holmes.09",
+        "speaker": "Holmes",
+        "text": "“I believe it was the safe closing. Last night I heard the snake. I struck at it, and it went back through the opening. Then it turned on Roylott.”",
+        "direction": "U trezoru vyjádři úsudek. Pak se vrať k událostem v noci."
+      },
+      {
+        "id": "ch05.s04.watson.010",
+        "speaker": "Watson",
+        "text": "“So your blows sent it back.”",
+        "direction": "Tichá otázka v oznamovací větě."
+      },
+      {
+        "id": "ch05.s04.holmes.011",
+        "speaker": "Holmes",
+        "text": "“Yes. In that way I played a part in his death.”",
+        "direction": "Rozvážně a bez radosti. Po první větě pauza."
+      }
+    ]
+  },
+  {
+    "title": "05 · The last page",
+    "lines": [
+      {
+        "id": "ch05.s05.narrator.01",
+        "speaker": "Narrator",
+        "text": "The official inquiry said that Dr Roylott had died while playing with a dangerous pet.",
+        "direction": "Přečti jako shrnutí úředního závěru. Vlastní hlas vypravěče."
+      },
+      {
+        "id": "ch05.s05.narrator.02",
+        "speaker": "Narrator",
+        "text": "I closed my notebook. Helen was safe. I could finally understand the words her sister had tried to say.",
+        "direction": "Klidné uzavření případu. Nech doznít úlevu, že je Helen v bezpečí."
+      }
+    ]
+  }
+];
+const role = {Narrator:'Watson · vypravěč', Watson:'Watson · dialog', Holmes:'Holmes'};
+const select = document.querySelector('select');
+const main = document.querySelector('main');
+let rows;
+function add(parent,tag,text){
+  const node=document.createElement(tag);
+  node.textContent=text;
+  parent.append(node);
+  return node;
+}
+function render(){
+  main.replaceChildren();
+  rows=[['ID','Scéna','Role','Text EN','Režijní poznámka']];
+  for(const scene of script){
+    const lines=scene.lines.filter(l=>!select.value || (select.value==='both' ? l.speaker!=='Holmes' : l.speaker===select.value));
+    if(!lines.length)continue;
+    const section=add(main,'section','');
+    add(section,'h2',scene.title).lang='en';
+    for(const line of lines){
+      const entry=add(section,'article','');
+      const actor=add(entry,'div','');
+      add(actor,'strong',role[line.speaker]);
+      add(actor,'code',line.id);
+      const body=add(entry,'div','');
+      add(body,'blockquote',line.text).lang='en';
+      add(body,'p',line.direction);
+      rows.push([line.id,scene.title,role[line.speaker],line.text,line.direction]);
+    }
+  }
+  document.querySelector('#count').textContent='Počet replik ve výběru '+(rows.length-1);
+}
+select.onchange=render;
+document.querySelector('#print').onclick=()=>window.print();
+document.querySelector('#export').onclick=()=>{
+  const text=rows.map(row=>row.map(cell=>'"'+cell.replaceAll('"','""')+'"').join(';')).join('\r\n');
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob(['\uFEFF',text],{type:'text/csv;charset=utf-8'}));
+  link.download='V-'+(select.value||'all')+'.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+render();
+</script>
+</html>

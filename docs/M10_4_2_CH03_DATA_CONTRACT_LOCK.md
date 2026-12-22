@@ -101,7 +101,23 @@ The six illustration and three master paths were verified to exist and to be rec
 - There is no save v4 implementation. Save v3 and its Chapters I–II behavior are unchanged.
 - Case File, Evidence Board, shared investigation renderer, and M10.1–M10.3 prototypes are unchanged.
 
-The current Case File requires a display title and offers Observation, Witness testimony, and Reported research labels. EVIDENCE_PLAN.md supplies neutral descriptions but no separate card titles; its Holmes test/identification distinctions are not distinct existing board labels. Approving any new card titles or changing those presentation labels is an open task for a future integration milestone, not an implicit approval in this lock.
+The current Case File requires a display title and offers Observation, Witness testimony, and Reported research labels. EVIDENCE_PLAN.md supplies neutral descriptions but no separate card titles; its Holmes test/identification distinctions are not distinct existing board labels. At the time this lock was written, approval of separate card titles and player-facing labels remained open.
+
+## M14.5B subsequent author approval — 25 October 2026
+
+The author explicitly approved the following display titles and player labels for all seven Chapter III evidence cards. These are presentation attributes only; the approval does not change evidence meaning, provenance, source blocks, grant events, `after-story-event` conditions, or deduplication rules.
+
+| Evidence ID | Approved display title (EN) | Approved player label (EN) |
+|---|---|---|
+| `bedroom-windows` | The Lawn-Facing Windows | Observation |
+| `room-order-report` | Helen's Room Order | Testimony |
+| `julia-room-shutters` | The Shutter Test | Holmes's Test |
+| `julia-room-bell-rope` | The Bell Rope | Observation & Test |
+| `julia-room-ventilator` | The Small Ventilator | Observation & Identification |
+| `roylott-room-milk-saucer` | The Saucer of Milk | Observation |
+| `roylott-room-looped-lash` | The Looped Lash | Observation |
+
+**Decision source:** explicit author decision supplied in M14.5B, 25 October 2026. **Approved scope:** the seven display-title/player-label pairs above, and no other content or runtime activation. The original lock and its prior decision history remain preserved.
 
 ## Verification
 

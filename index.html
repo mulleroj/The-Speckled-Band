@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0d1b1d" />
   <meta name="description" content="A playable B1 English-language opening to Sherlock Holmes: The Speckled Band, a classroom-friendly detective adventure." />
+  <link rel="stylesheet" href="/src/view/investigation-room.css" />
   <title>Sherlock Holmes — The Speckled Band | The Baker Street Cases</title>
   <style>
     :root { --ink:#101c1d;--deep:#0a1416;--panel:#172528;--paper:#eadfbe;--gold:#d7ae6b;--muted:#a5b0a7;--line:#40514d;--white:#f7f2e4;--red:#b97868;--storysize:1.06rem }
@@ -13,8 +14,16 @@
     body {margin:0; min-height:100vh; background:var(--deep); color:var(--white); font-family:Georgia,'Times New Roman',serif; line-height:1.6}
     button {font:inherit;cursor:pointer}
     button:focus-visible,a:focus-visible {outline:3px solid #f7d18c;outline-offset:3px}
-    .panel-title:focus {outline:2px solid var(--gold);outline-offset:4px;border-radius:2px}
+    .panel-title:focus,#stageTitle:focus {outline:none}
+    .panel-title:focus-visible,#stageTitle:focus-visible {box-shadow:-3px 0 var(--gold);padding-left:.4em}
+    @media(forced-colors:active){.panel-title:focus-visible,#stageTitle:focus-visible {outline:2px solid Highlight}}
     a {color:#f1cb84}
+    #visualStage .chapter-index,#visualStage .clock {line-height:1.4}
+    .story-panel .body-copy .dialogue {margin:16px 0}
+    @media(min-width:931px){
+      #visualStage.art-approved .chapter-index {letter-spacing:.15em}
+      #visualStage.art-approved .clock {max-width:56%;white-space:normal;text-align:right;border:none;padding:0}
+    }
     .shell {max-width:1500px; margin:auto; min-height:100vh;display:flex;flex-direction:column}
     header {display:flex;gap:14px;align-items:center;justify-content:space-between;padding:16px clamp(18px,3vw,45px);border-bottom:1px solid #394742;background:#101c1d;position:relative;z-index:5}
     .brand {display:flex;align-items:center;gap:13px;min-width:0}
@@ -39,14 +48,16 @@
     .art-client .art-window {opacity:.55;filter:sepia(.2)}
     .art-climax .art-window {opacity:.40;filter:grayscale(.45)}
     @media(min-width:931px){
-      #visualStage.art-approved {align-self:start;position:relative;min-height:0;height:auto;aspect-ratio:3/2;overflow:hidden}
+      #visualStage.art-approved {align-self:start;position:relative;min-height:0;height:auto;aspect-ratio:3/2;overflow:visible;margin-bottom:4.75rem}
       #visualStage.art-approved .stage-art {z-index:0}
       #visualStage.art-approved .stage-art::before {display:none}
       #visualStage.art-approved .art-window {position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center;opacity:1;filter:none;transform:none;mask-image:none;-webkit-mask-image:none;z-index:0}
-      #visualStage.art-approved::before {background:linear-gradient(180deg,#08111345 0%,transparent 38%,#081113c9 100%);z-index:1}
-      #visualStage.art-approved .scene-top {position:absolute;inset:0 0 auto;z-index:3;text-shadow:0 1px 6px #000}
+      #visualStage.art-approved::before {background:linear-gradient(180deg,#08111345 0%,transparent 35%,#08111333 50%,#081113bb 78%,#081113ee 100%);z-index:1}
+      #visualStage.art-approved .scene-top {position:absolute;inset:100% 0 auto;z-index:3;align-items:center;padding:15px clamp(20px,3vw,42px);border-block:1px solid #76634499;background:linear-gradient(100deg,#162423,#101c1d)}
+      #visualStage.art-approved .scene-top::before {content:"";order:1;height:1px;flex:1;background:linear-gradient(90deg,#a78c5a77,#a78c5a22)}
+      #visualStage.art-approved .clock {order:2}
       #visualStage.art-approved .scene-heading {position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 clamp(25px,5.4vw,78px) clamp(28px,3.5vw,48px);text-shadow:0 3px 16px #000}
-      #visualStage.art-approved .scene-heading h1 {font-size:clamp(2.15rem,3.5vw,4rem);line-height:1.02;margin:8px 0 10px;max-width:100%}
+      #visualStage.art-approved .scene-heading :is(h1,h2) {font-size:clamp(2.15rem,3.5vw,4rem);line-height:1.02;margin:8px 0 10px;max-width:100%}
       #visualStage.art-approved .scene-heading .subtitle {font-size:clamp(.92rem,1.15vw,1.08rem)}
     }
     @media(min-width:931px) and (min-height:640px){#visualStage.art-approved {position:sticky;top:12px}}
@@ -55,9 +66,9 @@
     .clock {font: .85rem Arial,sans-serif;color:#e0d7bc;border:1px solid #8b876b88;padding:5px 11px;border-radius:20px;white-space:nowrap}
     .scene-heading {padding:0 clamp(27px,6.1vw,80px) 68px;text-shadow:0 5px 22px #000}
     .scene-heading .eyebrow {color:#ecd4a2;letter-spacing:.24em;font: .77rem Arial,sans-serif;text-transform:uppercase}
-    .scene-heading h1 {font-weight:normal;letter-spacing:.03em;line-height:1.06;font-size:clamp(2.7rem,5vw,5.25rem);margin:13px 0 19px;max-width:670px}
+    .scene-heading :is(h1,h2) {font-weight:normal;letter-spacing:.03em;line-height:1.06;font-size:clamp(2.7rem,5vw,5.25rem);margin:13px 0 19px;max-width:670px}
     .scene-heading .subtitle {font-style:italic;font-size:1.16rem;color:#dfd3b7;margin:0;max-width:520px}
-    .story-panel {padding:clamp(25px,3.5vw,54px);background:radial-gradient(circle at 50% 15%,#1d2c2c 0,#142122 72%);border-left:1px solid #47534d;display:flex;flex-direction:column;gap:20px}
+    .story-panel {min-width:0;overflow-wrap:anywhere;padding:clamp(25px,3.5vw,54px);background:radial-gradient(circle at 50% 15%,#1d2c2c 0,#142122 72%);border-left:1px solid #47534d;display:flex;flex-direction:column;gap:20px}
     .overline {font: .73rem Arial,sans-serif;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
     .panel-title {font-weight:normal;font-size:clamp(1.55rem,2.4vw,2.2rem);line-height:1.22;margin:4px 0 10px}
     .flourish {color:#c59b61;letter-spacing:.6rem;opacity:.8}
@@ -84,7 +95,9 @@
     .connection-board .connection-cards.has-link .connection-line {border-top-style:dashed}
     button:focus-visible,select:focus-visible {outline:3px solid #f7d18c;outline-offset:3px}
     .dialogue {border-left:2px solid #b8945e;background:#26312d77;padding:13px 18px;margin:16px 0;color:#fff2d4;font-size:var(--storysize)}
-    .dialogue b {display:block;font:.69rem Arial,sans-serif;letter-spacing:.14em;color:#d9ac6b;margin-bottom:6px;text-transform:uppercase}
+    .dialogue :is(b,.speaker) {display:block;font:.69rem Arial,sans-serif;letter-spacing:.14em;color:#d9ac6b;margin-bottom:6px;text-transform:uppercase}
+    .audio-playback-control {display:block;min-height:44px;margin-top:10px;padding:6px 10px;border:1px solid #c9a66b;border-radius:4px;background:#26312d;color:#fff2d4;font-size:.82rem}
+    .audio-playback-status {display:block;margin-top:5px;color:#ffe0b2;font-size:.82rem}
     .instruction {font:.84rem Arial,sans-serif;color:#c0cec3;line-height:1.55;margin-top:7px}
     .choices {display:flex;flex-direction:column;gap:10px;margin:5px 0}
     #choices[hidden] {display:none}
@@ -128,6 +141,44 @@
     .case-tab {min-height:44px;padding:9px 12px;border:1px solid #516050;border-radius:3px;background:#1b2b29;color:#e9dfc7;font: .82rem Arial,sans-serif}
     .case-tab[aria-selected="true"] {border-color:#d7ae6b;background:#30433a;color:#fff2d4;box-shadow:inset 0 -2px #d7ae6b}
     .case-tab:focus-visible {outline:3px solid #f7d18c;outline-offset:3px}
+    #bookHeader {flex-wrap:wrap}
+    #bookHeader .mini-btn,#closeDialog {min-height:44px}
+    #bookHeader a.mini-btn {display:inline-flex;align-items:center;text-decoration:none}
+    @media(max-width:930px){
+      #bookHeader .header-actions {justify-content:flex-start}
+    }
+    #caseDialog .case-recap {border-block:1px solid #516050;margin-top:1rem}
+    #caseDialog .case-recap summary {color:var(--gold);cursor:pointer;padding:12px 0;min-height:44px}
+    #caseDialog .case-recap summary:focus-visible {outline:2px solid #f7d18c}
+    #caseDialog .case-recap p {line-height:1.55}
+    #caseDialog .case-recap b {color:#e5bf84}
+    #caseDialog[open] {display:flex;flex-direction:column;overflow:hidden;padding:clamp(14px,3vw,26px)}
+    #caseDialog .dialog-head {gap:10px;align-items:center;margin-bottom:12px}
+    #caseDialog .dialog-head h2 {margin:3px 0 0;font-size:clamp(1.2rem,4vw,1.65rem)}
+    #closeDialog {flex:none}
+    #caseDialog .case-tabs {margin-bottom:6px}
+    #caseDialog .case-panel {overflow:auto;overscroll-behavior:contain;padding:4px 6px;min-height:0;scrollbar-color:#a78c5a #142021}
+    #caseDialog .case-panel:focus-visible {outline:2px solid #e5bf84;outline-offset:1px}
+    #caseDialog .case-panel .mini-btn {min-height:44px}
+    #caseDialog .evidence-item {line-height:1.45}
+    #caseDialog .board-card-heading {flex-wrap:wrap;gap:6px 12px}
+    #caseDialog .board-card-heading .evidence-type {max-width:100%;margin:0;white-space:normal}
+    #caseDialog .evidence-item .board-card-heading {display:flex}
+    #caseDialog .board-card-heading b {min-width:0}
+    #caseDialog #closeDialog {font-size:.8rem}
+    @media(max-width:520px){
+      #caseDialog .board-card-heading {flex-direction:column}
+      #caseDialog .case-tab {font-size:.81rem}
+      #caseDialog .dialog-head h2 {font-size:1.1rem;line-height:1.25}
+    }
+    #evidenceList h3 {font-weight:normal;font-size:1.12rem;color:#f0d8a3;margin:18px 0 8px;padding-bottom:5px;border-bottom:1px solid #46564c}
+    @media(max-height:500px){
+      #caseDialog[open] {max-height:96dvh;padding:8px 14px}
+      #caseDialog .dialog-head {margin-bottom:4px}
+      #caseDialog .dialog-head .overline {display:none}
+      #caseDialog .dialog-head h2 {font-size:1.15rem}
+      #caseDialog .case-tabs {padding-bottom:4px;margin-bottom:2px}
+    }
     .case-panel[hidden] {display:none}
     .board-intro,.board-empty {color:#c0cec3;font:.88rem Arial,sans-serif;line-height:1.55}
     .board-section {margin:18px 0 22px}
@@ -141,17 +192,36 @@
     .empty {font-style:italic;color:#b5bfb2}
     .print-only {display:none}
     footer {padding:12px clamp(18px,3vw,45px);font:.7rem Arial,sans-serif;letter-spacing:.02em;background:#0c1617;color:#95a398;border-top:1px solid #2e403c;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    @media(max-width:930px){main{grid-template-columns:1fr}.scene{min-height:375px}.scene-heading{padding:0 28px 40px}.scene-heading h1{font-size:clamp(2.5rem,8vw,4.2rem)}.scene-top{padding:20px 27px}.story-panel{border-left:0;border-top:1px solid #47534d;min-height:460px;padding:26px}}
+    @media(max-width:930px){main{grid-template-columns:1fr}.scene{min-height:375px}.scene-heading{padding:0 28px 40px}.scene-heading :is(h1,h2){font-size:clamp(2.5rem,8vw,4.2rem)}.scene-top{padding:20px 27px}.story-panel{border-left:0;border-top:1px solid #47534d;min-height:460px;padding:26px}}
     @media(max-width:930px){#visualStage.art-approved .scene-top{position:relative;z-index:2}#visualStage.art-approved .scene-heading{position:relative;z-index:2}#visualStage.art-ch02.art-approved .stage-art{z-index:0}#visualStage.art-ch02.art-approved .stage-art::before{display:none}#visualStage.art-ch02.art-approved .art-window{object-fit:contain;opacity:1;filter:none}#visualStage.art-ch02.art-approved::before{background:linear-gradient(180deg,#08111330 0%,transparent 38%,#08111355 100%)}}
     @media(max-width:520px){header{padding:13px 15px;align-items:start}.brand{gap:7px}.brand-txt{font-size:.67rem}.brand-mark{width:31px;height:31px;font-size:21px}.brand-txt small{font-size:.55rem}.mini-btn{padding:6px 8px;font-size:.68rem}.header-actions{gap:5px}.scene{min-height:315px}#visualStage.art-approved .scene-top{align-items:flex-start;flex-direction:column;gap:8px;padding:14px 20px}#visualStage.art-approved .clock{white-space:normal;max-width:100%}.scene-heading .subtitle{font-size:.96rem}.clock{font-size:.65rem}.chapter-index{font-size:.62rem}dialog{padding:18px}}
+    #chapterList {list-style:none;padding:0;display:grid;gap:8px;margin:18px 0 0}
+    #chapterList .choice {width:100%;margin:0;line-height:1.35}
+    #chapterDialog #closeChapterDialog {white-space:nowrap;flex-shrink:0}
+    #chapterList button[aria-current] {border-color:var(--gold);background:#263e3a}
+    #chapterList button:disabled {opacity:.72}
+    .chapter-count {font-size:.85em}
+    @media(max-width:930px){
+      #visualStage.art-approved {display:flex;flex-direction:column;min-height:0;height:auto;background:var(--panel,#112329)}
+      #visualStage.art-approved .stage-art {position:relative;inset:auto;z-index:0;aspect-ratio:3/2;height:auto;width:100%}
+      #visualStage.art-approved .stage-art::before,#visualStage.art-approved::before {display:none}
+      #visualStage.art-approved .art-window {inset:0;position:absolute;width:100%;height:100%;object-fit:contain;opacity:1;filter:none;transform:none;mask-image:none}
+      #visualStage.art-approved:not(.art-ch02) .art-window {object-fit:cover}
+      #visualStage.art-approved .scene-top {padding:12px 20px 0;gap:4px;flex-wrap:wrap}
+      #visualStage.art-approved .scene-heading {padding:12px 20px 18px}
+      #visualStage.art-approved .scene-heading :is(h1,h2) {font-size:clamp(1.7rem,6vw,2.4rem);margin:.3em 0}
+      #visualStage.art-ch02 .scene-heading :is(h1,h2),#visualStage.art-ch02 .chapter-index,
+      #visualStage.ch03-production__visual .chapter-index {display:none}
+      #visualStage.art-approved .scene-heading .subtitle {margin:4px 0}
+    }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
 <div class="shell">
-<header>
+<header id="bookHeader">
   <div class="brand"><div class="brand-mark" aria-hidden="true">✦</div><div class="brand-txt">The Baker Street Cases<small>AN INTERACTIVE ENGLISH ADVENTURE · B1</small></div></div>
-  <div class="header-actions"><button class="mini-btn" type="button" id="chapterBtn">Chapters</button><button class="mini-btn" type="button" id="teacherToggle" aria-pressed="false">Teacher Mode: OFF</button><button class="mini-btn" type="button" id="caseBtn">Case File <span id="badge">0</span></button><button class="mini-btn" type="button" id="restartBtn" title="Restart the opening">↺ Restart</button></div>
+  <div class="header-actions"><button class="mini-btn" type="button" id="chapterBtn">Chapters</button><button class="mini-btn" type="button" id="teacherToggle" aria-pressed="false">Teacher Mode: OFF</button><button class="mini-btn" type="button" id="caseBtn" aria-haspopup="dialog" aria-controls="caseDialog">Case File <span id="badge">0</span> <span class="chapter-count">this chapter</span></button><button class="mini-btn" type="button" id="restartBtn" title="Restart the opening">↺ Restart</button></div>
 </header>
 <div class="progress-line" aria-hidden="true"><div id="progress"></div></div>
 <main>
@@ -206,7 +276,7 @@
 </main>
 <footer><span>THE BAKER STREET CASES · THE SPECKLED BAND</span><span>Story adapted for learning · No AI or external runtime required</span></footer>
 </div>
-<dialog id="caseDialog" aria-labelledby="caseDialogTitle"><div class="dialog-head"><div><span class="overline">Private notes</span><h2 id="caseDialogTitle">Dr Watson’s Case File</h2></div><button class="mini-btn" type="button" id="closeDialog">Close ×</button></div><div class="case-tabs" role="tablist" aria-label="Case records"><button class="case-tab" type="button" id="caseTabJournal" role="tab" aria-selected="true" aria-controls="caseJournalPanel" tabindex="0">Case File</button><button class="case-tab" type="button" id="caseTabBoard" role="tab" aria-selected="false" aria-controls="caseBoardPanel" tabindex="-1">Evidence Board</button></div><section class="case-panel" id="caseJournalPanel" role="tabpanel" aria-labelledby="caseTabJournal" tabindex="0"><p class="instruction">Watson’s chronological record of what the investigation has revealed.</p><div id="evidenceList"></div><div class="footnote">Keep observations, reports, and possible explanations distinct.</div></section><section class="case-panel" id="caseBoardPanel" role="tabpanel" aria-labelledby="caseTabBoard" tabindex="0" hidden><div id="evidenceBoard"></div></section></dialog>
+<dialog id="caseDialog" aria-labelledby="caseDialogTitle"><div class="dialog-head"><div><span class="overline">Private notes</span><h2 id="caseDialogTitle">Dr Watson’s Case File</h2></div><button class="mini-btn" type="button" id="closeDialog">Close ×</button></div><div class="case-tabs" role="tablist" aria-label="Case records"><button class="case-tab" type="button" id="caseTabJournal" role="tab" aria-selected="true" aria-controls="caseJournalPanel" tabindex="0">Case File</button><button class="case-tab" type="button" id="caseTabBoard" role="tab" aria-selected="false" aria-controls="caseBoardPanel" tabindex="-1">Evidence Board</button></div><section class="case-panel" id="caseJournalPanel" role="tabpanel" aria-labelledby="caseTabJournal" tabindex="0"><p class="instruction">Watson’s notes in story order for each chapter. This chapter comes first.</p><div id="evidenceList"></div><div class="footnote">Keep observations, reports, and possible explanations distinct.</div></section><section class="case-panel" id="caseBoardPanel" role="tabpanel" aria-labelledby="caseTabBoard" tabindex="0" hidden><div id="evidenceBoard"></div></section></dialog>
 <dialog id="chapterDialog" aria-labelledby="chapterDialogTitle"><div class="dialog-head"><div><span class="overline">The Baker Street Cases</span><h2 id="chapterDialogTitle">Choose a chapter</h2></div><button class="mini-btn" type="button" id="closeChapterDialog">Close ×</button></div><ol id="chapterList"></ol></dialog>
 <script type="module" src="./src/main.js"></script>
 </body>

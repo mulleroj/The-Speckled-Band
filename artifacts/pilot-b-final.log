@@ -1,0 +1,30 @@
+✔ the shared player manifest retains all 70 approved Chapter III moment IDs and scene paths (13.7498ms)
+✔ M14.6 linked route requires Chapter II and keeps rehearsal on loopback (3.0404ms)
+✔ Chromium production route renders S01–S06, grants seven source events once, and restores without dispatch (7573.854ms)
+✔ a direct Chapter III request without completed Chapter II falls back to the public runtime (1320.2473ms)
+✔ replaying II keeps a dormant III through multiple saves without unlocking it (5373.7855ms)
+✔ blocked storage keeps I and III playable and retry persists the latest scene (1382.3852ms)
+✔ a missing or invalid audio manifest leaves all three chapters readable (1315.9338ms)
+✔ the poker record appears only after the event, even with a legacy premature clue (1108.2556ms)
+✔ switching audio resets both the old label and its accessible name (677.3533ms)
+✔ both dialogue branches, reloads, room phases, revision and restart preserve exactly the visible story (4743.636ms)
+✔ teacher help, wider view and voluntary reflection never grant evidence or reset exploration (1947.4348ms)
+✔ field drafts reject impossible progress and cannot unlock later scenes or grant evidence (4.646ms)
+✔ missing investigation pictures allow text-only solving and skipping without losing progress (1984.1504ms)
+✔ Exact B1 spans have unique source blocks. Only the test can open the two valid answers. (554.5756ms)
+✔ Notebook leaves unreadable, newer and concurrently changed data intact (3.1293ms)
+✔ First idea stays separate. Skipping adds only the original clues and keeps reading optional. (3120.9008ms)
+✔ Two supports, two weaker lines, original audio, keyboard, hints, return to text and teacher isolation (2832.1092ms)
+✔ Touch, tablet and narrow layouts, link edits, version history and restart (2441.6412ms)
+✔ Blocked writes keep the draft, retry and read-only review do not touch the story (856.4778ms)
+✔ Closing Chrome and reopening the same isolated profile restores a draft, citation and working link (6482.4231ms)
+✔ Original story survives missing media and an unavailable notebook module (1850.0827ms)
+✔ Failed notebook archive preserves both the position and the original note (824.1616ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30049.4314

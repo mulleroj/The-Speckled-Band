@@ -1,0 +1,28 @@
+.case-pages .ink-paper {font-size:1.04rem}
+.case-part-2 {background:linear-gradient(115deg,#c8dce2,#eff5f5);padding:1rem;border:1px solid #8a9b9b;box-shadow:1px 3px 6px #49372133}
+.case-part-2 .ink-label {color:#31535e}
+.case-part-3 .ink-passage {background:#fffaf0;border:1px solid var(--rule);padding:1rem;margin-top:.85rem;box-shadow:1px 2px 6px #49372121}
+.case-part-4 .ink-passage {border-left:3px solid #6b725d;padding-inline-start:.85rem}
+.case-part-4 .ink-passage .ink-label:first-child {color:#2d504d;letter-spacing:.18em}
+.case-pages .ink-paper details {border-block-start:1px solid #94774570;padding:.5rem 0;margin:.35rem 0}
+.case-pages .ink-paper summary {cursor:pointer;min-height:44px;padding:.65rem .15rem;color:#304c44}
+.case-pages .ink-paper small {color:#624a31}
+.case-pages .ink-paper mark {color:var(--ink);background:#f5d485}
+.case-pages [hidden] {display:none!important}
+.case-pages .ink-paper button[aria-pressed="true"]:not(.ink-quote) {background:#224941;color:#fff4d9}
+.case-pages .ink-passage button.ink-quote {display:inline;text-align:left;white-space:normal}
+.case-pages .ink-passage p {margin-bottom:.4rem}
+.case-pages .ink-paper .ink-cutting label {font-size:1rem;margin-top:.7rem}
+.case-pages .ink-paper .ink-cutting {min-width:0;overflow-wrap:anywhere}
+.case-pages .ink-paper .ink-cutting select {min-width:0;text-overflow:ellipsis}
+.case-pages .ink-paper label {padding-top:.4rem;min-height:44px}
+.case-pages input[type=checkbox] {width:1.25rem;height:1.25rem;vertical-align:middle;accent-color:#224941}
+.case-pages .ink-help {margin-top:.65rem}
+.case-pages .case-seal {padding:2rem;border:4px double #856342;background:#fff8e6;font-style:italic}
+.case-pages .case-seal::before {content:'✦';background:#782f24;color:#ffdfad;border-radius:50%;display:inline-grid;place-items:center;width:2.4rem;height:2.4rem;margin-right:1rem;box-shadow:0 2px 3px #331e15aa}
+.case-pages .ink-board {align-items:stretch}
+.case-pages .ink-board .ink-cutting {border-top:3px solid transparent}
+.case-pages .ink-board .ink-linked {border-top-color:#994228}
+.case-pages .ink-board .ink-linked:after {height:1.9rem}
+.case-pages .ink-paper :focus-visible {outline:3px solid #1c5357;outline-offset:2px}
+@media (max-width:720px){.case-pages nav button {flex-grow:1}.case-pages .ink-board {padding:.6rem}}

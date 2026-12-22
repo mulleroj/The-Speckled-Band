@@ -1,0 +1,27 @@
+@import './ch03-production.css';
+
+#visualStage .night-stage.is-clock {background:radial-gradient(ellipse at center,#1f363b,#061017)}
+#visualStage.art-approved .night-stage.is-clock .art-window {
+  width:48%;height:72%;inset:5% auto auto 26%;object-fit:contain;filter:drop-shadow(0 10px 12px #020d10)
+}
+.night-watch .night-feedback:empty,.night-watch nav:empty {display:none}
+.night-watch .night-task {border-top:1px solid var(--line);padding-top:1rem}
+.night-task h3 {margin:0 0 .4rem}
+.night-task p {margin:0 0 .8rem}
+.night-watch .night-task .choice {margin-bottom:10px}
+.night-task button:disabled {opacity:.65;cursor:default}
+.night-task .instruction {margin:.7rem 0}
+.night-watch .night-note {padding:12px 16px;background:var(--paper);color:#182a2a;font-style:italic}
+.night-feedback {color:var(--gold);font-size:1rem}
+.night-watch nav,.night-sounds,.night-sounds>div {display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.night-watch nav {justify-content:space-between}
+.night-watch nav .action {flex:1;min-width:9rem}
+.night-sounds .mini-btn {color:var(--gold);font-size:.87rem}
+.night-sounds .instruction {flex-basis:100%;margin:0}
+.night-watch .board-evidence {border-bottom:1px solid var(--line);padding:.7rem 0}
+.night-watch .board-evidence strong {color:var(--gold)}
+.night-watch .board-evidence p {margin:.2em 0}
+@media(max-width:930px){
+  #visualStage.art-approved .night-stage.is-clock .art-window {inset:8% auto auto 22%;width:56%;height:84%}
+}
+@media (prefers-reduced-motion:reduce){.night-watch * {transition:none}}
