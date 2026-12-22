@@ -121,7 +121,7 @@ const helenAnswers = Object.freeze({
       renderBlocks('entry');
       teacher(chapterOne.teacherNotes.entry);
       instruction('Approximately 5–8 minutes. Your progress is stored in this browser when available.');
-      action('Open the book →',()=>jump(1));
+      action('Begin the investigation →',()=>jump(1));
     }else if(state.scene===1){
       setHeader('221B Baker Street','A Sudden Awakening','Some visitors cannot wait until morning.','Scene 01 · A knock at the door','Watson’s Bedroom','7:15 a.m.');
       renderBlocks('awakening');

@@ -219,7 +219,7 @@ test('Closing Chrome and reopening the same isolated profile restores a draft, c
       const snapshot=await read(p);
       await ctx.close();
       const p2=await start();
-      await p2.goto(origin);
+      await p2.goto(origin+'?read');
       await click(p2,'Find the evidence');
       await click(p2,'My notes');
       assert.equal(await p2.getByLabel('I still don’t know …').inputValue(),'Why is it');

@@ -7,9 +7,13 @@
   <meta name="description" content="A playable B1 English-language opening to Sherlock Holmes: The Speckled Band, a classroom-friendly detective adventure." />
   <link rel="stylesheet" href="/src/view/investigation-room.css" />
   <title>Sherlock Holmes — The Speckled Band | The Baker Street Cases</title>
+  <link rel="stylesheet" href="/src/view/book-cover.css" />
   <style>
     :root { --ink:#101c1d;--deep:#0a1416;--panel:#172528;--paper:#eadfbe;--gold:#d7ae6b;--muted:#a5b0a7;--line:#40514d;--white:#f7f2e4;--red:#b97868;--storysize:1.06rem }
     * {box-sizing:border-box}
+    .book-loading > .shell {visibility:hidden}
+    a.brand {color:inherit;text-decoration:none}
+    a.brand:hover .brand-txt {color:var(--gold)}
     html,body {overflow-x:clip}
     body {margin:0; min-height:100vh; background:var(--deep); color:var(--white); font-family:Georgia,'Times New Roman',serif; line-height:1.6}
     button {font:inherit;cursor:pointer}
@@ -217,10 +221,10 @@
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
-<body>
+<body class="book-loading">
 <div class="shell">
 <header id="bookHeader">
-  <div class="brand"><div class="brand-mark" aria-hidden="true">✦</div><div class="brand-txt">The Baker Street Cases<small>AN INTERACTIVE ENGLISH ADVENTURE · B1</small></div></div>
+  <a class="brand" href="./" aria-label="The Speckled Band · Back to the cover"><div class="brand-mark" aria-hidden="true">✦</div><div class="brand-txt">The Speckled Band<small>THE BAKER STREET CASES · B1</small></div></a>
   <div class="header-actions"><button class="mini-btn" type="button" id="chapterBtn">Chapters</button><button class="mini-btn" type="button" id="teacherToggle" aria-pressed="false">Teacher Mode: OFF</button><button class="mini-btn" type="button" id="caseBtn" aria-haspopup="dialog" aria-controls="caseDialog">Case File <span id="badge">0</span> <span class="chapter-count">this chapter</span></button><button class="mini-btn" type="button" id="restartBtn" title="Restart the opening">↺ Restart</button></div>
 </header>
 <div class="progress-line" aria-hidden="true"><div id="progress"></div></div>

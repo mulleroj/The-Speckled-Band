@@ -273,7 +273,7 @@ test('alternate Watson responses and challenge retries remain available in brows
 test('Chapter I can open Chapter II and Chapter III remains inactive', async () => {
   const {context,page}=await open({});
   try {
-    await page.goto('http://m04.test/');
+    await page.goto('http://m04.test/?read');
     await page.evaluate(()=>localStorage.setItem('baker-street-save:v2:case.speckled-band',JSON.stringify({format:'baker-street-save',version:3,caseId:'case.speckled-band',activeChapterId:'ch01',teacherMode:true,chapters:{ch01:{sceneId:'ch01.closing',approach:'ready',clues:['ticket','mud','fear','family','sister','whistle','lastwords'],interviews:['family','sister','whistle'],answer:'correct',feedback:'',choices:{},completed:true}}})));
     await page.reload();
     await page.getByRole('button',{name:'Chapters'}).click();
@@ -294,10 +294,10 @@ test('Chapter I can open Chapter II and Chapter III remains inactive', async () 
 test('Chapter I to Chapter II preserves history and completes the full second chapter', async () => {
   const {context,page}=await open({});
   try {
-    await page.goto('http://m04.test/');
+    await page.goto('http://m04.test/?read');
     await page.evaluate(()=>localStorage.clear());
     await page.reload();
-    await page.getByRole('button',{name:'Open the book'}).click();
+    await page.getByRole('button',{name:'Begin the investigation'}).click();
     await page.getByRole('button',{name:/Give me a moment/}).click();
     await page.getByRole('button',{name:'Look at the glove'}).click();
     await page.getByRole('button',{name:'Examine the left sleeve'}).click();

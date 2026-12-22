@@ -75,7 +75,7 @@ test('I review keeps B and X on reload and plays B without touching progress',as
 
 test('Ordinary menu gates III, restores old linked saves and keeps answers after rereading',async t=>{
   const p=await open(t);
-  await p.goto(base);
+  await p.goto(base+'?read');
   await p.click('#chapterBtn');
   assert.equal(await p.locator('#chapterList button:enabled').count(),2);
   await p.keyboard.press('Escape');
@@ -97,7 +97,7 @@ test('Ordinary menu gates III, restores old linked saves and keeps answers after
     [finalKey(false)]:{version:1,index:4,order:[0,1,2,3],answers:[3,1,2],submitted:true,language:[2,0,1]}
   };
   await p.evaluate(s=>{for(const [k,v] of Object.entries(s))localStorage.setItem(k,JSON.stringify(v));},save);
-  await p.goto(base);
+  await p.goto(base+'?read');
   await p.getByRole('button',{name:/Read the explanation again/}).click();
   await p.reload();
   await p.getByRole('button',{name:'Close the case'}).click();
@@ -108,7 +108,7 @@ test('Ordinary menu gates III, restores old linked saves and keeps answers after
   await p.getByRole('button',{name:/Chapter 4 ·/}).click();
   await p.waitForSelector('.night-task a');
   assert.equal(new URL(p.url()).search,'?chapter=ch04');
-  await p.goto(base);
+  await p.goto(base+'?read');
   await p.getByRole('link',{name:/Continue to Chapter V/}).click();
   await p.waitForSelector('select');
   assert.equal(new URL(p.url()).search,'?chapter=ch05');

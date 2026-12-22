@@ -1,7 +1,7 @@
 import { loadGame, loadChapterThreeCheckpoint } from './state.js';
 import { nightKey, restoreWatch } from './ch04.js';
 
-const lastKey = 'baker-street.case01.last-chapter.v1';
+export const lastKey = 'baker-street.case01.last-chapter.v1';
 
 function read(storage,key) {
   try { return storage.getItem(key); } catch { return null; }

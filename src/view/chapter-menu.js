@@ -45,6 +45,8 @@ export function chapterMenu(current, stopExtra=()=>{}) {
 }
 
 export function chapterHeader(current, {rehearsal=false, stopExtra}={}) {
+  const attempt=schoolStorage()?.school.settings.id;
+  header.querySelector('.brand').href=attempt?'?cover='+attempt:'./';
   const chapters=header.querySelector('#chapterBtn');
   if (rehearsal) chapters.remove();
   else chapters.onclick=()=>chapterMenu(current,stopExtra);

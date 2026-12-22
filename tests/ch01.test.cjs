@@ -6,7 +6,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const root = path.resolve(__dirname, '..');
 const storageKey = 'baker-street-save:v2:case.speckled-band';
-const pageUrl = 'http://m02.test/';
+const pageUrl = 'http://m02.test/?read';
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 let browser;
 
@@ -78,7 +78,7 @@ test('approved awakening artwork loads within the shared stage on desktop and mo
       const entryResponse = await page.evaluate(async()=>{const response=await fetch('/assets/visual/variants/scenes/baker-street/scene.case01.ch01-entry.room-that-waits__v01__approved.png');return {status:response.status,type:response.headers.get('content-type')};});
       assert.equal(entryResponse.status,200);
       assert.match(entryResponse.type,/image\/png/);
-      await page.getByRole('button', { name: 'Open the book' }).click();
+      await page.getByRole('button', { name: 'Begin the investigation' }).click();
       await page.locator('#awakeningArt').evaluate(image=>image.decode());
       const response = responses.find(response=>response.url().endsWith(assetPath));
       assert.ok(response);
@@ -142,7 +142,7 @@ test('all six Chapter I scene illustrations map to their runtime IDs and load ov
     };
     try {
       await inspect(...sceneAssets[0]);
-      await page.getByRole('button',{name:'Open the book'}).click(); await inspect(...sceneAssets[1]);
+      await page.getByRole('button',{name:'Begin the investigation'}).click(); await inspect(...sceneAssets[1]);
       await page.getByRole('button',{name:/Who is she, Holmes/}).click(); await inspect(...sceneAssets[2]);
       await page.getByRole('button',{name:'Look at the glove'}).click(); await page.getByRole('button',{name:'Examine the left sleeve'}).click();
       await page.getByRole('button',{name:'Make a deduction'}).click();
@@ -176,7 +176,7 @@ test('desktop sticky stage keeps its place beside long reading panels without ch
     for (const target of ['observations','testimony']) {
       const {context,page}=await openFresh({viewport});
       try {
-        await page.getByRole('button',{name:'Open the book'}).click();
+        await page.getByRole('button',{name:'Begin the investigation'}).click();
         await page.getByRole('button',{name:/Who is she, Holmes/}).click();
         if(target==='testimony'){
           await page.getByRole('button',{name:'Look at the glove'}).click();
@@ -207,7 +207,7 @@ test('desktop sticky stage keeps its place beside long reading panels without ch
 test('mobile keeps the approved non-sticky scene layout', async () => {
   const {context,page}=await openFresh({viewport:{width:390,height:844}});
   try {
-    await page.getByRole('button',{name:'Open the book'}).click();
+    await page.getByRole('button',{name:'Begin the investigation'}).click();
     await page.getByRole('button',{name:/Who is she, Holmes/}).click();
     const layout=await page.evaluate(()=>({position:getComputedStyle(document.querySelector('#visualStage')).position,stageWidth:document.querySelector('#visualStage').getBoundingClientRect().width,scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth}));
     assert.notEqual(layout.position,'sticky');
@@ -226,7 +226,7 @@ test('sticky stage is disabled when the desktop viewport is shorter than the pan
 });
 
 async function reachObservations(page, reply) {
-  await page.getByRole('button', { name: 'Open the book' }).click();
+  await page.getByRole('button', { name: 'Begin the investigation' }).click();
   await page.getByRole('button', { name: reply }).click();
   assert.match(await page.locator('#panelTitle').textContent(), /Woman in Black/);
 }
@@ -538,7 +538,7 @@ test('blocked storage does not prevent the book opening or progression', async (
   const page = await context.newPage();
   try {
     await page.goto(pageUrl);
-    await page.getByRole('button', { name: 'Open the book' }).click();
+    await page.getByRole('button', { name: 'Begin the investigation' }).click();
     assert.match(await page.locator('#panelTitle').textContent(), /Watson’s Bedroom/);
   } finally { await context.close(); }
 });
@@ -632,8 +632,8 @@ test('keyboard navigation, case dialog Escape, small mobile layout, and reduced 
   };
   try {
     await page.goto(pageUrl);
-    await tabUntil(/Open the book/i);
-    assert.match(await page.evaluate(() => document.activeElement.textContent), /Open the book/);
+    await tabUntil(/Begin the investigation/i);
+    assert.match(await page.evaluate(() => document.activeElement.textContent), /Begin the investigation/);
     await enter();
     assert.equal(await page.evaluate(() => document.activeElement.id), 'panelTitle');
     assert.match(await page.locator('#panelTitle').textContent(), /Watson’s Bedroom/);

@@ -1,4 +1,4 @@
-import { freshState, loadGame, saveEnvelope, startChapter, persistGame, createChapterThreeCheckpoint, loadChapterThreeCheckpoint, persistChapterThreeCheckpoint } from './engine/state.js';
+import { SAVE_KEY, freshState, loadGame, saveEnvelope, startChapter, persistGame, createChapterThreeCheckpoint, loadChapterThreeCheckpoint, persistChapterThreeCheckpoint } from './engine/state.js';
 import { mountChapterOne } from './view/ch01-view.js';
 import { mountChapterTwo } from './view/ch02-view.js';
 
@@ -13,7 +13,27 @@ const rehearsal = !query.has('attempt') && !query.has('assignment') && local && 
 let storage;
 try { storage=window.localStorage; } catch { storage={getItem:()=>null,setItem:()=>{throw new Error('Browser storage unavailable');}}; }
 if(!rehearsal)storage=await chooseStorage(storage,query);
-if(storage)mount();
+if(storage){
+  const story=['chapter','read','attempt','assignment','pilot','devProduction'].some(key=>query.has(key));
+  if(story){
+    document.body.classList.remove('book-loading');
+    if(!rehearsal&&!query.has('attempt')){
+      // A reset on the cover must not let an old BFCache page restore the erased case.
+      let before;
+      window.addEventListener('pagehide',()=>{
+        try{before=storage.getItem(SAVE_KEY);}catch{}
+      });
+      window.addEventListener('pageshow',event=>{
+        if(!event.persisted||!before)return;
+        try{if(before!==storage.getItem(SAVE_KEY))location.reload();}catch{}
+      });
+    }
+    mount();
+  }else{
+    const {showCover}=await import('./view/book-cover.js');
+    showCover(storage,query.get('cover'));
+  }
+}
 
 function mount(){
 const stored=rehearsal ? freshState() : loadGame(storage);

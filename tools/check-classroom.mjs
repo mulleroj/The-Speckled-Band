@@ -68,7 +68,7 @@ async function snap(){
  }
 }
 async function completeChapterOne(page) {
-  await snap();await page.getByRole('button',{name:'Open the book'}).click();
+  await snap();await page.getByRole('button',{name:'Begin the investigation'}).click();
   await snap();await page.getByRole('button',{name:/Who is she, Holmes/}).click();
   await snap();await page.getByRole('button',{name:'Look at the glove'}).click();
   await snap();await page.getByRole('button',{name:'Examine the left sleeve'}).click();
@@ -120,7 +120,7 @@ async function completeChapterTwo(page) {
 
 
 try{
- await page.goto(base+'');
+ await page.goto(base);
  assert.deepEqual(await getSave(),{});
  if(school){
    await page.locator('#classroomBtn').focus();
@@ -129,6 +129,10 @@ try{
    await page.screenshot({path:out+'-setup.jpg'});
    await Promise.all([page.waitForURL(/attempt=/),btn('Start a new school attempt')]);
    await wait('.school-active');
+ }
+ if(!school){
+   await page.locator('#openBook').click();
+   await page.waitForSelector('#visualStage.art-approved');
  }
  await completeChapterOne(page);
 const journal=page.locator('.case-pages');

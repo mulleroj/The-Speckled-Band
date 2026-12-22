@@ -80,7 +80,7 @@ test('blocked storage keeps I and III playable and retry persists the latest sce
   page.once('dialog',d=>d.accept());
   await page.locator('#restartBtn').click();
   await block(true);
-  await click(/Open the book/);
+  await click(/Begin the investigation/);
   await block(false);
   await click('Try saving again');
   assert.equal((await save()).chapters.ch01.sceneId,'ch01.awakening');
@@ -99,8 +99,8 @@ test('blocked storage keeps I and III playable and retry persists the latest sce
 test('a missing or invalid audio manifest leaves all three chapters readable',async t=>{
   const {page,click}=await session(t,null);
   await page.route('**/audio-runtime-manifest.json',r=>r.abort());
-  await page.goto(origin);
-  await click(/Open the book/);
+  await page.goto(origin+'?read');
+  await click(/Begin the investigation/);
   await page.goto(origin+'?chapter=ch02');
   await click(/You may take your time/i);
   await page.unroute('**/audio-runtime-manifest.json');

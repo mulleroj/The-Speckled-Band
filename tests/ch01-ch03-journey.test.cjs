@@ -61,7 +61,7 @@ after(async () => {
 });
 
 async function completeChapterOne(page) {
-  await page.getByRole('button',{name:'Open the book'}).click();
+  await page.getByRole('button',{name:'Begin the investigation'}).click();
   await page.getByRole('button',{name:/Who is she, Holmes/}).click();
   await page.getByRole('button',{name:'Look at the glove'}).click();
   await page.getByRole('button',{name:'Examine the left sleeve'}).click();

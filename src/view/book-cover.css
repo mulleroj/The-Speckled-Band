@@ -1,0 +1,170 @@
+/* Two stamped boards, with a folded leather joint along their inside edge. */
+body.book-cover {
+  --foil:#d8b576;
+  --shine:#f5dc9e;
+  --cream:#f6edd8;
+  --tooling:linear-gradient(112deg,#bb914f 4%,#f4d795 27%,#cda458 46%,#ffedb9 52%,#d1a85d 60%,#f3d288 91%);
+  background:radial-gradient(ellipse at 38% 26%,#18302a66,transparent 58%),
+    radial-gradient(ellipse at 86% 60%,#17292366,transparent 60%),#080f0e;
+  color:var(--cream);
+  padding:0 5vw;
+  font:16px/1.6 Georgia,'Times New Roman',serif;
+}
+.book-cover .binding-bar {
+  position:relative;display:flex;align-items:center;justify-content:space-between;
+  margin:auto;max-width:1320px;padding:20px 0;gap:15px;
+  min-height:84px;background:none;border-bottom:1px solid #c9ab673b;
+}
+.binding-brand {display:flex;align-items:center;gap:14px;font-weight:bold;font-size:1.28rem;line-height:1.3}
+.binding-brand svg {color:var(--foil)}
+.binding-brand small {display:block;margin-top:3px;color:#c5b99e;text-transform:uppercase;font:normal .65rem/1.45 Georgia,serif;letter-spacing:.15em}
+.binding-bar nav {display:flex;align-items:center;gap:24px}
+.binding-bar :is(#teacherToggle,#classroomBtn),.binding-actions button,.binding-confirm button {
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  font:normal .79rem/1.4 Georgia,serif;letter-spacing:.09em;text-transform:uppercase;
+  min-height:44px;background:transparent;color:var(--cream);padding:10px 0;
+  border:0;border-radius:2px;white-space:normal;
+}
+.binding-bar #teacherToggle span {width:29px;height:16px;border:1px solid #b6a47e;border-radius:10px;display:grid;align-items:center}
+.binding-bar #teacherToggle span::before {content:"";margin:2px;background:#b6a47e;width:10px;height:10px;border-radius:50%}
+.binding-bar #teacherToggle[aria-pressed=true] span {background:var(--foil)}
+.binding-bar #teacherToggle[aria-pressed=true] span::before {background:#0b211b;justify-self:end}
+.binding-bar #classroomBtn,.binding-confirm button {border:1px solid #c8a26594;padding:10px 17px;color:var(--shine)}
+.binding-bar :is(#teacherToggle,#classroomBtn):hover,.binding-confirm button:hover {color:white;text-shadow:0 0 14px #ffe4a762}
+.book-cover .binding-boards {
+  width:100%;margin:auto;min-height:calc(100svh - 84px);max-width:1320px;
+  padding:clamp(34px,4vw,62px) 0 clamp(44px,5vw,74px);display:grid;align-items:center;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5.4vw,82px);
+  perspective:2000px;
+}
+.binding-front,.binding-back {
+  --inset:22px;
+  position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;
+  background:radial-gradient(ellipse at 32% 17%,#23543f 0%,transparent 62%),
+    linear-gradient(126deg,#123d2e,#103528 56%,#0a271f 88%);
+  border-radius:5px 10px 10px 5px;
+  border:1px solid #7d7651;
+  box-shadow:inset 1px 2px 3px #f7ffcf36,inset -2px -3px 4px #010f0bc9,
+    inset 0 0 36px #00150fbf,0 3px 0 #091b14,0 4px 0 #877656,0 6px 0 #312d20,0 9px 0 #0b1c16,
+    0 11px 9px -2px #000b,0 28px 48px -12px #000c;
+}
+.binding-front::before,.binding-back::before {
+  position:absolute;content:"";inset:1px;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:url(./binding-grain.svg) 0 0 / 167px;opacity:.205;mix-blend-mode:soft-light;
+}
+.binding-front::after,.binding-back::after {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:linear-gradient(90deg,#0006,transparent 4px,#c3bf7b0d 9px,#0007 14px,#c3bf7b14 17px,transparent 22px),
+    linear-gradient(170deg,#ffdf9612,transparent 40%);
+  border-radius:inherit;
+}
+.binding-frame {
+  position:absolute;inset:var(--inset);pointer-events:none;color:#d4ae68;
+  border:1px solid #dcb875b3;outline:1px solid #c39e5d7a;outline-offset:5px;
+  box-shadow:0 1px 0 #0008,inset 0 0 0 3px #00190e30,inset 0 0 0 4px #dbb97735;
+}
+.binding-corner {width:clamp(58px,6.6vw,95px);height:auto;position:absolute;filter:drop-shadow(0 1px 1px #000b)}
+.binding-corner:first-child {left:-1px;top:-1px}
+.binding-corner:nth-child(2) {right:-1px;top:-1px;transform:scaleX(-1)}
+.binding-corner:nth-child(3) {left:-1px;bottom:-1px;transform:scaleY(-1)}
+.binding-corner:last-child {right:-1px;bottom:-1px;transform:scale(-1)}
+.binding-front {align-items:center;text-align:center;padding:clamp(54px,4.2vw,65px) clamp(47px,4.4vw,70px) clamp(58px,4.3vw,64px);transform-origin:left center}
+.binding-front p,.binding-back p,.binding-back h2,.binding-front h1,.binding-back blockquote {margin:0;text-shadow:0 2px 3px #031b13}
+.binding-series,.binding-motto,.binding-back h2,.binding-topics {
+  text-transform:uppercase;letter-spacing:.18em;font:normal clamp(.69rem,.92vw,.83rem)/1.6 Georgia,serif;color:var(--shine);
+}
+.binding-series {max-width:84%;text-wrap:balance}
+.binding-glass {width:clamp(152px,14vw,208px);height:auto;margin:17px auto 7px;color:var(--foil);filter:drop-shadow(0 1px 1px #000b)}
+.binding-front h1 {
+  font: bold clamp(61px,6.45vw,95px)/.98 Georgia,serif;
+  letter-spacing:-.047em;color:var(--cream);text-shadow:0 2px 0 #0006,0 5px 9px #071b14a6;
+}
+.binding-front h1 span {display:flex;gap:.44em;align-items:center;justify-content:center;font-size:.66em;line-height:1.06;letter-spacing:-.04em}
+.binding-front h1 span::before,.binding-front h1 span::after {content:"";width:1.25em;height:1px;background:linear-gradient(90deg,transparent,var(--foil))}
+.binding-front h1 span::after {transform:scaleX(-1)}
+.binding-front h1 em {
+  display:block;font-weight:normal;font-size:1.03em;letter-spacing:-.045em;line-height:1.07;padding:0 .14em .075em;
+  color:var(--shine);text-shadow:none;filter:drop-shadow(0 2px 1px #041e14);
+}
+@supports (background-clip:text) {
+  .binding-front h1 em {background:var(--tooling) 95% 0 / 250% 100%;background-clip:text;color:transparent}
+}
+.binding-front .binding-motto {font-size:clamp(.76rem,1vw,.94rem);letter-spacing:.22em;margin-top:17px}
+.binding-divider {color:var(--foil);display:flex;justify-content:center;margin:15px auto 20px;opacity:.94}
+.binding-front .binding-hook {font-size:clamp(1rem,1.27vw,1.24rem);line-height:1.45;text-wrap:balance}
+.binding-front .binding-intro {max-width:47ch;color:#dbd5c1;font-size:clamp(.95rem,1.12vw,1.06rem);line-height:1.64;margin-top:10px;text-wrap:pretty}
+.binding-actions {display:flex;flex-direction:column;align-items:center;gap:2px;margin:26px auto 18px}
+.binding-actions #openBook {
+  border:1px solid #f5d490;box-shadow:0 4px 12px #0006,inset 0 0 0 3px #e6c888,inset 0 0 0 4px #93693380;
+  padding:14px 26px;background:linear-gradient(110deg,#c59b57,#eccd8e 54%,#caa35d);
+  color:#182419;line-height:1.6;font-weight:bold;letter-spacing:.1em;
+}
+.binding-actions #openBook span {font:1.38rem/1 Georgia,serif}
+.binding-actions #openBook:hover {filter:brightness(1.09)}
+.binding-actions #newCase {text-transform:none;letter-spacing:.02em;color:var(--shine);font-size:.92rem;text-decoration:underline;text-underline-offset:4px}
+.binding-actions #newCase[hidden],.binding-message:empty {display:none}
+.binding-front .binding-credit {max-width:90%;font:italic .86rem/1.55 Georgia,serif;color:#d8ccaf;text-wrap:balance}
+.binding-message {padding:8px;font-size:.9rem}
+.binding-back {padding:clamp(56px,4.5vw,76px) clamp(52px,4.65vw,74px);background:radial-gradient(ellipse at 32% 15%,#194032,transparent 71%),linear-gradient(126deg,#102f25,#09231c);border-radius:10px 5px 5px 10px;
+  font-size:clamp(1rem,1.16vw,1.08rem);line-height:1.66;color:#e9e2cd;text-wrap:pretty}
+.binding-back::after {transform:scaleX(-1)}
+.binding-back .binding-corner {width:clamp(49px,5.2vw,72px);opacity:.92}
+.binding-back h2 {margin-bottom:1.45em;font-size:.88rem;letter-spacing:.2em}
+.binding-back p+p {margin-top:.95em}
+.binding-back blockquote {color:var(--shine);font:italic clamp(1.55rem,2.1vw,2rem)/1.34 Georgia,serif;text-align:center;margin:.57em 0 .71em}
+.binding-back .binding-divider {margin:20px auto 14px}
+.binding-back .binding-topics {font-size:.71rem;text-align:center;line-height:1.85;letter-spacing:.13em;text-wrap:balance}
+.binding-confirm {width:min(90vw,29rem);color:var(--cream);background:#102e24;border:1px solid var(--foil);padding:26px}
+.binding-confirm::backdrop {background:#040e0cda}
+.binding-confirm h2 {margin:0;font:normal 1.65rem Georgia,serif}
+.binding-confirm form {display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+@media (prefers-reduced-motion:no-preference) {
+ .binding-front h1 em {animation:binding-foil 2.4s ease-in-out .2s both}
+ .binding-front.opening {animation:turn-board .55s cubic-bezier(.36,.02,.28,1) forwards;pointer-events:none}
+ @keyframes binding-foil {from{background-position:100% 0}to{background-position:0 0}}
+ @keyframes turn-board {0%{transform:rotateY(0)}65%{opacity:1}100%{transform:rotateY(-86deg);opacity:0}}
+}
+@media(max-width:1050px){
+  body.book-cover {padding:0 3.6vw}
+  .book-cover .binding-boards {gap:30px}
+  .binding-front,.binding-back {--inset:18px}
+  .binding-back {padding:52px 44px}
+}
+@media(max-width:850px){
+  body.book-cover {padding:0 6vw}
+  .book-cover .binding-boards {grid-template-columns:1fr;gap:28px;max-width:630px;padding-top:36px}
+  .binding-front h1 {font-size:clamp(60px,12vw,84px)}
+  .binding-bar nav {gap:10px}
+  .binding-brand {font-size:1.05rem;gap:8px}
+  .binding-brand small {font-size:.58rem}
+  .binding-bar :is(#classroomBtn,#teacherToggle) {font-size:.67rem;padding:8px 6px;gap:6px}
+}
+@media(max-width:660px){
+  .book-cover .binding-bar {justify-content:center;flex-direction:column;gap:5px;padding:13px 0 9px}
+  .binding-bar nav {justify-content:center;gap:18px}
+  .binding-bar #classroomBtn {padding:7px 10px;min-height:40px}
+  .binding-brand svg {width:31px;height:31px}
+  .book-cover .binding-boards {padding:25px 0 38px}
+  .binding-front,.binding-back {--inset:15px;padding:44px max(29px,7vw)}
+  .binding-front::after,.binding-back::after {background:linear-gradient(90deg,#0005,transparent 4px,#0006 8px,transparent 13px)}
+  .binding-frame {outline-offset:4px}
+  .binding-corner,.binding-back .binding-corner {width:46px}
+  .binding-series {font-size:.62rem;letter-spacing:.135em}
+  .binding-glass {margin:12px 0 5px;width:144px}
+  .binding-front h1 {font-size:clamp(48px,15.2vw,74px)}
+  .binding-front .binding-motto {margin-top:13px;font-size:.67rem;letter-spacing:.16em}
+  .binding-divider {margin:12px auto}
+  .binding-front .binding-hook {font-size:1rem}
+  .binding-hook span {display:inline-block}
+  .binding-front .binding-intro {font-size:.93rem;line-height:1.55}
+  .binding-actions {margin:20px 0 15px}
+  .binding-actions #openBook {padding:13px 18px;font-size:.75rem}
+  .binding-front .binding-credit {font-size:.8rem}
+  .binding-back h2 {font-size:.77rem;text-align:center}
+}
+@media(max-width:370px){
+  .binding-bar nav {gap:8px}
+  .binding-bar :is(#classroomBtn,#teacherToggle) {letter-spacing:.04em;font-size:.61rem;padding:6px;min-height:44px}
+  .binding-back blockquote {font-size:1.24rem}
+}
+@media(forced-colors:active){.binding-front h1 em {color:CanvasText}.binding-actions #openBook {color:ButtonText}}
